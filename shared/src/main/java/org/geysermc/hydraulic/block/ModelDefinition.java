@@ -31,7 +31,8 @@ public record ModelDefinition(
      */
     public Key elementsSource(@NotNull ModelStitcher.Provider provider) {
         Model current = model();
-        while (current.elements().isEmpty() && current.parent() != null) {
+        var visited = new java.util.HashSet<Key>();
+        while (current.elements().isEmpty() && current.parent() != null && visited.add(current.key())) {
             Model parent = provider.model(current.parent());
             if (parent == null) {
                 break;

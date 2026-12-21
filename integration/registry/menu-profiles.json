@@ -1,0 +1,18 @@
+{
+  "format": 1,
+  "menus": [
+    {
+      "id": "hydraulic_qa:counter",
+      "class": "qa.ContractChecks$Counter",
+      "title": "Counter",
+      "inventory": "first",
+      "slots": [
+        {"label": "Sample"},
+        {"label": "Hidden", "role": "hidden"}
+      ],
+      "dataSlots": 1,
+      "meters": [{"label": "Count", "value": 0}],
+      "buttons": [{"label": "Increment", "id": 7, "guardData": [0]}]
+    }
+  ]
+}

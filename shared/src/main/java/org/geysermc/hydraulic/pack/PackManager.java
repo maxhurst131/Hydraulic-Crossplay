@@ -2,7 +2,6 @@ package org.geysermc.hydraulic.pack;
 
 import com.google.common.collect.ListMultimap;
 import com.google.common.collect.Maps;
-import com.google.common.collect.Multimap;
 import com.google.common.collect.MultimapBuilder;
 import com.mojang.logging.LogUtils;
 import net.minecraft.SharedConstants;
@@ -17,7 +16,6 @@ import org.geysermc.hydraulic.pack.context.PackEventContext;
 import org.geysermc.hydraulic.pack.context.PackPostProcessContext;
 import org.geysermc.hydraulic.pack.context.PackPreProcessContext;
 import org.geysermc.hydraulic.pack.converter.CustomModelConverter;
-import org.geysermc.hydraulic.pack.converter.UvLockModelConverter;
 import org.geysermc.hydraulic.pack.modules.MetadataPackModule;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
 import org.geysermc.pack.converter.PackConverter;
@@ -29,7 +27,16 @@ import org.geysermc.pack.converter.util.VanillaPackProvider;
 import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import net.kyori.adventure.key.Key;
+import team.unnamed.creative.equipment.Equipment;
+import team.unnamed.creative.texture.Texture;
+import org.geysermc.hydraulic.entity.EntityViews;
+import org.geysermc.hydraulic.entity.EntityModels;
+import org.geysermc.geyser.api.event.lifecycle.GeyserDefineEntitiesEvent;
+import org.geysermc.hydraulic.sound.SoundLibrary;
+import org.geysermc.geyser.api.event.java.ServerSpawnEntityEvent;
 import team.unnamed.creative.ResourcePack;
+import team.unnamed.creative.item.Item;
 import team.unnamed.creative.model.Model;
 import team.unnamed.creative.serialize.minecraft.MinecraftResourcePackReader;
 
@@ -38,9 +45,9 @@ import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
 import java.util.Collection;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 import java.util.ServiceLoader;
 import java.util.Set;
 import java.util.stream.Stream;
@@ -60,6 +67,7 @@ public class PackManager {
 
             // NeoForge
             "geyser-neoforge",
+            "geyser_neoforge",
             "neoforge",
             "minecraft",
 
@@ -80,20 +88,93 @@ public class PackManager {
     private List<ConverterPipeline<?, ?>> packConverters;
     private ModelStitcher.Provider modelProvider;
     private ResourcePack vanillaPack;
+    private final Map<Key, Equipment> equipment = new HashMap<>();
+    private final Map<Key, Texture> textures = new HashMap<>();
+    private final Map<Key, Item> definitions = new HashMap<>();
+
+    /** Definition, registry, model and texture namespaces can all be different. */
+    public Item definition(Key key) {
+        var definition = definitions.get(key);
+        return definition != null ? definition : vanillaPack.item(key);
+    }
+
+    public Equipment equipment(Key id) {
+        var result = equipment.get(id);
+        return result != null ? result : vanillaPack.equipment(id);
+    }
+
+    /** Texture lookup follows the model provider's mod precedence, then vanilla. */
+    public Texture texture(Key id) {
+        Key path = id.value().endsWith(".png") ? id : Key.key(id.namespace(), id.value() + ".png");
+        Texture texture = textures.get(path);
+        return texture == null ? vanillaPack.texture(path) : texture;
+    }
+
+    private GeneratedModels generated;
+    private org.geysermc.hydraulic.block.BlockFamilies families;
+
+    public org.geysermc.hydraulic.block.BlockFamilies families() {
+        return families;
+    }
+    private SoundLibrary sounds;
+    private EntityModels actors;
+
+    public GeneratedModels generated() {
+        return generated;
+    }
+
+    private final CompatibilityReport report = new CompatibilityReport();
+
+    public CompatibilityReport report() {
+        return report;
+    }
+
+    private PackInputs inputs;
 
     public PackManager(HydraulicImpl hydraulic) {
         this.hydraulic = hydraulic;
         this.vanillaPath = hydraulic.dataFolder(Constants.MOD_ID).resolve("cache/vanilla-assets.zip");
     }
 
+    public void prepareVanillaAssets() {
+        String version = SharedConstants.getCurrentVersion().id();
+        try {
+            PackCache.prepareVanilla(vanillaPath, version,
+                    path -> VanillaPackProvider.create(path, version, new PackLogListener(LOGGER)));
+        } catch (IOException e) {
+            throw new IllegalStateException("Cannot prepare Hydraulic assets at " + vanillaPath, e);
+        }
+    }
+
     /**
      * Initializes the pack manager.
      */
     public void initialize() {
+        modules.clear();
+        namespacesToMods.clear();
+        modsToItems.clear();
+        modsToBlocks.clear();
         initializeModLookups();
+        int states = modsToBlocks.values().stream().map(BuiltInRegistries.BLOCK::getValue)
+                .mapToInt(block -> block.getStateDefinition().getPossibleStates().size()).sum();
+        // Estimate pressure from the registry before creating or caching any pack.
+        // These are heuristics, not hard client limits. Operators may force either mode.
+        var mode = System.getProperty("hydraulic.compactBlocks", "auto");
+        boolean compact = "auto".equalsIgnoreCase(mode)
+                ? modsToBlocks.size() >= 1500 || states >= 40000 : Boolean.parseBoolean(mode);
+        generated = new GeneratedModels(compact);
+        families = new org.geysermc.hydraulic.block.BlockFamilies(compact);
+        LOGGER.info("Compact block models: {} ({} blocks, {} states)", compact, modsToBlocks.size(), states);
+        report.begin();
 
         final Collection<ModInfo> mods = this.hydraulic.mods();
         final Collection<ModInfo> allMods = this.hydraulic.allMods();
+        var modelSettings = hydraulic.dataFolder(Constants.MOD_ID).resolve("entity-models.json");
+        try {
+            inputs = new PackInputs(SharedConstants.getCurrentVersion().id(), allMods, this.hydraulic.getConfig().ignoredMods(), modelSettings, compact);
+        } catch (IOException error) {
+            throw new IllegalStateException("Cannot fingerprint Hydraulic source assets", error);
+        }
         final Map<String, List<ResourcePack>> modPacks = Maps.newHashMapWithExpectedSize(allMods.size());
         for (final ModInfo mod : allMods) {
             modPacks.put(
@@ -105,35 +186,44 @@ public class PackManager {
             );
         }
 
-        try {
-            Files.createDirectories(this.getVanillaPath().getParent());
-        } catch (IOException e) {
-            LOGGER.error("Failed to create cache dir");
-        }
-
-        VanillaPackProvider.create(
-                this.getVanillaPath(),
-                SharedConstants.getCurrentVersion().id(),
-                new PackLogListener(LOGGER)
-        );
+        prepareVanillaAssets();
 
         this.vanillaPack = MinecraftResourcePackReader.minecraft().readFromZipFile(this.getVanillaPath());
         this.modelProvider = createModelProvider(allMods, modPacks, this.vanillaPack);
+        equipment.clear();
+        textures.clear();
+        definitions.clear();
+        sounds = new SoundLibrary();
+        var publishing = mods.stream().filter(mod -> !shouldIgnoreMod(mod)).map(ModInfo::id).collect(java.util.stream.Collectors.toSet());
+        for (var mod : allMods) {
+            for (var pack : modPacks.get(mod.id())) {
+                sounds.index(mod.id(), pack, publishing.contains(mod.id()));
+                for (var definition : pack.items()) definitions.putIfAbsent(definition.key(), definition);
+                for (var entry : pack.equipment()) equipment.putIfAbsent(entry.key(), entry);
+                for (var texture : pack.textures()) textures.putIfAbsent(texture.key(), texture);
+            }
+        }
+
+        sounds.resolve(report);
+        actors = new EntityModels(mods.stream().filter(mod -> publishing.contains(mod.id())).toList(), modelSettings, report);
+        // Resolve material layers only after indexing all namespaces. Record the
+        // composed images separately because PackConverter reopens the source jars.
+        var layers = new LayeredModels(modelProvider, this::texture);
+        for (var mod : allMods) {
+            for (var pack : modPacks.get(mod.id())) {
+                layers.prepare(pack, texture -> {
+                    generated.layer(mod.id(), texture);
+                    textures.putIfAbsent(texture.key(), texture);
+                });
+            }
+        }
+        layers.apply();
 
         this.packConverters = new ArrayList<>(AssetConverters.converters(hydraulic.isDev()));
         this.packConverters.remove(AssetConverters.MODEL);
+        this.packConverters.remove(AssetConverters.SOUND);
+        this.packConverters.remove(AssetConverters.SOUND_REGISTRY);
         this.packConverters.remove(AssetConverters.MANIFEST);
-        this.packConverters.add(AssetConverters.create(
-                new CustomModelConverter(this.modelProvider),
-                AssetConverters.MODEL,
-                AssetConverters.MODEL
-        ));
-        this.packConverters.add(AssetConverters.create(
-                new UvLockModelConverter(this.modelProvider),
-                AssetConverters.MODEL,
-                AssetConverters.MODEL
-        ));
-
         for (PackModule<?> module : ServiceLoader.load(PackModule.class)) {
             this.modules.add(module);
 
@@ -157,6 +247,9 @@ public class PackManager {
             }
         }
 
+        generated.finishSelection();
+        GeyserApi.api().eventBus().subscribe(this.hydraulic, GeyserDefineEntitiesEvent.class, actors::register);
+        GeyserApi.api().eventBus().subscribe(this.hydraulic, ServerSpawnEntityEvent.class, event -> EntityViews.spawn(event, actors));
         GeyserApi.api().eventBus().register(this.hydraulic, new PackListener(this.hydraulic, this));
     }
 
@@ -167,10 +260,28 @@ public class PackManager {
      * @param packPath the path to the pack
      * @return {@code true} if the pack was created, {@code false} otherwise
      */
-    @SuppressWarnings({ "rawtypes", "unchecked" })
     boolean createPack(@NotNull ModInfo mod, @NotNull Path packPath) {
+        try {
+            return PackCache.replace(packPath, output -> convertPack(mod, output));
+        } catch (IOException ex) {
+            LOGGER.error("Failed to convert or publish pack for mod {}", mod.id(), ex);
+            return false;
+        }
+    }
+
+    String generationId(ModInfo mod) {
+        return inputs.id(mod.id());
+    }
+
+    @SuppressWarnings({ "rawtypes", "unchecked" })
+    private void convertPack(ModInfo mod, Path packPath) throws IOException {
         List<ConverterPipeline<?, ?>> pipelines = new ArrayList<>(packConverters);
-        pipelines.add(AssetConverters.create(new MetadataPackModule(mod)));
+        // A registering mod may generate its blockstates on the Java client. Choose
+        // geometry by the resolved registry owner, even if the original pack contains
+        // no blockstates/*.json or a third-party serializer was not understood.
+        pipelines.add(AssetConverters.create(new CustomModelConverter(generated, mod.id()),
+                AssetConverters.MODEL, AssetConverters.MODEL));
+        pipelines.add(AssetConverters.create(new MetadataPackModule(mod, generationId(mod))));
 
         PackConverter converter = new PackConverter()
                 .packName(mod.name())
@@ -183,6 +294,8 @@ public class PackManager {
                 .packageHandler(new PackPackager());
 
         converter.postProcessor((javaPack, bedrockPack) -> {
+            sounds.write(mod.id(), bedrockPack);
+            actors.write(mod.id(), bedrockPack);
             for (PackModule<?> module : this.modules) {
                 PackPostProcessContext context = new PackPostProcessContext(this.hydraulic, mod, module, converter, javaPack, bedrockPack, packPath, modelProvider);
                 if (!module.test(context)) {
@@ -193,23 +306,10 @@ public class PackManager {
             }
         });
 
-        try {
-            for (final Path root : mod.roots()) {
-                converter.input(root, false).convert();
-            }
-        } catch (IOException ex) {
-            LOGGER.error("Failed to convert mod {} to pack", mod.id(), ex);
-            return false;
+        for (final Path root : mod.roots()) {
+            converter.input(root, false).convert();
         }
-
-        // Now export the pack
-        try {
-            converter.pack();
-        } catch (IOException ex) {
-            LOGGER.error("Failed to export pack for mod {}", mod.id(), ex);
-        }
-
-        return Files.exists(packPath);
+        converter.pack();
     }
 
     private void callEvents(@NotNull Event event) {
@@ -231,7 +331,7 @@ public class PackManager {
 
     private void initializeModLookups() {
         // Step 1: Lookup which namespaces are contained by which mods
-        final Multimap<String, ModInfo> namespacesToMods = this.namespacesToMods;
+        final var namespacesToMods = this.namespacesToMods;
         namespacesToMods.clear();
         for (final ModInfo mod : hydraulic.mods()) {
             for (final Path root : mod.roots()) {
@@ -251,38 +351,47 @@ public class PackManager {
 
         // Step 2: Use namespace information to lookup which mods contain what block and item models
         this.modsToBlocks.clear();
-        BuiltInRegistries.BLOCK.keySet().stream()
-            .filter(id -> !id.getNamespace().equals("minecraft"))
-            .forEach(id -> this.registerAssetOwner(this.modsToBlocks, id, id, "blockstates", "block state"));
 
         this.modsToItems.clear();
-        BuiltInRegistries.ITEM.keySet().stream()
-            .filter(id -> !id.getNamespace().equals("minecraft"))
-            .forEach(id -> Optional.ofNullable(BuiltInRegistries.ITEM.getValue(id).components().get(DataComponents.ITEM_MODEL))
-                .ifPresentOrElse(
-                    model -> this.registerAssetOwner(this.modsToItems, id, model, "items", "item"),
-                    () -> LOGGER.warn("Failed to find item model component for item {}, skipping", id)
-                ));
+        Map<String, ModInfo> owners = new HashMap<>();
+        for (ModInfo mod : hydraulic.mods()) {
+            owners.put(mod.id(), mod);
+            owners.putIfAbsent(mod.namespace(), mod);
+        }
+        for (Identifier id : BuiltInRegistries.BLOCK.keySet()) {
+            if (id.getNamespace().equals("minecraft")) continue;
+            var owner = assetOwner(id, "blockstates");
+            if (owner == null) owner = owners.get(id.getNamespace());
+            if (owner == null) owner = assetOwner(id, "models/block");
+            if (owner == null && !namespacesToMods.get(id.getNamespace()).isEmpty()) {
+                owner = namespacesToMods.get(id.getNamespace()).getFirst();
+            }
+            if (owner != null) modsToBlocks.put(owner.id(), id);
+            else LOGGER.warn("No pack owner for block {}", id);
+        }
+        for (Identifier id : BuiltInRegistries.ITEM.keySet()) {
+            if (id.getNamespace().equals("minecraft")) continue;
+            var component = BuiltInRegistries.ITEM.getValue(id).components().get(DataComponents.ITEM_MODEL);
+            var definition = component == null ? id : component;
+            // A vanilla alias has no items/*.json under the registering mod. Likewise,
+            // bundled libraries can supply assets without receiving a pack of their own.
+            ModInfo owner = owners.get(id.getNamespace());
+            if (owner == null) owner = assetOwner(id, "items");
+            if (owner == null) owner = assetOwner(definition, "items");
+            if (owner == null && !namespacesToMods.get(id.getNamespace()).isEmpty()) {
+                owner = namespacesToMods.get(id.getNamespace()).getFirst();
+            }
+            if (owner != null) modsToItems.put(owner.id(), id);
+            else LOGGER.warn("No pack owner for item {} with definition {}", id, definition);
+        }
     }
 
-    /**
-     * Finds which mod provides the asset file for a block or item, and adds the mapping to {@code target}.
-     *
-     * @param target mod ID to entry map to record into
-     * @param id the registry ID being looked up
-     * @param assetId the asset to look for
-     * @param assetType the asset directory, e.g. {@code blockstates} or {@code items}
-     * @param description entry type name used when logging
-     */
-    private void registerAssetOwner(Multimap<String, Identifier> target, Identifier id, Identifier assetId, String assetType, String description) {
-        final String assetPath = "assets/" + assetId.getNamespace() + "/" + assetType + "/" + assetId.getPath() + ".json";
-        this.namespacesToMods.get(id.getNamespace()).stream()
-            .filter(mod -> mod.resolveFile(assetPath) != null)
-            .findFirst()
-            .ifPresentOrElse(
-                mod -> target.put(mod.id(), id),
-                () -> LOGGER.warn("Failed to find path for {} {}, skipping", description, id)
-            );
+    private ModInfo assetOwner(Identifier assetId, String assetType) {
+        String path = "assets/" + assetId.getNamespace() + "/" + assetType + "/" + assetId.getPath() + ".json";
+        for (var mod : namespacesToMods.get(assetId.getNamespace())) {
+            if (mod.resolveFile(path) != null) return mod;
+        }
+        return null;
     }
 
     /**
@@ -310,7 +419,7 @@ public class PackManager {
             for (final ResourcePack pack : flattenedPacks) {
                 final Model model = pack.model(key);
                 if (model != null) {
-                    return model;
+                    return StaticModels.complete(model);
                 }
             }
             return vanillaResourcePack.model(key);

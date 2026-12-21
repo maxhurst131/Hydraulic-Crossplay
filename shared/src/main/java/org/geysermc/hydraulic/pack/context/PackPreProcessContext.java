@@ -18,6 +18,7 @@ import java.util.function.Function;
  */
 public class PackPreProcessContext<T extends PackModule<T>> extends PackContext<T> {
     private final Collection<ResourcePack> packs;
+
     private final ModelStitcher.Provider modelProvider;
     private final ResourcePack vanillaPack;
 

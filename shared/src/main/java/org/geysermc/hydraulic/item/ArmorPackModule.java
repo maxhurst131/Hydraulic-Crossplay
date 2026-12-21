@@ -2,17 +2,15 @@ package org.geysermc.hydraulic.item;
 
 import com.google.auto.service.AutoService;
 import net.kyori.adventure.key.Key;
-import net.minecraft.core.HolderSet;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.Identifier;
-import net.minecraft.world.entity.EntityType;
-import net.minecraft.world.entity.EntityTypes;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.equipment.Equippable;
 import org.geysermc.hydraulic.pack.PackModule;
+import org.geysermc.hydraulic.pack.GeneratedModels;
 import org.geysermc.hydraulic.pack.context.PackPostProcessContext;
 import org.geysermc.pack.bedrock.resource.attachables.Attachable;
 import org.geysermc.pack.bedrock.resource.attachables.Attachables;
@@ -24,26 +22,12 @@ import team.unnamed.creative.equipment.Equipment;
 import team.unnamed.creative.equipment.EquipmentLayer;
 import team.unnamed.creative.equipment.EquipmentLayerType;
 
-import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
-import java.util.Optional;
 
 @AutoService(PackModule.class)
 public class ArmorPackModule extends PackModule<ArmorPackModule> {
-    private static final String BEDROCK_ARMOR_TEXTURE_LOCATION = "textures/entity/%s/equipment/%s/%s";
-
-    private static final Map<String, String> ATTACHABLE_MATERIALS = new HashMap<>() {
-        {
-            put("default", "armor");
-            put("enchanted", "armor_enchanted");
-        }
-    };
-    private static final Scripts ATTACHABLE_SCRIPTS = new Scripts();
-
-    static {
-        ATTACHABLE_SCRIPTS.parentSetup("variable.chest_layer_visible = 0.0;");
-    }
+    private static final Map<String, String> ATTACHABLE_MATERIALS = Map.of("default", "armor", "enchanted", "armor_enchanted");
 
     public ArmorPackModule() {
         this.postProcess(this::postProcess);
@@ -56,43 +40,27 @@ public class ArmorPackModule extends PackModule<ArmorPackModule> {
 
         context.logger().info("Armor to convert: {} in mod {}", armorItems.size(), context.mod().id());
 
+        var images = new GearTextures(context);
         for (Item armorItem : armorItems) {
             Equippable equippable = armorItem.components().get(DataComponents.EQUIPPABLE);
 
             EquipmentLayerType layerType = getEquipmentLayer(equippable.slot());
-            if (layerType == null) {
-                // This might be something else... lets just check
-                Optional<HolderSet<EntityType<?>>> optionalEntityType = equippable.allowedEntities();
-                if (optionalEntityType.isPresent()) {
-                    HolderSet<EntityType<?>> entityTypeHolderSet = optionalEntityType.get();
-
-                    if (entityTypeHolderSet.contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.HORSE))) {
-                        layerType = EquipmentLayerType.HORSE_BODY;
-                    } else if (entityTypeHolderSet.contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.WOLF))) {
-                        layerType = EquipmentLayerType.WOLF_BODY;
-                    } else if (entityTypeHolderSet.contains(BuiltInRegistries.ENTITY_TYPE.wrapAsHolder(EntityTypes.LLAMA))) {
-                        layerType = EquipmentLayerType.LLAMA_BODY;
-                    }
-                }
-
-                if (layerType == null) { // We recheck as above can change how things go
-                    continue; // There is no layer we can give the bedrock currently, so we can skip this
-                }
-            }
+            if (layerType == null) continue; // Humanoid geometry only.
 
             Identifier armorItemLocation = BuiltInRegistries.ITEM.getKey(armorItem);
-
-            Identifier armorTextureLocation = equippable.assetId().map(ResourceKey::identifier).orElseThrow(); // Checked above to ensure all armor processed has an asset id, so this shouldn't throw (This instead of get to prevent yellow lines)
-
-            Equipment equipment = context.javaResourcePack().equipment(Key.key(armorTextureLocation.toString()));
-            if (equipment == null) {
+            Key asset = Key.key(equippable.assetId().map(ResourceKey::identifier).orElseThrow().toString());
+            Equipment equipment = context.equipment(asset);
+            List<EquipmentLayer> layers = equipment == null ? List.of() : equipment.layers().getOrDefault(layerType, List.of());
+            String image = null;
+            for (var layer : layers) {
+                image = images.armor(layer.texture(), layerType);
+                if (image != null) break;
+            }
+            if (image == null) image = images.armor(asset, layerType);
+            if (image == null) {
+                context.logger().debug("No humanoid texture for {}", armorItemLocation);
                 continue;
             }
-            List<EquipmentLayer> layers = equipment.layers().get(layerType);
-            if (layers == null || layers.isEmpty()) {
-                continue; // We have no layers that we can convert, so we can just skip this one
-            }
-            Key layerTexture = layers.getFirst().texture();
 
             Attachables armorAttachable = new Attachables();
             armorAttachable.formatVersion("1.10.0");
@@ -100,46 +68,36 @@ public class ArmorPackModule extends PackModule<ArmorPackModule> {
             Description description = new Description();
             description.identifier(armorItemLocation.toString());
             description.materials(ATTACHABLE_MATERIALS);
-            description.scripts(ATTACHABLE_SCRIPTS);
+            String layerName = switch (equippable.slot()) {
+                case HEAD -> "helmet";
+                case CHEST -> "chest";
+                case LEGS -> "leg";
+                case FEET -> "boot";
+                default -> null;
+            };
+            if (layerName == null) continue;
+            Scripts scripts = new Scripts();
+            scripts.parentSetup("variable." + layerName + "_layer_visible = 0.0;");
+            description.scripts(scripts);
             description.renderControllers(new String[] { "controller.render.armor" });
+            // The v2 Geyser registration uses the exact Bedrock ID without an _item suffix.
+            description.item(Map.of(armorItemLocation.toString(), "query.owner_identifier == 'minecraft:player'"));
 
-            // Change the query to match the item
-            // This should always work as armour should have 2d item models
-            // If its 3d this will break as the item won't have the `item.` prefix
-            // TODO Register another attachable for 3d items? Or just work out which is correct from here
-            Map<String, String> items = new HashMap<>() {{
-                put(armorItemLocation + "_item", "query.owner_identifier == 'minecraft:player'");
-            }};
-            description.item(items);
-
-            EquipmentLayerType finalLayerType = layerType;
-            description.textures(new HashMap<>() {
-                {
-                    put("default", String.format(BEDROCK_ARMOR_TEXTURE_LOCATION, layerTexture.namespace(), finalLayerType.name().toLowerCase(), layerTexture.value()));
-                    put("enchanted", "textures/misc/enchanted_actor_glint");
-                }
-            });
-
-            String geometryType = "";
-            switch (layerType) {
-                case EquipmentLayerType.HUMANOID -> {
-                    switch (equippable.slot()) {
-                        case EquipmentSlot.HEAD -> geometryType = "geometry.player.armor.helmet";
-                        case EquipmentSlot.CHEST -> geometryType = "geometry.player.armor.chestplate";
-                        case EquipmentSlot.FEET -> geometryType = "geometry.player.armor.boots";
-                    }
-                }
-                case EquipmentLayerType.HUMANOID_LEGGINGS -> geometryType = "geometry.player.armor.leggings";
-                case EquipmentLayerType.HORSE_BODY -> {} // TODO: Handle adding horse armor, might need to PR geyser for the slot
-            }
-
+            description.textures(Map.of("default", image, "enchanted", "textures/misc/enchanted_actor_glint"));
+            String geometryType = switch (equippable.slot()) {
+                case HEAD -> "geometry.player.armor.helmet";
+                case CHEST -> "geometry.player.armor.chestplate";
+                case LEGS -> "geometry.player.armor.leggings";
+                case FEET -> "geometry.player.armor.boots";
+                default -> throw new IllegalStateException("No player armour slot");
+            };
             description.geometry(Map.of("default", geometryType));
 
             Attachable attachable = new Attachable();
             attachable.description(description);
             armorAttachable.attachable(attachable);
 
-            context.bedrockResourcePack().addAttachable(armorAttachable, "attachables/" + armorItemLocation.getPath() + ".json");
+            context.bedrockResourcePack().addAttachable(armorAttachable, "attachables/" + GeneratedModels.filename(Key.key(armorItemLocation.toString())) + ".json");
         }
     }
 

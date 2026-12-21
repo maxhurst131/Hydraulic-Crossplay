@@ -4,6 +4,7 @@ import com.google.gson.JsonArray;
 import com.google.gson.JsonObject;
 import net.kyori.adventure.key.Key;
 import org.geysermc.hydraulic.Constants;
+import org.geysermc.hydraulic.pack.GeneratedModels;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
 import team.unnamed.creative.base.CubeFace;
@@ -39,8 +40,7 @@ public final class CullingRules {
      */
     public static @NotNull String identifier(@NotNull Key model) {
         String namespace = model.namespace().equals(Key.MINECRAFT_NAMESPACE) ? Constants.MOD_ID : model.namespace();
-        String value = model.value();
-        return namespace + ":" + value.substring(value.lastIndexOf('/') + 1);
+        return namespace + ":" + (model.equals(VANILLA_LEAVES) ? "leaves" : GeneratedModels.filename(model));
     }
 
     /**

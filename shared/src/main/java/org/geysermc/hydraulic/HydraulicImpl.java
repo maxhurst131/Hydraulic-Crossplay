@@ -1,10 +1,20 @@
 package org.geysermc.hydraulic;
 
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import org.geysermc.hydraulic.menu.ItemStorageMenu;
+import org.geysermc.hydraulic.menu.BucketStorage;
 import org.geysermc.geyser.api.event.EventRegistrar;
 import org.geysermc.hydraulic.config.ConfigLoader;
+import org.geysermc.hydraulic.menu.MenuProfiles;
 import org.geysermc.hydraulic.config.HydraulicConfig;
 import org.geysermc.hydraulic.pack.PackManager;
+import org.geysermc.hydraulic.protocol.GeyserCodecs;
+import org.geysermc.hydraulic.protocol.ItemComponentBridge;
+import org.geysermc.hydraulic.protocol.ToolDefaults;
+import org.geysermc.hydraulic.block.WaystoneViews;
+import org.geysermc.hydraulic.block.CableViews;
 import org.geysermc.hydraulic.platform.HydraulicBootstrap;
 import org.geysermc.hydraulic.platform.HydraulicPlatform;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
@@ -33,6 +43,7 @@ public class HydraulicImpl implements EventRegistrar {
     private final HydraulicBootstrap bootstrap;
     private final PackManager packManager;
     private final HydraulicConfig config;
+    private final MenuProfiles menuProfiles;
 
     private final Map<String, ModStorage> modStorage = new HashMap<>();
 
@@ -44,6 +55,7 @@ public class HydraulicImpl implements EventRegistrar {
         this.platform = platform;
         this.bootstrap = bootstrap;
         this.packManager = new PackManager(this);
+        this.menuProfiles = MenuProfiles.load(this.dataFolder(Constants.MOD_ID).resolve("menu-profiles.json"));
         try {
             this.config = ConfigLoader.loadConfig(this.dataFolder(Constants.MOD_ID).resolve("config.yml").toFile());
         } catch (ConfigurateException e) {
@@ -58,6 +70,17 @@ public class HydraulicImpl implements EventRegistrar {
      */
     public void onServerStarting(@NotNull MinecraftServer server) {
         this.server = server;
+        GeyserCodecs.start();
+        ItemComponentBridge.start(server.registryAccess());
+        ToolDefaults.start(server.registryAccess(), platform, mod("avaritia"));
+        registerServerStop(stopped -> {
+            GeyserCodecs.stop();
+            ItemComponentBridge.stop();
+            ToolDefaults.clear();
+            org.geysermc.hydraulic.sound.SoundViews.clear();
+            WaystoneViews.clear();
+            CableViews.clear();
+        });
 
         this.packManager.initialize();
     }
@@ -170,7 +193,19 @@ public class HydraulicImpl implements EventRegistrar {
         return this.bootstrap.isDev();
     }
 
+    public MenuProfiles menuProfiles() {
+        return menuProfiles;
+    }
+
     public HydraulicConfig getConfig() {
         return config;
+    }
+
+    public @Nullable ItemStorageMenu itemStorage(String id, ServerPlayer player, AbstractContainerMenu menu) {
+        return bootstrap.itemStorage(id, player, menu);
+    }
+
+    public @Nullable BucketStorage bucket(AbstractContainerMenu menu) {
+        return bootstrap.bucket(menu);
     }
 }

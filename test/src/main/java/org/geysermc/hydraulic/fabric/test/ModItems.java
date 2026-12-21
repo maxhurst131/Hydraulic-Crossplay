@@ -165,6 +165,25 @@ public class ModItems {
                     .component(DataComponents.USE_COOLDOWN, new UseCooldown(999999f, Optional.of(Identifier.fromNamespaceAndPath(HydraulicTestMod.MOD_ID, "irauri_says_fly"))))
     );
 
+    // The registry ID, item definition, and rendered model deliberately have different paths.
+    public static final Item ALIAS_TOKEN = register(
+            "alias_token",
+            Item::new,
+            alias(Identifier.fromNamespaceAndPath(HydraulicTestMod.MOD_ID, "icons/token_icon"))
+    );
+
+    // Both deliberately have no local item definition. One uses vanilla assets, one uses a legacy model.
+    public static final Item VANILLA_ALIAS = register("vanilla_alias", Item::new,
+            alias(Identifier.parse("minecraft:emerald")));
+    public static final Item REUSED_INGOT = register("reused_ingot", Item::new, new Item.Properties());
+
+    private static Item.Properties alias(Identifier model) {
+        // 26.3 finalizes ITEM_MODEL after applying explicit component defaults.
+        return new Item.Properties() {
+            @Override public Identifier effectiveModel() { return model; }
+        };
+    }
+
     public static Item register(String name, Function<Item.Properties, Item> itemFactory, Item.Properties properties) {
         ResourceKey<Item> itemKey = ResourceKey.create(Registries.ITEM, Identifier.fromNamespaceAndPath(HydraulicTestMod.MOD_ID, name));
         Item item = itemFactory.apply(properties.setId(itemKey));

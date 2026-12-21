@@ -2,6 +2,11 @@ package org.geysermc.hydraulic.neoforge.platform;
 
 import com.google.common.base.Suppliers;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import org.geysermc.hydraulic.menu.ItemStorageMenu;
+import org.geysermc.hydraulic.menu.BucketStorage;
+import org.geysermc.hydraulic.avaritia.BucketContents;
 import net.neoforged.fml.ModList;
 import net.neoforged.fml.loading.FMLLoader;
 import net.neoforged.fml.loading.FMLPaths;
@@ -102,5 +107,17 @@ public class HydraulicNeoForgeBootstrap implements HydraulicBootstrap {
         return mod.getModId().equals("minecraft")
                 || mod.getModId().equals("neoforge")
                 || Boolean.TRUE.equals(mod.getModProperties().get("hydraulic:ignore"));
+    }
+
+    @Override
+    public @Nullable ItemStorageMenu itemStorage(String id, ServerPlayer player, AbstractContainerMenu menu) {
+        if ("avaritia:tesseract".equals(id) || "avaritia:tesseract_channel".equals(id)) return Tesseract.open(player, menu);
+        if ("avaritia:infinity_chest".equals(id)) return AvaritiaChest.open(player, menu);
+        return null;
+    }
+
+    @Override
+    public @Nullable BucketStorage bucket(AbstractContainerMenu menu) {
+        return BucketContents.open(menu);
     }
 }

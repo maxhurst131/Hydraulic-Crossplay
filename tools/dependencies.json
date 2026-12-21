@@ -1,0 +1,132 @@
+{
+  "fabric": [
+    {
+      "name": "waystones-fabric-26.3-26.3.0.4.jar",
+      "algorithm": "SHA512",
+      "digest": "c2cbe8734ecbcb7e9240f0eea559a2e225a65e79f1a9b7af4e8ee9f5557802d06aa839394d109b0fae6b94b075e602b79fc0484e14435e8a55cad9f6b40834e2",
+      "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/ErVJRuWP/waystones-fabric-26.3-26.3.0.4.jar",
+      "group": "waystones"
+    },
+    {
+      "name": "shogi-fabric-26.3-26.3.0.3.jar",
+      "algorithm": "SHA512",
+      "digest": "f050b6360b188a82ca7e3fbb0d00eff4c02b9b39bc991fbddcf4a3588f594887d15f6421e50d5a7452a53ec35d44ec9b325d7826f77393af9543fe3383cb142d",
+      "url": "https://cdn.modrinth.com/data/bi4iCmsw/versions/9gkJoFhj/shogi-fabric-26.3-26.3.0.3.jar",
+      "group": "waystones"
+    },
+    {
+      "name": "balm-fabric-26.3-26.3.0.4.jar",
+      "algorithm": "SHA512",
+      "digest": "00fa0120319852015172ca378b6d920bd0d80d7f40863acf468dfa8160ac9f1068cf7f4a8c3f56cfcebd70e83bb3e38110fd0168ae8f75f1f0010e4026686e16",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/Y4W5Ikou/balm-fabric-26.3-26.3.0.4.jar",
+      "group": "waystones"
+    },
+    {
+      "name": "fabric-api-0.169.0+26.3.jar",
+      "algorithm": "SHA512",
+      "digest": "de3cf06d71059aeaf57f8e24ef32ca32316ef0d97b499998797807c30d87509868dad221d752658d50f0a4940342cd4dbe11ded3aa7a04b8c9c3c2c2c86b6772",
+      "url": "https://cdn.modrinth.com/data/P7dR8mSH/versions/nhe4QKNC/fabric-api-0.169.0%2B26.3.jar",
+      "group": "core"
+    },
+    {
+      "name": "Geyser-fabric.jar",
+      "algorithm": "SHA256",
+      "digest": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+      "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/fabric",
+      "group": "core"
+    },
+    {
+      "name": "advancednetherite-fabric-2.4.4-26.3.jar",
+      "url": "https://cdn.modrinth.com/data/CFX9ftUJ/versions/B1BwWD6L/advancednetherite-fabric-2.4.4-26.3.jar",
+      "algorithm": "SHA512",
+      "digest": "91e0d3d91621dae0dc7deae041ed3418a4db80580019b152d9522b6431eacb4b27cd23753e4d6bc975aa9d825a7ef99116c6363eb191746ccaa0c8e49d175524",
+      "group": "advancednetherite"
+    },
+    {
+      "name": "Re-Avaritia-fabric-26.3-1.4.5.jar",
+      "url": "https://cdn.modrinth.com/data/QeB3NRC5/versions/Rkl6MLaO/Re-Avaritia-fabric-26.3-1.4.5.jar",
+      "algorithm": "SHA512",
+      "digest": "a63d07829f918d8bfc54da5dd5807901a0e7b865a48bb555e6aff007bd4428070249a95d53f9eb5d02170268f12ef324959ba9d395c9616d913752c3ad9a9007",
+      "group": "avaritia"
+    },
+    {
+      "name": "cc-tweaked-26.3-fabric-1.122.0.jar",
+      "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/6Vr5Iwam/cc-tweaked-26.3-fabric-1.122.0.jar",
+      "algorithm": "SHA512",
+      "digest": "62be73a828c5f9fc6d155a7add22137ed67c66c7b585f70ae2cb29eea493356bd70fb6c397ee0d1db1071b058290b8e8edb2c07a544d47d75797fdd785fea531",
+      "group": "cc-tweaked"
+    }
+  ],
+  "neoforge": [
+    {
+      "name": "waystones-neoforge-26.3-26.3.0.4.jar",
+      "algorithm": "SHA512",
+      "digest": "2e6977b389ec4bb0472e125dc326410a68634233f4e3c9e1d821622dfae525c5987ce00b8bfd1d63aa89206a0320ba1727729c38525c7405e3f31d5e379e6f1a",
+      "url": "https://cdn.modrinth.com/data/LOpKHB2A/versions/D1XOenHL/waystones-neoforge-26.3-26.3.0.4.jar",
+      "group": "waystones"
+    },
+    {
+      "name": "shogi-neoforge-26.3-26.3.0.3.jar",
+      "algorithm": "SHA512",
+      "digest": "51e57e3f262ad3e055245486a8ea3376db42eee93024492f38554fafae6e75c966df05442ddf96369bff6c8d11415258e2bac8c7b747bb4de40885dfa8e7c05d",
+      "url": "https://cdn.modrinth.com/data/bi4iCmsw/versions/wFw6qDQV/shogi-neoforge-26.3-26.3.0.3.jar",
+      "group": "waystones"
+    },
+    {
+      "name": "balm-neoforge-26.3-26.3.0.4.jar",
+      "algorithm": "SHA512",
+      "digest": "f778be18bc029672951b5f0143cb17721eca0b4e0b33bc4f06305d245985685751ddc1957d48237fab6e472981f6cda83e433167d4cdfe033175921f87095112",
+      "url": "https://cdn.modrinth.com/data/MBAkmtvl/versions/7DRZpQu0/balm-neoforge-26.3-26.3.0.4.jar",
+      "group": "waystones"
+    },
+    {
+      "name": "Geyser-neoforge.jar",
+      "algorithm": "SHA256",
+      "digest": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+      "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/neoforge",
+      "group": "core"
+    },
+    {
+      "name": "advancednetherite-neoforge-2.4.4-26.3.jar",
+      "url": "https://cdn.modrinth.com/data/CFX9ftUJ/versions/oTOE7dCV/advancednetherite-neoforge-2.4.4-26.3.jar",
+      "algorithm": "SHA512",
+      "digest": "06d800ed2cc3bcc1ffceae8598f119271eeb021ac826c0addf7333f1620e3429d131aa47e3d81b91e8c116689769f7d84a830e0c971081d8fc76eb2325cb00f7",
+      "group": "advancednetherite"
+    },
+    {
+      "name": "Re-Avaritia-neoforge-26.3-1.4.5.jar",
+      "url": "https://cdn.modrinth.com/data/QeB3NRC5/versions/biOEaBFK/Re-Avaritia-neoforge-26.3-1.4.5.jar",
+      "algorithm": "SHA512",
+      "digest": "ee2247f169b743e7b10a7c26105a36a81e150cdb3fe8245641bb62a6182ddeb750ab681a8abcb0b5d06c70634be7c5b870351931b823b09dcaa61ccb28aee4e0",
+      "group": "avaritia"
+    },
+    {
+      "name": "appliedenergistics2-26.3.3-alpha.jar",
+      "url": "https://cdn.modrinth.com/data/XxWD5pD3/versions/xByGLM4z/appliedenergistics2-26.3.3-alpha.jar",
+      "algorithm": "SHA512",
+      "digest": "5224ebdb7afb5395d9a88672306036b9eb1856f395c9bddba53249d2f05264dfeae6bdbad40d6feaab6d4124e91a489be31c927001efa719e9f1571ae62272b8",
+      "group": "ae2"
+    },
+    {
+      "name": "guideme-26.3.7-alpha.jar",
+      "url": "https://cdn.modrinth.com/data/Ck4E7v7R/versions/fDhc3PEw/guideme-26.3.7-alpha.jar",
+      "algorithm": "SHA512",
+      "digest": "8baf0f39168b59faed239689a220fe041c490c09d71086ec5986e6b34463f0c56230cc0ba48c75fe8aaba9e30716416118d15d27ea938bee816d4f91557466f4",
+      "group": "ae2"
+    },
+    {
+      "name": "cc-tweaked-26.3-forge-1.122.0.jar",
+      "url": "https://cdn.modrinth.com/data/gu7yAYhd/versions/dNPuF2s9/cc-tweaked-26.3-forge-1.122.0.jar",
+      "algorithm": "SHA512",
+      "digest": "0ef8fabb8315d38bf04a61b35b5f1395c0fb75e0b0d84e46cf14786e693b5382c6e6733f517dee3ca4720b1378b1b79b318a54b95f087d42e550439e74e3cc5c",
+      "group": "cc-tweaked"
+    },
+    {
+      "name": "StorageDrawers-neoforge-26.3.0.2.jar",
+      "url": "https://cdn.modrinth.com/data/guitPqEi/versions/AOJN7xlI/StorageDrawers-neoforge-26.3.0.2.jar",
+      "algorithm": "SHA512",
+      "digest": "9efd5a7738366ea86a8be0fb8d30d401d9213d47c41a854ad3c019cd45e752a7e725552826926abc0f5cc24e8d5b2bfc1e42ae3b48a8e70f03ef3dfd9c67a891",
+      "group": "storagedrawers"
+    }
+  ]
+}

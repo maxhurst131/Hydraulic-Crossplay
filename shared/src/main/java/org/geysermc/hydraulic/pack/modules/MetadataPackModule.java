@@ -4,7 +4,6 @@ import net.kyori.adventure.text.Component;
 import org.apache.commons.lang3.StringUtils;
 import org.geysermc.hydraulic.Constants;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
-import org.geysermc.hydraulic.util.PackUtil;
 import org.geysermc.pack.bedrock.resource.BedrockResourcePack;
 import org.geysermc.pack.bedrock.resource.Manifest;
 import org.geysermc.pack.bedrock.resource.manifest.Header;
@@ -27,7 +26,10 @@ import java.util.UUID;
 public class MetadataPackModule implements AssetExtractor<ModInfo>, AssetConverter<ModInfo, Manifest>, AssetCombiner<Manifest> {
     private final ModInfo modInfo;
 
-    public MetadataPackModule(ModInfo modInfo) {
+    private final String packUuid;
+
+    public MetadataPackModule(ModInfo modInfo, String packUuid) {
+        this.packUuid = packUuid;
         this.modInfo = modInfo;
     }
 
@@ -48,13 +50,12 @@ public class MetadataPackModule implements AssetExtractor<ModInfo>, AssetConvert
         // Block culling rules need 1.21.80, and block texture variations are documented as needing 1.21.110
         header.minEngineVersion(new float[] { 1, 21, 110 });
 
-        // Generate the pack uuid from the mod file
-        String packUuid = PackUtil.getModUUID(mod.roots()).toString();
+        // Include the converter and all asset providers in the cache identity.
         header.uuid(packUuid);
 
         // Generate module uuid based on type
         for (Modules module : manifest.modules()) {
-            module.uuid(UUID.nameUUIDFromBytes((module.type + packUuid).getBytes()).toString());
+            module.uuid(UUID.nameUUIDFromBytes((module.type + packUuid).getBytes(java.nio.charset.StandardCharsets.UTF_8)).toString());
             module.description(mod.name().trim() + " " + StringUtils.capitalize(module.type));
         }
 

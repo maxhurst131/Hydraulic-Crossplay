@@ -1,0 +1,12 @@
+license="MIT"
+[[mods]]
+modId="hydraulic_qa"
+version="1.0.0"
+displayName="Hydraulic disposable server checks"
+[[mixins]]
+config="hydraulic-qa.mixins.json"
+[[dependencies.hydraulic_qa]]
+modId="hydraulic"
+type="required"
+ordering="AFTER"
+side="SERVER"

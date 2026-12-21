@@ -24,6 +24,11 @@ indra {
 
 tasks {
     processResources {
+        // Gradle must invalidate the expanded metadata even if only a property
+        // has changed and the template files themselves are unchanged.
+        inputs.property("modVersion", project.version.toString())
+        inputs.property("modDescription", project.description as String)
+        inputs.property("gameVersion", minecraftVersion)
         filesMatching(listOf("fabric.mod.json", "hydraulic.mixins.json", "META-INF/neoforge.mods.toml")) {
             expand(
                 "id" to "hydraulic",

@@ -3,6 +3,8 @@ package org.geysermc.hydraulic.block;
 import net.kyori.adventure.key.Key;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
+import org.joml.Quaternionf;
+import org.joml.Vector3f;
 import team.unnamed.creative.base.CubeFace;
 import team.unnamed.creative.base.Vector3Float;
 import team.unnamed.creative.blockstate.Variant;
@@ -75,6 +77,12 @@ public final class UvLockBaker {
             return null;
         }
 
+        return orient(model, x, y, true).toBuilder().key(bakedKey(model.key(), x, y)).build();
+    }
+
+    /** Move a part into its block's coordinate space before merging it with other parts. */
+    static Model orient(Model model, int x, int y, boolean uvLock) {
+        if (x % 360 == 0 && y % 360 == 0) return DefaultUvs.fill(model);
         int xTurns = Math.floorMod(x / 90, 4);
         int yTurns = Math.floorMod(y / 90, 4);
 
@@ -94,24 +102,61 @@ public final class UvLockBaker {
 
                 // Only default UVs are locked, custom UVs are kept as they are
                 boolean defaultUv = face.uv() == null || uvEquals(face.uv(), DefaultUvs.defaultUv(direction, element.from(), element.to()));
-                if (defaultUv) {
+                if (uvLock && defaultUv) {
                     faces.put(rotatedDirection, ElementFace.face(DefaultUvs.defaultUv(rotatedDirection, from, to), face.texture(), cullFace, 0, face.tintIndex()));
                 } else {
-                    faces.put(rotatedDirection, ElementFace.face(face.uv(), face.texture(), cullFace, face.rotation(), face.tintIndex()));
+                    var uv = face.uv() == null ? DefaultUvs.defaultUv(direction, element.from(), element.to()) : face.uv();
+                    int twist = uvLock ? 0 : faceRotation(direction, rotatedDirection, xTurns, yTurns);
+                    faces.put(rotatedDirection, ElementFace.face(uv, face.texture(), cullFace,
+                            Math.floorMod(face.rotation() + twist, 360), face.tintIndex()));
                 }
             }
 
-            elements.add(element.toBuilder()
-                    .from(from)
-                    .to(to)
-                    .faces(faces)
-                    .build());
+            var result = element.toBuilder().from(from).to(to).faces(faces);
+            if (element.rotation() != null) {
+                var local = element.rotation();
+                var pivot = rotate(local.origin(), BLOCK_CENTER, xTurns, yTurns);
+                Vector3Float angle = local.rotation();
+                // Conjugation by the block rotation changes the element's local rotation axes.
+                // For the common single-axis case the quarter-turn mapping is exact.
+                if ((angle.x() == 0 ? 0 : 1) + (angle.y() == 0 ? 0 : 1) + (angle.z() == 0 ? 0 : 1) <= 1) {
+                    angle = rotate(angle, Vector3Float.ZERO, xTurns, yTurns);
+                } else {
+                    float radians = (float) (Math.PI / 180);
+                    var basis = new Quaternionf().rotationYXZ(-y * radians, -x * radians, 0);
+                    var composed = new Quaternionf(basis).rotateXYZ(angle.x() * radians, angle.y() * radians, angle.z() * radians)
+                            .mul(basis.conjugate()).getEulerAnglesXYZ(new Vector3f());
+                    angle = new Vector3Float(composed.x / radians, composed.y / radians, composed.z / radians);
+                }
+                result.rotation(local.origin(pivot).rotation(angle));
+            }
+            elements.add(result.build());
         }
 
-        return model.toBuilder()
-                .key(bakedKey(model.key(), x, y))
-                .elements(elements)
-                .build();
+        return model.toBuilder().elements(elements).build();
+    }
+
+    // The U/V directions follow DefaultUvs. A rotated U pointing down the new face's V
+    // corresponds to a clockwise quarter-turn of the artwork on that face.
+    private static int faceRotation(CubeFace old, CubeFace target, int x, int y) {
+        CubeFace rotatedU = rotate(uAxis(old), x, y);
+        CubeFace u = uAxis(target);
+        if (rotatedU.axis() == u.axis()) return rotatedU == u ? 0 : 180;
+        CubeFace v = switch (target) {
+            case UP -> CubeFace.SOUTH;
+            case DOWN -> CubeFace.NORTH;
+            default -> CubeFace.DOWN;
+        };
+        return rotatedU == v ? 90 : 270;
+    }
+
+    private static CubeFace uAxis(CubeFace face) {
+        return switch (face) {
+            case WEST -> CubeFace.SOUTH;
+            case EAST -> CubeFace.NORTH;
+            case NORTH -> CubeFace.WEST;
+            default -> CubeFace.EAST;
+        };
     }
 
     /**

@@ -35,6 +35,9 @@ tasks {
 
     shadowJar {
         archiveClassifier.set("dev-shadow")
+        // Geyser-Fabric relocates the Bedrock protocol. Match its descriptors in our shared
+        // session mixins and block updates without bundling a second protocol library.
+        relocate("org.cloudburstmc.protocol", "org.geysermc.geyser.shaded.org.cloudburstmc.protocol")
         relocate("org.spongepowered.configurate", "org.geysermc.hydraulic.shaded.org.spongepowered.configurate")
     }
 
@@ -48,6 +51,7 @@ dependencies {
     api(libs.fabric.api)
     common(project(":shared")) { isTransitive = false }
     compileOnly(libs.geyser.api)
+    compileOnly("maven.modrinth:re-avaritia:Rkl6MLaO") { isTransitive = false }
 
     shadow(project(path = ":shared", configuration = "transformProductionFabric")) {
         isTransitive = false
@@ -76,6 +80,7 @@ dependencies {
 
 sourceSets {
     main {
+        java.srcDir(rootProject.file("adapters/src/main/java"))
         resources {
             srcDirs(project(":shared").sourceSets["main"].resources.srcDirs)
         }

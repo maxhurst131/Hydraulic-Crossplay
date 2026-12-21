@@ -1,7 +1,5 @@
 package org.geysermc.hydraulic.util;
 
-import com.google.common.hash.Hashing;
-import com.google.common.hash.HashingOutputStream;
 import com.mojang.logging.LogUtils;
 import net.kyori.adventure.key.Key;
 import org.geysermc.hydraulic.Constants;
@@ -11,16 +9,8 @@ import org.jetbrains.annotations.NotNull;
 import org.slf4j.Logger;
 import team.unnamed.creative.model.Model;
 
-import java.io.IOException;
-import java.io.OutputStream;
-import java.nio.charset.StandardCharsets;
-import java.nio.file.Files;
-import java.nio.file.Path;
 import java.util.ArrayList;
-import java.util.Collection;
 import java.util.List;
-import java.util.UUID;
-import java.util.stream.Stream;
 
 /**
  * Utility class for packs.
@@ -32,7 +22,7 @@ public class PackUtil {
         // TODO Sometimes things end up in the minecraft namespace when they shouldn't.
         //      We should look at the current mods resources to see if we find a match there first
         //      EG: betternether:wall_mushroom_red refrencing both mushroom_red_new (its own) and mushroom_block_inside (mc)
-        if (modelName.startsWith(Key.MINECRAFT_NAMESPACE)) {
+        if (modelName.startsWith(Key.MINECRAFT_NAMESPACE + ":")) {
             String modelValue = modelName.split(":")[1];
 
             // Need to use the Bedrock value for vanilla textures
@@ -42,8 +32,14 @@ public class PackUtil {
 
                 String value = output.substring(output.indexOf("/") + 1);
 
+                if (!modelValue.equals(output) && VanillaTextures.file(output) == null) {
+                    // Leave unknown names available to the client and other packs.
+                    // Do not request a Hydraulic alias we could not publish.
+                    value = modelValue.substring(modelValue.indexOf('/') + 1);
+                    return modelValue.startsWith("block/") ? VanillaTextures.terrain(value) : value;
+                }
                 if (modelValue.equals(output)) {
-                    return value;
+                    return modelValue.startsWith("block/") ? VanillaTextures.terrain(value) : value;
                 }
 
                 return Constants.MOD_ID + ":" + output;
@@ -52,7 +48,7 @@ public class PackUtil {
             return modelValue.substring(modelValue.indexOf("/") + 1);
         }
 
-        return modelName.replace("block/", "").replace("item/", "");
+        return modelName.replaceFirst(":(?:block|item)/", ":");
     }
 
     /**
@@ -79,7 +75,7 @@ public class PackUtil {
     }
 
     private static String blockTexturePath(@NotNull Key texture) {
-        return texture.value().replace("block/", "").replace(".png", "");
+        return texture.value().replaceFirst("^block/", "").replaceFirst("\\.png$", "");
     }
 
     /**
@@ -96,7 +92,7 @@ public class PackUtil {
 
         Model current = model;
         Key parentKey;
-        while ((parentKey = current.parent()) != null) {
+        while ((parentKey = current.parent()) != null && !keys.contains(parentKey) && keys.size() < 128) {
             keys.add(parentKey);
 
             Model parent = provider.model(parentKey);
@@ -108,22 +104,5 @@ public class PackUtil {
         }
 
         return keys;
-    }
-
-    public static UUID getModUUID(Collection<Path> modRoots) {
-        final HashingOutputStream hos = new HashingOutputStream(Hashing.murmur3_128(), OutputStream.nullOutputStream());
-        try (Stream<Path> stream = modRoots.parallelStream()) {
-            stream.flatMap(IOUtil.uncheckFunction(Files::walk)).sorted().forEachOrdered(p -> {
-                try {
-                    hos.write(p.toString().getBytes(StandardCharsets.UTF_8));
-                    if (Files.isRegularFile(p)) {
-                        Files.copy(p, hos);
-                    }
-                } catch (IOException e) {
-                    LOGGER.warn("Failed to hash {}", p, e);
-                }
-            });
-        }
-        return UUID.nameUUIDFromBytes(hos.hash().asBytes());
     }
 }

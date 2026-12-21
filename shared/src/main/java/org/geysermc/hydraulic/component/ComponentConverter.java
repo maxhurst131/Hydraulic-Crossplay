@@ -5,7 +5,6 @@ import net.minecraft.core.component.DataComponentMap;
 import net.minecraft.core.component.DataComponentType;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.component.TypedDataComponent;
-import net.minecraft.resources.ResourceKey;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.ai.attributes.Attributes;
 import net.minecraft.world.item.component.Tool;
@@ -17,7 +16,6 @@ import org.geysermc.geyser.api.item.custom.v2.component.java.*;
 import org.geysermc.geyser.api.util.CreativeCategory;
 import org.geysermc.geyser.api.util.Holders;
 import org.geysermc.geyser.api.util.Identifier;
-import org.geysermc.hydraulic.util.HydraulicKey;
 
 import java.util.HashMap;
 import java.util.Map;
@@ -84,7 +82,7 @@ public class ComponentConverter {
             );
         });
         addComponentConversion(DataComponents.USE_COOLDOWN, (component, map, definition, options) -> {
-            Identifier location = component.cooldownGroup().map(HydraulicKey::of).orElse(null);
+            Identifier location = component.cooldownGroup().map(id -> Identifier.of(id.toString())).orElse(null);
             definition.component(
                     JavaItemDataComponents.USE_COOLDOWN,
                     JavaUseCooldown.builder()
@@ -95,14 +93,17 @@ public class ComponentConverter {
         addComponentConversion(DataComponents.TOOL, (component, map, definition, options) -> {
             JavaTool.Builder toolProperties = JavaTool.builder()
                     .canDestroyBlocksInCreative(component.canDestroyBlocksInCreative())
-                    .defaultMiningSpeed(component.defaultMiningSpeed());
+                    // Geyser's builder requires a positive number even for configurators
+                    // that cannot mine. ToolDefaults restores the exact Java value (including
+                    // zero) once this session's registries are ready.
+                    .defaultMiningSpeed(component.defaultMiningSpeed() > 0 ? component.defaultMiningSpeed() : 1.0F);
 
+            var seen = new java.util.HashSet<JavaTool.Rule>();
             for (Tool.Rule toolRule : component.rules()) {
-                if (toolRule.speed().isEmpty()) continue;
-
-                toolProperties.rule(
-                        JavaTool.Rule.of(toHolders(toolRule.blocks()), toolRule.speed().get())
-                );
+                if (toolRule.speed().isEmpty() || !(toolRule.speed().get() > 0)
+                        || toolRule.blocks().unwrap().map(tag -> false, java.util.List::isEmpty)) continue;
+                var rule = JavaTool.Rule.of(toHolders(toolRule.blocks()), toolRule.speed().get());
+                if (seen.add(rule)) toolProperties.rule(rule);
             }
 
             definition.component(
@@ -166,13 +167,10 @@ public class ComponentConverter {
     private static Holders toHolders(HolderSet<?> holderSet) {
         return holderSet.unwrap()
                 .map(
-                        tag -> Holders.ofTag(HydraulicKey.of(tag.location())),
+                        tag -> Holders.ofTag(Identifier.of(tag.location().toString())),
                         holders -> Holders.of(
                                 holders.stream()
-                                        .map(holder -> (Identifier) HydraulicKey.of(
-                                                holder.unwrapKey().map(ResourceKey::identifier)
-                                                        .orElseThrow()
-                                        ))
+                                        .map(holder -> Identifier.of(holder.unwrapKey().orElseThrow().identifier().toString()))
                                         .toList()
                         )
                 );

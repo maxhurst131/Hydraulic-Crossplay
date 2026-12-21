@@ -3,12 +3,12 @@ package org.geysermc.hydraulic.item;
 import com.google.auto.service.AutoService;
 import net.kyori.adventure.key.Key;
 import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.core.component.DataComponents;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.BowItem;
 import org.geysermc.hydraulic.pack.PackModule;
 import org.geysermc.hydraulic.pack.TexturePackModule;
 import org.geysermc.hydraulic.pack.context.PackPostProcessContext;
-import org.geysermc.hydraulic.util.HydraulicKey;
 import org.geysermc.pack.bedrock.resource.BedrockResourcePack;
 import org.geysermc.pack.bedrock.resource.attachables.Attachable;
 import org.geysermc.pack.bedrock.resource.attachables.Attachables;
@@ -18,7 +18,9 @@ import org.geysermc.pack.bedrock.resource.render_controllers.RenderControllers;
 import org.geysermc.pack.bedrock.resource.render_controllers.rendercontrollers.Arrays;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import team.unnamed.creative.ResourcePack;
+import org.geysermc.hydraulic.pack.PackLogListener;
+import org.geysermc.hydraulic.pack.GeneratedModels;
+import org.geysermc.pack.converter.type.model.ModelStitcher;
 import team.unnamed.creative.item.ConditionItemModel;
 import team.unnamed.creative.item.Item;
 import team.unnamed.creative.item.ItemModel;
@@ -69,7 +71,7 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
     }
 
     private void postProcess(@NotNull PackPostProcessContext<BowPackModule> context) {
-        ResourcePack assets = context.javaResourcePack();
+        var images = new GearTextures(context);
         BedrockResourcePack bedrockPack = context.bedrockResourcePack();
 
         List<BowItem> bowItems = context.registryValues(BuiltInRegistries.ITEM).stream()
@@ -84,16 +86,28 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
 
             // Bow item definitions are a condition on using_item, with the pulling
             // frames as a range dispatch on use_duration when the bow is in use
-            Item item = assets.item(HydraulicKey.of(bowLocation));
-            if (item == null
-                    || !(item.model() instanceof ConditionItemModel conditionModel)
-                    || !(conditionModel.onFalse() instanceof ReferenceItemModel standbyModel)
-                    || !(conditionModel.onTrue() instanceof RangeDispatchItemModel pullingModel)) {
+            var definition = bowItem.components().get(DataComponents.ITEM_MODEL);
+            Item item = context.definition(Key.key((definition == null ? bowLocation : definition).toString()));
+            ReferenceItemModel standbyModel;
+            RangeDispatchItemModel pullingModel;
+            boolean idleInRange;
+            if (item != null && item.model() instanceof ConditionItemModel condition
+                    && condition.onFalse() instanceof ReferenceItemModel idle
+                    && condition.onTrue() instanceof RangeDispatchItemModel range) {
+                standbyModel = idle;
+                pullingModel = range;
+                idleInRange = false;
+            } else if (item != null && item.model() instanceof RangeDispatchItemModel range
+                    && range.fallback() instanceof ReferenceItemModel idle) {
+                standbyModel = idle;
+                pullingModel = range;
+                idleInRange = true;
+            } else {
                 context.logger().warn("Bow {} has an unsupported item definition, skipping", bowLocation);
                 continue;
             }
 
-            String defaultTexture = getTextureFromModel(context, assets, standbyModel.model());
+            String defaultTexture = getTextureFromModel(context, images, standbyModel.model());
             if (defaultTexture == null) {
                 context.logger().warn("Bow {} has no layer0 texture, skipping", bowLocation);
                 continue;
@@ -104,7 +118,7 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
             textures.put("default", defaultTexture);
 
             List<ItemModel> pullingFrames = new ArrayList<>();
-            pullingFrames.add(pullingModel.fallback());
+            if (!idleInRange) pullingFrames.add(pullingModel.fallback());
             pullingModel.entries().stream()
                     .sorted(Comparator.comparingDouble(RangeDispatchItemModel.Entry::threshold))
                     .map(RangeDispatchItemModel.Entry::model)
@@ -117,7 +131,7 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
                     continue;
                 }
 
-                String frameTexture = getTextureFromModel(context, assets, frameModel.model());
+                String frameTexture = getTextureFromModel(context, images, frameModel.model());
                 if (frameTexture == null) {
                     context.logger().warn("Bow pulling model {} has no layer0 texture, skipping", frameModel.model());
                     continue;
@@ -126,6 +140,7 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
                 textures.put("bow_pulling_" + i, frameTexture);
             }
 
+            for (int i = 0; i < 3; i++) textures.putIfAbsent("bow_pulling_" + i, defaultTexture);
             Attachables bowAttachable = new Attachables();
             bowAttachable.formatVersion("1.10.0");
 
@@ -143,7 +158,7 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
             attachable.description(description);
             bowAttachable.attachable(attachable);
 
-            bedrockPack.addAttachable(bowAttachable, "attachables/" + bowLocation.getPath() + ".json");
+            bedrockPack.addAttachable(bowAttachable, "attachables/" + GeneratedModels.filename(Key.key(bowLocation.toString())) + ".json");
         }
 
         RenderControllers renderController = new RenderControllers();
@@ -178,8 +193,10 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
     }
 
     @Nullable
-    private String getTextureFromModel(@NotNull PackPostProcessContext<BowPackModule> context, @NotNull ResourcePack assets, @NotNull Key modelKey) {
-        Model model = assets.model(modelKey);
+    private String getTextureFromModel(@NotNull PackPostProcessContext<BowPackModule> context, @NotNull GearTextures images, @NotNull Key modelKey) {
+        Model raw = context.modelProvider().model(modelKey);
+        if (raw == null) return null;
+        Model model = new ModelStitcher(context.modelProvider(), raw, new PackLogListener(context.logger())).stitch();
         if (model == null) {
             return null;
         }
@@ -189,7 +206,7 @@ public class BowPackModule extends TexturePackModule<BowPackModule> {
             return null;
         }
 
-        return getOutputFromModel(context, layers.getFirst().key()).replace(".png", "");
+        return images.bind(layers.getFirst().key());
     }
 
     @Override

@@ -5,7 +5,12 @@ import net.minecraft.core.DefaultedRegistry;
 import net.minecraft.core.Registry;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
+import net.kyori.adventure.key.Key;
 import org.geysermc.hydraulic.HydraulicImpl;
+import team.unnamed.creative.equipment.Equipment;
+import team.unnamed.creative.texture.Texture;
+import org.geysermc.hydraulic.pack.CompatibilityReport;
+import org.geysermc.hydraulic.pack.GeneratedModels;
 import org.geysermc.hydraulic.pack.PackModule;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
 import org.geysermc.hydraulic.storage.ModStorage;
@@ -20,7 +25,7 @@ import java.util.List;
  * @param <T> the module type
  */
 public class PackContext<T extends PackModule<T>> {
-    private final HydraulicImpl hydraulic;
+    protected final HydraulicImpl hydraulic;
     private final ModInfo mod;
     private final T module;
     private final Logger logger;
@@ -60,6 +65,30 @@ public class PackContext<T extends PackModule<T>> {
     @NotNull
     public T module() {
         return this.module;
+    }
+
+    public team.unnamed.creative.item.Item definition(Key key) {
+        return hydraulic.getPackManager().definition(key);
+    }
+
+    public org.geysermc.hydraulic.block.BlockFamilies families() {
+        return hydraulic.getPackManager().families();
+    }
+
+    public GeneratedModels generated() {
+        return hydraulic.getPackManager().generated();
+    }
+
+    public Texture texture(Key key) {
+        return hydraulic.getPackManager().texture(key);
+    }
+
+    public Equipment equipment(Key key) {
+        return hydraulic.getPackManager().equipment(key);
+    }
+
+    public CompatibilityReport report() {
+        return hydraulic.getPackManager().report();
     }
 
     /**

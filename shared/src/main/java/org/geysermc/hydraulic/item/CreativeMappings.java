@@ -327,7 +327,7 @@ public class CreativeMappings {
         return null;
     }
 
-    private static CreativeMapping getMapping(Block block) {
+    public static CreativeMapping getMapping(Block block) {
         Class<? extends Block> blockClass = block.getClass();
         BlockState blockState = block.defaultBlockState();
 

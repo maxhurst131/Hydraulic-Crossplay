@@ -1,6 +1,10 @@
 package org.geysermc.hydraulic.platform;
 
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import org.geysermc.hydraulic.menu.ItemStorageMenu;
+import org.geysermc.hydraulic.menu.BucketStorage;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
@@ -61,4 +65,13 @@ public interface HydraulicBootstrap {
      * Register a listener for the stop server event
      */
     void registerServerStop(Consumer<MinecraftServer> listenerAction);
+
+    /** Loader-specific virtual inventories may bind to different mod APIs on each platform. */
+    default @Nullable ItemStorageMenu itemStorage(String id, ServerPlayer player, AbstractContainerMenu menu) {
+        return null;
+    }
+
+    default @Nullable BucketStorage bucket(AbstractContainerMenu menu) {
+        return null;
+    }
 }

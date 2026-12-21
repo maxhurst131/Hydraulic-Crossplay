@@ -1,31 +1,27 @@
-# Hydraulic
+# Hydraulic Crossplay
 
-[![License: MIT](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![Discord](https://img.shields.io/discord/613163671870242838.svg?color=%237289da&label=discord)](https://discord.gg/geysermc)
+**Unofficial, experimental source preview.** This is an independent fork of [GeyserMC/Hydraulic](https://github.com/GeyserMC/Hydraulic), not an official release from GeyserMC or CubeCraft. Hydraulic is a server-side companion to Geyser that helps Bedrock players join modded Java servers. This fork expands translation for modded items and block models, works on selected machine interfaces, and reduces the size of large Bedrock block palettes. It does not run Java client mods on Bedrock.
 
-Hydraulic is a companion to Geyser which allows for Bedrock players to join modded Minecraft: Java Edition servers. 
+## Scope
 
-Hydraulic is an open collaboration project by [CubeCraft Games](https://cubecraft.net).
+- Source checkpoint: Crossplay 4 development build, checkpoint 36. Upstream base: [1ebc510](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b).
+- Tested server target: Minecraft Java 26.3, JDK 25, Geyser 2.12.2 build 1333; Fabric and NeoForge. See [development notes](DEVELOPMENT.md) for exact runs and dependency versions.
+- Headless Bedrock peers exercised packet translation and selected interactions. Retail Bedrock device behaviour for this checkpoint is **not verified**. A large cold-start fixture also hit the server watchdog on one run; a retry passed.
+- Use a disposable test world. This preview is not ready for a production server. No server files, game or dependency JARs, accounts, test logs or recovery archives are distributed in this source preview.
 
-## What is Hydraulic?
-Hydraulic is a server-side mod, which allows for Bedrock players to join modded Minecraft: Java Edition servers. This project works alongside [Geyser](https://github.com/GeyserMC/Geyser) to make this possible.
+## Build
 
-### This project is still in very early development and should not be used on production setups! You can get [Hydraulic](https://geysermc.org/download?project=other-projects&hydraulic=expanded) from the GeyserMC website.
+From the repository root with JDK 25:
 
-## Contributing
-Any contributions are appreciated. Please feel free to reach out to us on [Discord](https://discord.gg/geysermc) if
-you're interested in helping out with Hydraulic.
+```sh
+./gradlew :shared:test --tests org.geysermc.hydraulic.block.PermutationTableTest
+./gradlew :fabric:mergeShadowAndJarJar :neoforge:mergeShadowAndJarJar
+```
 
-### Project Setup
-1. Clone the repo to your computer.
-2. Navigate to the Hydraulic root directory and run `git submodule update --init --recursive`. This command downloads all the needed submodules for Hydraulic and is a crucial step in this process.
-3. If your default JVM/JDK is not Java 25, please set your IDE to use a valid Java 25 JVM. Otherwise, you will run into an error while building Hydraulic. 
-4. The project should import into your IDE after the loom setup is complete. For more detailed information, see the [Fabric setup](https://docs.fabricmc.net/develop/getting-started/setting-up).
-5. Use `./gradlew build` to compile a jar file, or use `./gradlew :fabric:runServer` to run a server with Hydraulic installed. Make sure you have Geyser in your `mods` folder along with Hydraulic!
+On Windows, use `gradlew.bat`. The first build requires network access for dependencies. Install only the merged JAR for your loader, alongside the matching Geyser build. See [test server setup](START-HERE.md) and the [integration harness](integration/README.md). Do not keep both loader JARs in one server.
 
-## Links:
-- Website: https://geysermc.org
-- Docs: https://geysermc.org/wiki/other/hydraulic
-- Download: https://geysermc.org/download?project=other-projects&hydraulic=expanded
-- Discord: https://discord.gg/geysermc
-- Donate: https://opencollective.com/geysermc
+When reporting a problem, include your loader, Minecraft/Geyser/Bedrock versions, the exact content mods, and the first relevant error, with account details and private server addresses removed.
+
+## Attribution
+
+Upstream Hydraulic and its contributors are credited in the original [MIT licence](LICENSE) and file notices. Retaining the `hydraulic` mod ID is for compatibility; do not install this fork together with upstream Hydraulic.

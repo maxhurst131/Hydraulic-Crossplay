@@ -23,19 +23,18 @@ import org.geysermc.hydraulic.pack.context.PackEventContext;
 import org.geysermc.hydraulic.pack.context.PackPostProcessContext;
 import org.geysermc.hydraulic.pack.context.PackPreProcessContext;
 import org.geysermc.hydraulic.component.ComponentConverter;
-import org.geysermc.hydraulic.util.HydraulicKey;
 import org.geysermc.hydraulic.util.ImageUtil;
 import org.geysermc.hydraulic.util.PackUtil;
-import org.geysermc.pack.bedrock.resource.BedrockResourcePack;
 import org.geysermc.pack.converter.type.model.ModelStitcher;
 import org.jetbrains.annotations.NotNull;
 import org.jetbrains.annotations.Nullable;
-import team.unnamed.creative.ResourcePack;
-import team.unnamed.creative.item.*;
+import team.unnamed.creative.item.ItemModel;
+import team.unnamed.creative.item.ReferenceItemModel;
+import team.unnamed.creative.item.tint.KeyedAndBackedTintSource;
+import team.unnamed.creative.item.tint.CustomModelDataTintSource;
 import team.unnamed.creative.item.tint.ConstantTintSource;
 import team.unnamed.creative.item.tint.GrassTintSource;
 import team.unnamed.creative.model.Model;
-import team.unnamed.creative.model.ModelTexture;
 import team.unnamed.creative.texture.Texture;
 
 import java.awt.image.BufferedImage;
@@ -43,64 +42,29 @@ import java.util.*;
 
 @AutoService(PackModule.class)
 public class ItemPackModule extends TexturePackModule<ItemPackModule> {
-    private final Set<Identifier> itemsWith2dIcon = new LinkedHashSet<>();
-    private final Set<Identifier> handheldItems = new LinkedHashSet<>();
-    private final Map<String, String> itemBuiltinTexture = new HashMap<>();
-    private final Map<Identifier, Integer> itemTints = new HashMap<>();
+    private final Map<Identifier, byte[]> icons = new HashMap<>();
+    private final Set<Identifier> handheldItems = new HashSet<>();
     private BufferedImage grassColormap;
 
     public ItemPackModule() {
         this.listenOn(GeyserDefineCustomItemsEvent.class, this::onDefineCustomItems);
-
         this.preProcess(this::preProcess);
         this.postProcess(this::postProcess);
     }
 
-    private void handleModel(@NotNull PackPreProcessContext<ItemPackModule> context, ItemModel itemModel, Identifier itemLocation) {
-        if (itemModel instanceof ReferenceItemModel referenceModel) {
-            // Bedrock can't tint item icons, so the tint is baked into the texture instead
-            if (!referenceModel.tints().isEmpty()) {
-                switch (referenceModel.tints().getFirst()) {
-                    case ConstantTintSource constantTint -> itemTints.put(itemLocation, constantTint.tint());
-                    case GrassTintSource grassTint -> {
-                        Integer grassColor = grassColor(context, grassTint.temperature(), grassTint.downfall());
-                        if (grassColor != null) {
-                            itemTints.put(itemLocation, grassColor);
-                        }
-                    }
-                    default -> {
-                    }
-                }
-            }
-
-            Key modelKey = referenceModel.model();
-            Model model = context.modelProvider().model(modelKey);
-            if (model == null) {
-                context.logger().debug("Could not resolve model {} for item {}", modelKey, itemLocation);
-                return;
-            }
-
-            // Build the list of all parents in the model chain
-            List<Key> parents = PackUtil.modelParents(context.modelProvider(), model);
-
-            if (parents.contains(Model.ITEM_HANDHELD)) {
-                itemsWith2dIcon.add(itemLocation); // item/handheld has the parent item/generated, so lets assume it's 2D
-                handheldItems.add(itemLocation);
-            } else if (parents.contains(Model.ITEM_GENERATED) || parents.contains(Model.BUILT_IN_GENERATED)) {
-                itemsWith2dIcon.add(itemLocation);
-            }
-        } else if (itemModel instanceof SelectItemModel selectModel) { // See if we can actually do select models here
-            handleModel(context, selectModel.fallback(), itemLocation);
-        } else if (itemModel instanceof ConditionItemModel conditionModel) {
-            handleModel(context, conditionModel.onTrue(), itemLocation);
-        } else if (itemModel instanceof CompositeItemModel compositeModel) { // TODO: See if we can stitch together item models, for now this will use just the first model
-            List<ItemModel> models = compositeModel.models();
-            if (!models.isEmpty()) {
-                handleModel(context, models.getFirst(), itemLocation);
-            }
-        } else if (itemModel instanceof RangeDispatchItemModel rangeDispatchModel) {
-            handleModel(context, rangeDispatchModel.fallback(), itemLocation);
+    private int[] tints(PackPreProcessContext<ItemPackModule> context, ReferenceItemModel reference) {
+        int[] tints = new int[reference.tints().size()];
+        for (int i = 0; i < tints.length; i++) {
+            tints[i] = switch (reference.tints().get(i)) {
+                case ConstantTintSource c -> c.tint();
+                case KeyedAndBackedTintSource s -> s.defaultTint();
+                case CustomModelDataTintSource s -> s.defaultTint();
+                case GrassTintSource grass -> Objects.requireNonNullElse(
+                        grassColor(context, grass.temperature(), grass.downfall()), -1);
+                default -> -1;
+            };
         }
+        return tints;
     }
 
     /**
@@ -129,87 +93,93 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
     }
 
     private void preProcess(@NotNull PackPreProcessContext<ItemPackModule> context) {
-        for (team.unnamed.creative.item.Item item : context.assets(ResourcePack::items)) {
-            Identifier itemLocation = HydraulicKey.of(item.key()).identifier();
-            handleModel(context, item.model(), itemLocation);
-        }
-
-        List<Item> items = context.registryValues(BuiltInRegistries.ITEM);
-        PackLogListener packLogListener = new PackLogListener(context.logger());
+        var items = context.registryValues(BuiltInRegistries.ITEM);
+        var renderer = new ItemIconRenderer(context::texture);
+        var listener = new PackLogListener(context.logger());
+        int count = 0;
         for (Item item : items) {
-            Identifier itemLocation = BuiltInRegistries.ITEM.getKey(item);
-
-            Model baseModel = context.modelProvider().model(Key.key(itemLocation.getNamespace(), "item/" + itemLocation.getPath()));
-            if (baseModel == null) {
-                continue;
-            }
-
-            Model model = new ModelStitcher(context.modelProvider(), baseModel, packLogListener).stitch();
-            if (model == null) {
-                continue;
-            }
-
-            List<ModelTexture> layers = model.textures().layers();
-            if (layers == null || layers.isEmpty()) {
-                continue;
-            }
-
-            Key layer0 = layers.getFirst().key();
-
-            if (layer0 != null && layer0.namespace().equals(Key.MINECRAFT_NAMESPACE)) {
-                itemBuiltinTexture.put(itemLocation.toString(), PackUtil.getTextureName(layer0.toString()));
+            var id = BuiltInRegistries.ITEM.getKey(item);
+            try {
+                var definitionId = item.components().get(DataComponents.ITEM_MODEL);
+                if (definitionId == null) definitionId = id;
+                context.report().modelAlias(id, definitionId);
+                var key = Key.key(definitionId.getNamespace(), definitionId.getPath());
+                var definition = context.definition(key);
+                var parts = definition == null ? List.<ReferenceItemModel>of() :
+                        ItemIconModel.parts(definition.model(), ref -> context.modelProvider().model(ref.model()) != null
+                                || context.texture(ref.model()) != null);
+                if (parts.isEmpty()) {
+                    var fallback = Key.key(key.namespace(), "item/" + key.value());
+                    if (context.modelProvider().model(fallback) != null) parts = List.of(ItemModel.reference(fallback));
+                }
+                List<BufferedImage> layers = new ArrayList<>();
+                for (var ref : parts) {
+                    var raw = context.modelProvider().model(ref.model());
+                    if (raw == null) {
+                        var image = renderer.image(ref.model());
+                        if (image != null) layers.add(image);
+                        continue;
+                    }
+                    if (PackUtil.modelParents(context.modelProvider(), raw).contains(Model.ITEM_HANDHELD)) handheldItems.add(id);
+                    var stitched = new ModelStitcher(context.modelProvider(), raw, listener).stitch();
+                    if (stitched == null) continue;
+                    var layer = renderer.render(stitched, tints(context, ref));
+                    if (layer != null) layers.add(layer);
+                }
+                var icon = ItemIconRenderer.overlay(layers);
+                if (icon == null) icon = renderer.image(Key.key(key.namespace(), "item/" + key.value()));
+                if (icon == null && item instanceof BlockItem block) {
+                    var blockKey = Key.key(BuiltInRegistries.BLOCK.getKey(block.getBlock()).toString());
+                    var view = context.generated().blockIcon(blockKey);
+                    if (view != null) icon = renderer.render(view, new int[0]);
+                }
+                if (icon == null && id.toString().equals("ae2:facade")) {
+                    // The cover material varies per stack. Use AE2's translucent cover for its static icon.
+                    icon = renderer.image(Key.key("ae2:part/translucent_facade"));
+                }
+                if (icon == null && !(item instanceof BlockItem)) {
+                    icon = FluidIcons.render(context.mod(), key, renderer::image);
+                    if (icon != null) context.report().fluidIcon(id);
+                }
+                if (icon == null && !(item instanceof BlockItem)) {
+                    // Custom Java-only renderers still need a defined atlas entry on Bedrock.
+                    // An explicit stack marker is preferable to suggesting a specific material.
+                    icon = ItemIconRenderer.stackMarker();
+                    context.report().genericIcon(id);
+                    context.logger().info("Using a generic inventory marker for {}", id);
+                }
+                byte[] png = icon == null ? null : ImageUtil.toPng(icon);
+                if (png != null) {
+                    icons.put(id, png);
+                    count++;
+                } else {
+                    context.logger().debug("No static GUI sprite for {}", id);
+                }
+            } catch (RuntimeException e) {
+                context.logger().warn("Unable to render inventory icon {}: {}", id, e.getMessage());
             }
         }
+        for (Item item : items) {
+            if (item instanceof BlockItem blockItem) {
+                context.families().itemIcon(BuiltInRegistries.BLOCK.getKey(blockItem.getBlock()),
+                        icons.containsKey(BuiltInRegistries.ITEM.getKey(item)));
+            }
+        }
+        if (!items.isEmpty()) context.logger().info("Inventory icons for {}: {} of {}", context.mod().id(), count, items.size());
     }
 
     private void postProcess(@NotNull PackPostProcessContext<ItemPackModule> context) {
-        ResourcePack assets = context.javaResourcePack();
-        BedrockResourcePack bedrockPack = context.bedrockResourcePack();
-
-        List<Item> items = context.registryValues(BuiltInRegistries.ITEM);
-
-        context.logger().info("Items to convert: {} in mod {}", items.size(), context.mod().id());
-
-        PackLogListener packLogListener = new PackLogListener(context.logger());
-        for (Item item : items) {
-            Identifier itemLocation = BuiltInRegistries.ITEM.getKey(item);
-
-            Model baseModel = assets.model(Key.key(itemLocation.getNamespace(), "item/" + itemLocation.getPath()));
-            if (baseModel == null) {
-                if (!(item instanceof BlockItem)) {
-                    context.logger().warn("Item {} has no item model, skipping", itemLocation);
-                }
-                continue;
-            }
-
-            Model model = new ModelStitcher(context.modelProvider(), baseModel, packLogListener).stitch();
-
-            List<ModelTexture> layers = model.textures().layers();
-            if (layers == null || layers.isEmpty()) {
-                // Don't warn if a block as they can use the block model
-                if (!(item instanceof BlockItem)) {
-                    context.logger().warn("Item {} has no layer0 texture, skipping", itemLocation);
-                }
-
-                continue;
-            }
-
-            ModelTexture layer0 = layers.getFirst();
-            String outputLoc = getOutputFromModel(context, layer0.key()); // TODO: sort this out, layer0.key() can be null, but the method we use doesn't want that
-
-            // Bake the constant tint into the texture
-            Integer tint = itemTints.get(itemLocation);
-            if (tint != null) {
-                Texture texture = assets.texture(Key.key(layer0.key().namespace(), layer0.key().value() + ".png"));
-                BufferedImage image = texture == null ? null : ImageUtil.read(texture.data());
-                byte[] tintedPng = image == null ? null : ImageUtil.toPng(ImageUtil.tint(image, tint));
-                if (tintedPng != null) {
-                    outputLoc = outputLoc.replace(".png", "_carried.png");
-                    bedrockPack.addExtraFile(tintedPng, outputLoc);
-                }
-            }
-
-            bedrockPack.addItemTexture(itemLocation.toString(), outputLoc.replace(".png", ""));
+        var pack = context.bedrockResourcePack();
+        for (Item item : context.registryValues(BuiltInRegistries.ITEM)) {
+            Identifier id = BuiltInRegistries.ITEM.getKey(item);
+            byte[] png = icons.get(id);
+            if (png == null) continue;
+            // Registry path, definition path and actual model paths can all differ.
+            // Keep the atlas key, but publish a bounded, case-safe Bedrock file name.
+            var hash = UUID.nameUUIDFromBytes(id.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
+            String path = "textures/items/hydraulic/" + hash;
+            pack.addExtraFile(png, path + ".png");
+            pack.addItemTexture(id.toString(), path);
         }
     }
 
@@ -237,16 +207,8 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
                 CustomItemBedrockOptions.Builder customItemOptions = CustomItemBedrockOptions.builder()
                         .allowOffhand(true);
 
-                // Allow minecraft namespace texture to be used (remapped as hydraulic)
-                if (itemBuiltinTexture.containsKey(itemLocation.toString())) {
-                    customItemOptions.icon(itemBuiltinTexture.get(itemLocation.toString()));
-                }
-
-                // Add the icon if it should have an icon
-                boolean is2d = itemsWith2dIcon.contains(itemLocation);
-                if (is2d) {
-                    customItemOptions.icon(itemLocation.toString());
-                }
+                boolean is2d = icons.containsKey(itemLocation);
+                if (is2d) customItemOptions.icon(itemLocation.toString());
 
                 // Make it handheld if need be
                 if (handheldItems.contains(itemLocation)) {
@@ -294,10 +256,9 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
                     // This fixes animations sometimes not showing
                     Block block = blockItem.getBlock();
 
-                    customItemDefinition.component(
-                            GeyserItemDataComponents.BLOCK_PLACER,
-                            GeyserBlockPlacer.of(HydraulicKey.of(BuiltInRegistries.BLOCK.getKey(block)), !is2d)
-                    );
+                    Identifier id = BuiltInRegistries.BLOCK.getKey(block);
+                    var placement = org.geysermc.geyser.api.util.Identifier.of(id.getNamespace(), context.families().name(id));
+                    customItemDefinition.component(GeyserItemDataComponents.BLOCK_PLACER, GeyserBlockPlacer.of(placement, !is2d));
 
                     CreativeMappings.setupBlock(block, customItemOptions);
                 }
@@ -313,6 +274,7 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
                 customItemDefinition.bedrockOptions(customItemOptions);
 
                 event.register(customItemDefinition.build());
+                context.report().registeredItem(itemLocation, is2d);
             } catch (Exception e) {
                 context.logger().error("Unable to register {}:", itemLocation, e);
             }

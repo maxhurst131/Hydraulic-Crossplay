@@ -48,6 +48,7 @@ dependencies {
     common(project(":shared")) { isTransitive = false }
     neoForge(libs.neoforge)
     compileOnly(libs.geyser.api)
+    compileOnly("maven.modrinth:re-avaritia:biOEaBFK") { isTransitive = false }
 
     shadow(project(path = ":shared", configuration = "transformProductionNeoForge")) { isTransitive = false }
 
@@ -102,6 +103,7 @@ tasks {
 
 sourceSets {
     main {
+        java.srcDir(rootProject.file("adapters/src/main/java"))
         resources {
             srcDirs(project(":shared").sourceSets["main"].resources.srcDirs)
         }

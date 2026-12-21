@@ -1,0 +1,17 @@
+{
+  "graveyard:corrupted_evoker": {
+    "model": "geckolib/models/corrupted_illager.geo.json",
+    "texture": "textures/entity/corrupted_evoker_1.png",
+    "animationGroup": "corrupted_illager"
+  },
+  "graveyard:corrupted_pillager": {
+    "model": "geckolib/models/corrupted_illager.geo.json",
+    "texture": "textures/entity/corrupted_pillager_1.png",
+    "animationGroup": "corrupted_illager"
+  },
+  "graveyard:corrupted_vindicator": {
+    "model": "geckolib/models/corrupted_illager.geo.json",
+    "texture": "textures/entity/corrupted_vindicator_1.png",
+    "animationGroup": "corrupted_illager"
+  }
+}

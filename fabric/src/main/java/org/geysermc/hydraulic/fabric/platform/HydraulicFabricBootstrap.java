@@ -9,6 +9,11 @@ import net.fabricmc.loader.api.Version;
 import net.fabricmc.loader.api.VersionParsingException;
 import net.fabricmc.loader.api.metadata.ModOrigin;
 import net.minecraft.server.MinecraftServer;
+import net.minecraft.server.level.ServerPlayer;
+import net.minecraft.world.inventory.AbstractContainerMenu;
+import org.geysermc.hydraulic.menu.ItemStorageMenu;
+import org.geysermc.hydraulic.menu.BucketStorage;
+import org.geysermc.hydraulic.avaritia.BucketContents;
 import org.geysermc.hydraulic.fabric.FabricUtil;
 import org.geysermc.hydraulic.platform.HydraulicBootstrap;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
@@ -93,5 +98,17 @@ public class HydraulicFabricBootstrap implements HydraulicBootstrap {
     @Override
     public void registerServerStop(Consumer<MinecraftServer> listenerAction) {
         ServerLifecycleEvents.SERVER_STOPPING.register(listenerAction::accept);
+    }
+
+    @Override
+    public @Nullable ItemStorageMenu itemStorage(String id, ServerPlayer player, AbstractContainerMenu menu) {
+        if ("avaritia:tesseract".equals(id) || "avaritia:tesseract_channel".equals(id)) return Tesseract.open(player, menu);
+        if ("avaritia:infinity_chest".equals(id)) return AvaritiaChest.open(player, menu);
+        return null;
+    }
+
+    @Override
+    public @Nullable BucketStorage bucket(AbstractContainerMenu menu) {
+        return BucketContents.open(menu);
     }
 }
