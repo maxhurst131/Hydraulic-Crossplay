@@ -2,6 +2,10 @@
 
 This directory builds a **separate test-only mod**. It changes blocks and items in a disposable world. Never put it in an existing world or a public server. The production JARs exclude the fixture. It neither signs in to a service nor imitates a remote player on the network.
 
+## Check the startup packets
+
+Use the [CP44 packet comparison](STARTUP_BATCHES.md) to reproduce the full five-protocol record and replay. Add `-Dhydraulic.integration.frameSizes=true` to the matrix with `batches`, `transport` and `dumpDefinitions`. Compare complete console logs with `tools/compare_startup_frames.py`. Compare both sets of decoded selectors with `tools/compare_permutations.py` and keep the existing shape and pack checks. The diagnostic reports a payload, packet ID header and length prefix per frame. It does not change serialization or any limit.
+
 ## CP43 large NeoForge tests
 
 See the [dedicated setup](NEOFORGE_STARTUP.md) for the 30-pack timing fixture and the separate 32-pack AE2 payload test. `-Dhydraulic.integration.nativeFurniture=true` selects an explicit native chest assertion for Macaw’s Furniture on NeoForge. The menu must be the expected 27-slot chest. The probe uses Geyser inventory requests to store seven emeralds, closes and reopens the inventory, then withdraws four and three and checks the final count. The default Fabric test still requires a paged form and search. Choose the flag from the pinned fixture before testing. It cannot turn an arbitrary unhandled menu into a pass.

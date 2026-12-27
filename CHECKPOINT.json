@@ -2,7 +2,7 @@
   "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
   "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
   "byte_identical_to_archived_pair": true,
-  "checkpoint": 43,
+  "checkpoint": 44,
   "dependencies": {
     "compile": {
       "architectury-loom": "1.17-SNAPSHOT",
@@ -68,8 +68,8 @@
   "jar_origin": "Preserved original checkpoint JARs",
   "origin": "Preserved checkpoint source archive",
   "original_rebuild_sha256": {
-    "fabric": "8920e70f7d16a2bee9b030664289212843dd95bd3ec27be9e54106e6434210ee",
-    "neoforge": "793a87997c260b9082db9e310ac9627b1acede9a41b6cc14066d9966a85f1047"
+    "fabric": "30b8d4372756dfc9d355d2424cb640a501823d27c0506cb2e90189eb076e7598",
+    "neoforge": "6cd4104b4358bce04476f1a8978102137bb006b578da53485a251e824e27da51"
   },
   "public_repack": {
     "fabric": {
@@ -81,7 +81,7 @@
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "1e382a717c4053e147b302b8b559e4907ccd8ced18c668e1df5d44dee33bbbef",
+      "public_jar_sha256": "3ac9e91b85d6159beb26605f43a94ed3818dd4f460f11e92431ade881cfe220d",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     },
     "neoforge": {
@@ -92,24 +92,24 @@
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "cf6d48a44991530079a6d20b8975e2abe92ff3d6f976bd2b3db865f644ba4190",
+      "public_jar_sha256": "64821e67c4d66cab79d69f75f70dc423e6d027de7d5b648fb7d767edbf8f5192",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     }
   },
-  "source_sha256": "b064b3dba1b81ed4e71286adc363708603bd969ef0ed6939c33ee4fe3bd66865",
-  "tag": "cp43",
+  "source_sha256": "813e42c0009eb9cea83143ca3a3f2e41af1e6bdb9fb0d5040750a6e2e46e88ba",
+  "tag": "cp44",
   "tests": {
-    "headless": "Historical final binaries completed 30 dedicated-server boots and 150 headless sessions. Tests included both large one-CPU stacks and native chest behavior.",
+    "headless": "Both loader builds were reproduced byte-for-byte. Historical tests completed 20 boots and 100 headless sessions across both loaders and covered AE2, Waystones, Re-Avaritia, Advanced Netherite and ComputerCraft.",
     "java_smoke": 371,
-    "junit": 73,
-    "limitation": "The 32-pack startup batch was close to the decoder limit. This result does not establish capacity for arbitrary combinations of additional mods.",
+    "junit": 77,
+    "limitation": "The verified Naturalist menu here has 63 Java slots. Use CP45 for the changed 53-slot layout in Naturalist 2.1.1.",
     "python": {
       "integration": 6,
-      "tools": 17
+      "tools": 26
     },
     "retail_bedrock": "untested",
     "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
-    "suites": 20
+    "suites": 21
   },
   "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
   "upstream_repository": "https://github.com/GeyserMC/Hydraulic"

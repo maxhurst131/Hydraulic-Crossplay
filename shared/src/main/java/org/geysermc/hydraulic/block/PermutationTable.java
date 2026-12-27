@@ -11,6 +11,8 @@ import java.util.Map;
  * The resulting rectangles are disjoint and do not depend on permutation order.
  */
 final class PermutationTable {
+    static final int CONDITION_LIMIT = 1024;
+
     private PermutationTable() {}
 
     private record Group<T>(List<String> terms, T output) {}
@@ -72,7 +74,7 @@ final class PermutationTable {
                     // take the union of values for one property at a time.
                     String expression = "((" + String.join(") || (", options) + "))";
                     terms.set(axis, expression);
-                    if (condition(terms).length() <= 1024) {
+                    if (condition(terms).length() <= CONDITION_LIMIT) {
                         joined.put(terms, key.output());
                         continue;
                     }

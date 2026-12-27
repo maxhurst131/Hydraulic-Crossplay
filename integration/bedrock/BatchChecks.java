@@ -43,13 +43,21 @@ final class BatchChecks {
         @Override public long getPing() { return 0; }
     }
 
-    void capture(int id, ByteBuf payload) {
+    void capture(int id, String type, ByteBuf payload) {
         // Protocol v3 uses a VarInt packet ID with zero sub-client IDs.
         ByteBuf frame = Unpooled.buffer(payload.readableBytes() + 5);
         try {
             VarInts.writeUnsignedInt(frame, id);
             frame.writeBytes(payload, payload.readerIndex(), payload.readableBytes());
             frames.add(ByteBufUtil.getBytes(frame));
+            if (Boolean.getBoolean("hydraulic.integration.frameSizes")) {
+                int size = frame.readableBytes();
+                int prefix = VarInts.sizeOfUnsignedInt(size);
+                log("Startup frame · " + session.protocolVersion() + " · " + frames.size() + " · " + type
+                        + " · id " + id + " · payload " + payload.readableBytes()
+                        + " · header " + (size - payload.readableBytes()) + " · prefix " + prefix
+                        + " · framed " + (size + prefix));
+            }
         } finally {
             frame.release();
         }

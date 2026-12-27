@@ -7,7 +7,10 @@ import org.geysermc.geyser.api.block.custom.component.TransformationComponent;
 import org.geysermc.geyser.api.block.custom.component.GeometryComponent;
 import org.geysermc.geyser.api.block.custom.component.MaterialInstance;
 
+import java.nio.charset.StandardCharsets;
 import java.util.ArrayList;
+import java.util.BitSet;
+import java.util.HashMap;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -149,6 +152,36 @@ final class BlockPermutations {
             if (abbreviated) condition = PermutationTable.abbreviate(condition);
             result.add(new CustomBlockPermutation(fields.build(), condition));
         });
+        return abbreviated ? coalesce(result) : result;
+    }
+
+    /**
+     * Factorization can leave several disjoint regions with exactly the same writes.
+     * Join only complete, equal component sets from this one definition. Different
+     * fields can still match independently, and no new state inherits an override.
+     */
+    static List<CustomBlockPermutation> coalesce(List<CustomBlockPermutation> rows) {
+        if (rows.size() < 2) return rows;
+        var last = new HashMap<CustomBlockComponents, Integer>();
+        var joined = new BitSet();
+        var result = new ArrayList<CustomBlockPermutation>(rows.size());
+        for (var row : rows) {
+            var slot = last.get(row.components());
+            if (slot != null) {
+                var previous = result.get(slot);
+                // Keep a flat list of parenthesized clauses, including any existing
+                // conjunctions or grouped subsets. Never split a logical selector.
+                String left = joined.get(slot) ? previous.condition() : "(" + previous.condition() + ")";
+                String condition = left + "||(" + row.condition() + ")";
+                if (condition.getBytes(StandardCharsets.UTF_8).length <= PermutationTable.CONDITION_LIMIT) {
+                    result.set(slot, new CustomBlockPermutation(previous.components(), condition));
+                    joined.set(slot);
+                    continue;
+                }
+            }
+            last.put(row.components(), result.size());
+            result.add(row);
+        }
         return result;
     }
 }

@@ -1,0 +1,3 @@
+phase,prepare,preprocess,blocks,model,variant,icons,plans,geometry_id,registry,conversion,early_components,early_families,definition,components,families,overrides,palette,lookup399,custom_items,report_sizes,startup,compile,factor,combine,coalesce,b1333_lines
+cold,635,245,117,48,18,79,189,12,479,399,60,109,76,0,0,75,240,60,0,11,1114,88,87,49,1,"{203=34, 215=21, 216=6, 399=60}  121/479 (25.3%)"
+warm,473,199,83,31,12,63,158,8,370,0,59,83,20,0,0,20,222,77,0,36,843,66,62,34,1,"{203=12, 215=11, 216=3, 399=77}  103/370 (27.8%)"

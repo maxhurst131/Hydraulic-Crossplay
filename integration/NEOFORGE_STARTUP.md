@@ -1,5 +1,7 @@
 # Reproduce the 30-pack NeoForge study
 
+For CP44 packet sizes, current production JARs and the new observer, use [the five-protocol comparison](STARTUP_BATCHES.md). The instructions below preserve the historical timing experiments.
+
 Use **disposable cloud test servers only**. Work from the extracted project root. The registry fixture opens inventories, places blocks and moves a simulated player. Never copy saves or credentials. Both listeners must stay on loopback, with online mode, secure profiles, whitelisting and stock Geyser authentication. The QA session begins after authentication. No personal game, server or account is needed.
 
 The CP43 record uses Minecraft Java 26.3, Temurin 25.0.5.1+2, NeoForge 26.3.0.119, Geyser 2.12.2-b1333 and Python 3.12.14 on Linux. Pin the same 7 NeoForge dependencies from [the main lock](../tools/dependencies.json) and all 20 in [the supplementary lock](evidence/neoforge-30-additions.json). With the production and QA JARs there are 29 files in `mods`. NeoForge's nested mods count separately for pack generation. There must be 30 Hydraulic packs plus Geyser's. Do not mix in the Fabric add-ons. The AE2 core test and the larger pilots are separate installations.

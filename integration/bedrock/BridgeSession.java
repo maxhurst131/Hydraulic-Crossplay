@@ -310,7 +310,7 @@ final class BridgeSession extends GeyserSession {
             if (packet instanceof org.cloudburstmc.protocol.bedrock.packet.StartGamePacket) {
                 log("StartGame wire · protocol " + protocolVersion() + " · " + buf.readableBytes() + " bytes before compression");
             }
-            if (startup != null && !fromClient) startup.capture(id, buf);
+            if (startup != null && !fromClient) startup.capture(id, packet.getClass().getSimpleName(), buf);
             T result = (T) (fromClient ? codec.tryDecode(helper, buf, id) : client.tryDecode(clientHelper, buf, id));
             check(!buf.isReadable() && result.getClass() == packet.getClass(), "Bedrock codec " + packet.getClass());
             return result;

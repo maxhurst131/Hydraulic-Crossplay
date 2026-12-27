@@ -1,5 +1,7 @@
 # Repeating the startup benchmark
 
+For CP44 packet sizes, current production JARs and the new observer, use [the five-protocol comparison](STARTUP_BATCHES.md). The instructions below preserve the historical timing experiments.
+
 **CP43.** Use the [NeoForge study instructions](NEOFORGE_STARTUP.md) for the pinned 30-pack installation. Its loader event order, useful transaction and transfer counts differ from Fabric. The default for `measure_startup.py` remains the 28-pack Fabric fixture below. Use `--loader neoforge` explicitly for the new experiment. The reference Fabric procedures below retain their original builds and observer pins.
 
 For the CP42 registration study, use the original CP41 and final CP42 Fabric JARs, in that order. Keep the earlier item-only experiment separate. The one-CPU block uses eight pairs and the four-CPU block uses six. Alternate launch order every pair, including after any watchdog. Keep one CPU mask for a complete block and avoid competing jobs.

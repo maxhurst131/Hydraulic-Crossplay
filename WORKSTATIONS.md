@@ -1,4 +1,4 @@
-# Bedrock workstation inputs · Checkpoint 43
+# Bedrock workstation inputs · Checkpoint 44
 
 ## What changes for a Bedrock player
 
@@ -42,7 +42,7 @@ The shared Java package is `org.geysermc.hydraulic`.
 
 ## Verification boundary
 
-The CP43 regression log separates the wire transaction from the form. The `Smithing preview`, `Smithing pickaxe`, `Smithing form` and `Smithing safeguards` lines describe distinct checks. The [retail procedure](HANDOFF.md#retail-checks-still-needed) remains open.
+The CP44 regression log separates the wire transaction from the form. The `Smithing preview`, `Smithing pickaxe`, `Smithing form` and `Smithing safeguards` lines describe distinct checks. The [retail procedure](HANDOFF.md#retail-checks-still-needed) remains open.
 
 The [release notes](RELEASE-NOTES.md) separates the native protocol control, the server's Java menu and the alternate Bedrock form checks. The post-authentication QA peer drives real Bedrock codecs, Geyser, server-side menus and mod logic. A direct slot update verifies what Geyser encodes from the synchronized Java state. No retail device, client-side filtering code, rendering, controller, account login or routed network connection was exercised.
 

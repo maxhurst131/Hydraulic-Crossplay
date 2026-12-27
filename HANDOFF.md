@@ -1,8 +1,8 @@
-# CP43 developer handoff
+# CP44 developer handoff
 
-Moves eligible NeoForge pack preparation ahead of level loading. Shorter equivalent Molang expressions lower the 32-pack StartGame payload by 33,488 bytes.
+Joins disjoint compact selectors that write identical components. The 32-pack fixture saved 698,760 uncompressed bytes on each protocol while retaining all six messages.
 
-Use the Git tag `cp43` or extract `Hydraulic-43-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
+Use the Git tag `cp44` or extract `Hydraulic-44-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
 
 ## Build and test versions
 
@@ -24,7 +24,7 @@ python3 -B -m unittest discover -s integration -p 'test_*.py' -v
 mkdir -p distribution
 for platform in fabric neoforge
 do
-  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-43-$platform.jar"
+  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-44-$platform.jar"
 done
 sha256sum distribution/*.jar
 ~~~
@@ -33,20 +33,20 @@ The packaging tool refuses to replace an existing output. The original build con
 
 ## Recovery and provenance
 
-Preserved checkpoint source archive SHA-256 `b064b3dba1b81ed4e71286adc363708603bd969ef0ed6939c33ee4fe3bd66865`.
+Preserved checkpoint source archive SHA-256 `813e42c0009eb9cea83143ca3a3f2e41af1e6bdb9fb0d5040750a6e2e46e88ba`.
 
 | Loader | Archived SHA-256 | Public SHA-256 |
 | --- | --- | --- |
-| Fabric | `8920e70f7d16a2bee9b030664289212843dd95bd3ec27be9e54106e6434210ee` | `1e382a717c4053e147b302b8b559e4907ccd8ced18c668e1df5d44dee33bbbef` |
-| NeoForge | `793a87997c260b9082db9e310ac9627b1acede9a41b6cc14066d9966a85f1047` | `cf6d48a44991530079a6d20b8975e2abe92ff3d6f976bd2b3db865f644ba4190` |
+| Fabric | `30b8d4372756dfc9d355d2424cb640a501823d27c0506cb2e90189eb076e7598` | `3ac9e91b85d6159beb26605f43a94ed3818dd4f460f11e92431ade881cfe220d` |
+| NeoForge | `6cd4104b4358bce04476f1a8978102137bb006b578da53485a251e824e27da51` | `64821e67c4d66cab79d69f75f70dc423e6d027de7d5b648fb7d767edbf8f5192` |
 
 Preserved original checkpoint JARs. Release checksums identify the endpoints above and the distributable source ZIP. The original source digest identifies its provenance, before filtering. The public tree omits raw test transcripts, design sources and obsolete packaging metadata. Java source and test code are preserved. See [the machine-readable record](CHECKPOINT.json).
 
 ## What passed and what to verify
 
-The historical source rebuilt on both loaders and passed 73 JUnit tests in 20 suites, 371 Java smoke checks and 23 Python tests. Historical final binaries completed 30 dedicated-server boots and 150 headless sessions. Tests included both large one-CPU stacks and native chest behavior.
+The historical source rebuilt on both loaders and passed 77 JUnit tests in 21 suites, 371 Java smoke checks and 32 Python tests. Both loader builds were reproduced byte-for-byte. Historical tests completed 20 boots and 100 headless sessions across both loaders and covered AE2, Waystones, Re-Avaritia, Advanced Netherite and ComputerCraft.
 
-The 32-pack startup batch was close to the decoder limit. This result does not establish capacity for arbitrary combinations of additional mods.
+The verified Naturalist menu here has 63 Java slots. Use CP45 for the changed 53-slot layout in Naturalist 2.1.1.
 
 The tested Bedrock codecs are 2168, 2169, 2193, 2225 and 2259. Each observed session begins after authentication in a disposable cloud server. Keep online mode, the whitelist, secure profiles, the 60,000 ms watchdog and the 10,485,760-byte decoder limit. Run the [test harness](integration/README.md) on loopback in an isolated world only. Retain the test data between cold and warm starts. Require explicit harness PASS, normal server shutdown and a clean restart. A process exit code alone is insufficient.
 
@@ -204,7 +204,7 @@ Use the same shell, from the project root, with the `prepare_fixture` function d
 
 For a fresh comparison compile a single observer from this tag, record its SHA-256 and reuse it on both sides.
 
-For the release check, compare all five protocols with `paletteIndexes=true` after startup. The large fixture used the same frozen CP39 registry observer plus the first-tick timer from [the benchmark procedure](integration/STARTUP.md). Its SHA-256 is `a6f9f0701f73baf8fb72955713aa5a24d9318e244bf8772fdc870cd394b04311`. Set `FROZEN_QA` to your separate copy before running `prepare_fixture` or use this ZIP's registry harness by leaving it unset for all arms. Avoid replacing a reference observer during compilation. The special smithing and wired flags run in the smaller fixtures. The large run checks readiness, transport, registries, states and the pre-existing interaction suite.
+For CP44 with per-frame diagnostics, use [the current instructions](integration/STARTUP_BATCHES.md). For the earlier release check, compare all five protocols with `paletteIndexes=true` after startup. The large fixture used the same frozen CP39 registry observer plus the first-tick timer from [the benchmark procedure](integration/STARTUP.md). Its SHA-256 is `a6f9f0701f73baf8fb72955713aa5a24d9318e244bf8772fdc870cd394b04311`. Set `FROZEN_QA` to your separate copy before running `prepare_fixture` or use this ZIP's registry harness by leaving it unset for all arms. Avoid replacing a reference observer during compilation. The special smithing and wired flags run in the smaller fixtures. The large run checks readiness, transport, registries, states and the pre-existing interaction suite.
 
 ~~~bash
 # Each comparison starts from the same independently prepared server template.
@@ -230,7 +230,7 @@ for entry in extras:
     (Path(sys.argv[1]) / name).write_bytes(data)
 PY
 prepare_fixture
-# This full run uses true. The new CP37 reproduction also used true with its old observer and omitted paletteIndexes.
+# This full run uses true. The separate CP37 observer check used true with its old observer and omitted paletteIndexes.
 FULL=true
 run_pressure() (
   cd "$SERVER"
