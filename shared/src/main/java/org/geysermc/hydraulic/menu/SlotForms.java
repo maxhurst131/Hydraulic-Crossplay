@@ -142,7 +142,7 @@ final class SlotForms {
         if (grid) addSlot(buttons, menu.getSlot(result), cursor);
         List<Slot> row = visible.subList(current * size, Math.min((current + 1) * size, visible.size()));
         for (Slot slot : row) addSlot(buttons, slot, cursor);
-        if (grid && !cursor.isEmpty() && row.stream().anyMatch(s -> !s.hasItem() && s.mayPlace(cursor))) {
+        if (grid && !cursor.isEmpty() && row.stream().anyMatch(s -> !s.hasItem() && WorkstationInputs.accepts(ui.menu, s, cursor))) {
             var targets = row.stream().map(this::snapshot).toList();
             buttons.add(new Button("Place one in selected cells", () -> distribute(targets, cursor)));
         }
@@ -330,7 +330,7 @@ final class SlotForms {
             if (layout != MenuLayout.MODIFIERS && layout != MenuLayout.GENERIC && !result(slot)) {
                 buttons.add(new Button("Quick move", () -> click(selection, cursor, ContainerInput.QUICK_MOVE, 0)));
             }
-        } else if (!cursor.isEmpty() && !result(slot) && slot.mayPlace(cursor) && (stack.isEmpty() || slot.mayPickup(ui.player))) {
+        } else if (!cursor.isEmpty() && !result(slot) && WorkstationInputs.accepts(ui.menu, slot, cursor) && (stack.isEmpty() || slot.mayPickup(ui.player))) {
             buttons.add(new Button("Place or swap", () -> click(selection, cursor, ContainerInput.PICKUP, 0)));
             if (stack.isEmpty() || ItemStack.isSameItemSameComponents(cursor, stack)) {
                 buttons.add(new Button("Place one", () -> click(selection, cursor, ContainerInput.PICKUP, 1)));
@@ -360,7 +360,7 @@ final class SlotForms {
         var slot = selection.slot();
         if (role(slot, MenuProfiles.Role.DISPLAY)
                 || (cursor.isEmpty() || slot.hasItem()) && !slot.mayPickup(ui.player)
-                || !cursor.isEmpty() && (result(slot) || !slot.mayPlace(cursor))) {
+                || !cursor.isEmpty() && (result(slot) || !WorkstationInputs.accepts(ui.menu, slot, cursor))) {
             changed();
             return;
         }
@@ -379,7 +379,7 @@ final class SlotForms {
 
     /** One real right click for each checked, empty cell. Stop immediately on a refused click. */
     private void distribute(List<Selection> row, ItemStack cursor) {
-        var available = row.stream().filter(s -> s.stack().isEmpty() && s.slot().mayPlace(cursor)).toList();
+        var available = row.stream().filter(s -> s.stack().isEmpty() && WorkstationInputs.accepts(ui.menu, s.slot(), cursor)).toList();
         var form = CustomForm.builder().title("Place one · " + label(cursor));
         for (var target : available) form.toggle(title(target.slot()), false);
         ui.input(form, answer -> {
@@ -392,7 +392,7 @@ final class SlotForms {
                 show();
                 return;
             }
-            if (selected.stream().anyMatch(s -> !valid(s, cursor) || !s.slot().mayPlace(cursor))) {
+            if (selected.stream().anyMatch(s -> !valid(s, cursor) || !WorkstationInputs.accepts(ui.menu, s.slot(), cursor))) {
                 changed();
                 return;
             }
@@ -400,7 +400,7 @@ final class SlotForms {
             int placed = 0;
             for (var target : selected) {
                 if (!ui.owns(ui.player.containerMenu) || !ui.menu.stillValid(ui.player)) return;
-                if (!valid(target, expected) || !target.slot().mayPlace(expected)) break;
+                if (!valid(target, expected) || !WorkstationInputs.accepts(ui.menu, target.slot(), expected)) break;
                 ui.menu.clicked(target.slot().index, 1, ContainerInput.PICKUP, ui.player);
                 if (!ui.owns(ui.player.containerMenu)) return;
                 expected.shrink(1);

@@ -32,6 +32,7 @@ final class AvaritiaChecks {
             width += 2;
         }
         log("All four tier crafting menus");
+        ordinaryCell();
         extreme();
         smithingAndAnvil();
         infinityChest();
@@ -141,6 +142,32 @@ final class AvaritiaChecks {
         closed();
         check(player.getInventory().countItem(item("minecraft:compass").getItem()) == 1, "one compass");
         log("Extreme smithing · five inputs, crafted anvil, renamed compass");
+    }
+
+    private static void ordinaryCell() throws Exception {
+        machine("extreme_crafting_table");
+        var menu = player.containerMenu;
+        var pickaxe = item("minecraft:netherite_pickaxe");
+        player.getInventory().setItem(9, pickaxe.copy());
+        click("View inventory");
+        click("Inventory 1");
+        click("Pick up stack");
+        click("View container");
+        click("Crafting result");
+        check(button("Place one") < 0 && button("Place or swap") < 0, "cannot deposit into the output");
+        click("Back");
+        check(menu.getSlot(1).mayPlace(pickaxe), "the Java grid allows a non-ingredient");
+        click("Row 1 · Column 1");
+        click("Place or swap");
+        check(!menu.getSlot(0).hasItem() && ItemStack.matches(menu.getSlot(1).getItem(), pickaxe),
+                "pickaxe in the first cell without an output");
+        click("Row 1 · Column 1");
+        click("Pick up stack");
+        click("Close");
+        closed();
+        check(!menu.getSlot(1).hasItem() && player.getInventory().countItem(pickaxe.getItem()) == 1,
+                "one tool returned after closing");
+        log("Modded crafting · " + session.protocolVersion() + " · 9×9 input accepted a tool, output protected, one returned");
     }
 
     private static void extreme() throws Exception {

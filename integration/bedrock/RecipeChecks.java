@@ -44,7 +44,7 @@ final class RecipeChecks {
     }
 
     /** The mobile fixture has no Waystones or Avaritia dependency. Discover just this recipe. */
-    static void pickaxe() {
+    static void pickaxe() throws Exception {
         initialize();
         var manager = level.getServer().getRecipeManager();
         var entries = new ArrayList<ClientboundRecipeBookAddPacket.Entry>();
@@ -64,9 +64,10 @@ final class RecipeChecks {
         check(updates.size() == 1 && updates.getFirst() instanceof CraftingDataPacket, "isolated smithing discovery");
         var recipes = session.wire((CraftingDataPacket) updates.getFirst()).getSmithingTransformData();
         CraftingChecks.pickaxe(recipes);
+        WorkstationChecks.run();
     }
 
-    static void run() {
+    static void run() throws Exception {
         initialize();
         var manager = level.getServer().getRecipeManager();
         var entries = new ArrayList<ClientboundRecipeBookAddPacket.Entry>();
@@ -140,5 +141,6 @@ final class RecipeChecks {
         CraftingChecks.run(examples.get("waystones:warp_stone"));
         CraftingChecks.smithing(transforms);
         CraftingChecks.pickaxe(transforms);
+        WorkstationChecks.run();
     }
 }

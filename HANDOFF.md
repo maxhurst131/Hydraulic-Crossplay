@@ -1,8 +1,8 @@
-# CP39 developer handoff
+# CP40 developer handoff
 
-Buffers Pack Schema language-file writes and closes the stream on failure. The serializer and its input stay the same.
+Adds a server-side input chooser for modded smithing recipes alongside the native request tests. The live Java menu owns crafting and consumption.
 
-Use the Git tag `cp39` or extract `Hydraulic-39-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
+Use the Git tag `cp40` or extract `Hydraulic-40-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
 
 ## Build and test versions
 
@@ -20,10 +20,11 @@ java -version
 gradle --version
 gradle --no-daemon --max-workers=3 --no-build-cache --console=plain :shared:test --rerun :shared:check :fabric:mergeShadowAndJarJar :neoforge:mergeShadowAndJarJar :fabric:check :neoforge:check :test:build
 python3 -B -m unittest discover -s tools -p 'test_*.py' -v
+python3 -B -m unittest discover -s integration -p 'test_*.py' -v
 mkdir -p distribution
 for platform in fabric neoforge
 do
-  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-39-$platform.jar"
+  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-40-$platform.jar"
 done
 sha256sum distribution/*.jar
 ~~~
@@ -32,20 +33,20 @@ The packaging tool refuses to replace an existing output. The original build con
 
 ## Recovery and provenance
 
-Preserved checkpoint source archive SHA-256 `f39c14443c591708ca6317e31921d30d0fae15fc4afd36afaffe9e396c44205a`.
+Preserved checkpoint source archive SHA-256 `2aa6464d2bc6e50a2c9b79454b14d1a778eb73d735d917c4432dc1deb78c30bd`.
 
 | Loader | Archived SHA-256 | Public SHA-256 |
 | --- | --- | --- |
-| Fabric | `f54de5fce0d7d1327919ba29eba1dbb543ea72eba584e1e8f396201d81c56b0c` | `1d8a923a2129d3c6be8807ff67558e2dfb0637c08c376763b9cb1a0f93f6cec0` |
-| NeoForge | `68c2a38f25ce31211b2bec22b678d056c9f18617746a2eb056283525cb3fafe6` | `d76405c027d9c44357f23818a21800afde785fecaa3ef496074b71fc37f89875` |
+| Fabric | `f3e601ae2565efce2d283bdabcae76dddbed47110517479daa9843ebbbda49bc` | `db88daadf78b8ac27744ea66cf2339d24fe8b289a9ae9b4aa35687bf20225ff4` |
+| NeoForge | `4fd854e27885426dc6d2bd8acd8b2b123c3422bd31eea0feffa2b63c85a9237d` | `d9ad82547b96ac1be7017e11f3c16764deb92790c4fb7b49d73346abdfdbbef9` |
 
 Preserved original checkpoint JARs. Release checksums identify the endpoints above and the distributable source ZIP. The original source digest identifies its provenance, before filtering. The public tree omits raw test transcripts, design sources and obsolete packaging metadata. Java source and test code are preserved. See [the machine-readable record](CHECKPOINT.json).
 
 ## What passed and what to verify
 
-The historical source rebuilt on both loaders and passed 58 JUnit tests in 17 suites, 371 Java smoke checks and 11 Python tests. The one-CPU 28-pack comparison and cached replay passed. The recorded matrix covered both loaders, 20 smithing transactions, 20 wired link scenarios, printouts and NeoForge AE2.
+The historical source rebuilt on both loaders and passed 58 JUnit tests in 17 suites, 371 Java smoke checks and 21 Python tests. The historical successful subset comprised 14 boots and 70 headless protocol sessions. It included native requests and the experimental form-based chooser.
 
-Startup still has a long first tick. The release evidence excludes an earlier failed mixin prototype. A clean process exit alone cannot establish test success.
+The one-CPU full Fabric start failed under the 60-second watchdog. The original chooser uses a form and has no verified retail input coverage.
 
 The tested Bedrock codecs are 2168, 2169, 2193, 2225 and 2259. Each observed session begins after authentication in a disposable cloud server. Keep online mode, the whitelist, secure profiles, the 60,000 ms watchdog and the 10,485,760-byte decoder limit. Run the [test harness](integration/README.md) on loopback in an isolated world only. Retain the test data between cold and warm starts. Require explicit harness PASS, normal server shutdown and a clean restart. A process exit code alone is insufficient.
 
@@ -63,14 +64,87 @@ Paths after bootstrap are relative to `shared/src/main/java/org/geysermc/hydraul
 2. **Index assets and states.** `PackManager.initializeModLookups` associates built-in Java item and block registries with mods. The manager opens vanilla and mod packs, resolves layered models, equipment, textures, sounds and entities, loads `PackModule` services and runs their preprocessors. `GeneratedModels.finishSelection` closes model selection. `block/BlockPackModule.onDefineCustomBlocks` and `item/ItemPackModule.onDefineCustomItems` handle Geyser events. `BlockFamilies`, `PermutationTable` and `GeneratedModels` keep large palettes compact. `item/SmithingTags` reads transform ingredients through `pack/context/PackEventContext.recipes`.
 3. **Convert and register.** `pack/PackListener.prepareStartup` schedules eligible conversions after selection. `PackInputs`, `PackCache` and `PackArchive` control invalidation and archive integrity. `PackManager.createPack` → `convertPack` runs PackConverter and module postprocessors. On `GeyserDefineResourcePacksEvent`, `PackListener.onLoadResourcePacks` joins required jobs and registers successful files in deterministic order. Inspect `config/hydraulic/storage/*/*.mcpack` and `config/hydraulic/compatibility.json` locally.
 4. **Login and packets.** Geyser offers `ResourcePacksInfoPacket`, handles `SEND_PACKS`, data info and chunks, then `HAVE_ALL_PACKS` and `ResourcePackStackPacket`. Cached peers can go straight to `HAVE_ALL_PACKS`. `StartGamePacket` carries block properties and `ItemComponentPacket` carries item definitions. Biome, actor, creative and crafting data follow through Geyser. `protocol/BlockEntityCodec` handles modded block entity IDs. `mixin/geyser/GeyserSessionMixin` observes outgoing updates for per-player views. Read `integration/bedrock/{BridgeSession,TransferChecks,PackChecks,BatchChecks}.java` to see the simulated protocol boundary.
-5. **Play.** `protocol/BedrockPlayers` identifies Geyser users. `mixin/menu/ClientPacketMixin` and `protocol/RecipeBookView` project recipes and filter relevant Java-only display updates. `mixin/geyser/SmithingRecipesMixin` handles smithing-only discovery without sending an empty unlock list. Geyser inventory actions reach the real Java menu, which validates the transaction. `mixin/menu/ServerPlayerMixin` hooks menu open, tick and close. `menu/BedrockMenu.create` dispatches supported menus to forms such as `ComputerForms`, `WaystonesForms` and `AppliedMenus`. Unsupported custom screens may need [profiles](MENU-PROFILES.md) or an adapter.
+5. **Play.** `protocol/BedrockPlayers` identifies Geyser users. `mixin/menu/ClientPacketMixin` and `protocol/RecipeBookView` project recipes and filter relevant Java-only display updates. `mixin/geyser/SmithingRecipesMixin` handles smithing-only discovery without sending an empty unlock list. Geyser inventory actions reach the real Java menu, which validates the transaction. `mixin/menu/ServerPlayerMixin` hooks menu open, tick and close. `menu/BedrockMenu.create` dispatches supported menus to forms such as `SmithingForms`, `ComputerForms`, `WaystonesForms` and `AppliedMenus`. The smithing adapter stages server inventory references through `WorkstationInputs` and commits one validated menu operation on confirmation. Unsupported custom screens may need [profiles](MENU-PROFILES.md) or an adapter.
+
+## Start with the NeoForge workstation reproduction
+
+Use empty disposable cloud fixtures. The integration add-on places blocks, changes inventories and teleports simulated players. Never install it on a play server. The prerequisites are the normal dedicated installation for the specified loader, installed libraries and Minecraft terms already accepted for that test server. Stop the server and use an unused level. No copied saves, player records, extra mods, existing config or world. Run only one server at a time. The tests bind both listeners to loopback and leave Geyser authentication at its default.
+
+The following Linux Bash functions work from the extracted project root. The setup expects an empty dedicated installation. Set `LAB` to that directory. Set the CPU list to four available logical CPUs if 0–3 are unavailable. These commands intentionally stop on an existing level, configuration, mods or properties file. To stage an offline kit from previously verified downloads, add `--cache /absolute/path/to/cache --offline` to `tools/stage.py`. No cached dependencies are in the source archive.
+
+~~~bash
+set -eu
+umask 077
+LAB=/absolute/path/to/empty-neoforge-lab
+new_lab() {
+  test -d "$1/libraries"
+  test -f "$1/eula.txt"
+  grep -Fxq 'eula=true' "$1/eula.txt"
+  test ! -e "$1/world"
+  test ! -e "$1/config/hydraulic"
+  test ! -e "$1/config/$2/config.yml"
+  test ! -e "$1/server.properties"
+  mkdir -p "$1/mods" "$1/config/$2" "$1/config/hydraulic"
+  test -z "$(find "$1/mods" -name '*.jar' -print -quit)"
+  cat > "$1/server.properties" <<'PROPERTIES'
+server-ip=127.0.0.1
+server-port=25565
+online-mode=true
+white-list=true
+enforce-secure-profile=true
+enable-rcon=false
+enable-query=false
+enable-status=false
+max-tick-time=60000
+level-name=world
+level-seed=837
+level-type=minecraft\:flat
+generator-settings={"biome":"minecraft:plains","layers":[{"block":"minecraft:bedrock","height":1},{"block":"minecraft:dirt","height":2},{"block":"minecraft:grass_block","height":1}]}
+generate-structures=false
+gamemode=survival
+spawn-protection=0
+view-distance=3
+simulation-distance=3
+pause-when-empty-seconds=600
+PROPERTIES
+  printf 'config-version: 12\nbedrock:\n  address: 127.0.0.1\n  port: 19132\n' > "$1/config/$2/config.yml"
+}
+test -f "$LAB/libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt"
+new_lab "$LAB" Geyser-NeoForge
+STAGE=$(mktemp -d)
+JAR="$PWD/neoforge/build/libs/hydraulic-neoforge.jar"
+python3 -B tools/stage.py --loader neoforge --mods advancednetherite \
+  --hydraulic "$JAR" --output "$STAGE/kit"
+cp "$STAGE/kit/mods/"*.jar "$LAB/mods/"
+cp integration/registry/menu-profiles.json "$LAB/config/hydraulic/"
+python3 -B integration/compile.py neoforge "$LAB" --registry
+cp integration/build/registry-neoforge/hydraulic-qa.jar "$LAB/mods/"
+touch "$LAB/.hydraulic-qa-world"
+python3 -B tools/check_stack.py --loader neoforge --mods "$LAB/mods" --hydraulic "$JAR"
+run_smithing() (
+  cd "$LAB"
+  taskset -c 0-3 java -Xmx5400m -XX:TieredStopAtLevel=4 -XX:CICompilerCount=2 \
+    -Dhydraulic.integration=true -Dhydraulic.integration.matrix=true \
+    -Dhydraulic.integration.timings=true -Dhydraulic.integration.transfers=true \
+    -Dhydraulic.integration.batches=true -Dhydraulic.integration.transport=true \
+    -Dhydraulic.integration.interactive=true -Dhydraulic.integration.palette=true \
+    -Dhydraulic.integration.chunks=true -Dhydraulic.integration.smithing=true \
+    -Dhydraulic.integration.packCache="$1" \
+    @libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui
+)
+run_smithing record
+# After the explicit QA PASS, type stop and wait for shutdown. Stop on any failure.
+run_smithing replay
+# After the second PASS, type stop and wait for shutdown.
+python3 -B tools/audit_packs.py "$LAB/config/hydraulic/storage" --wire "$LAB"/hydraulic-qa-*.json
+~~~
+
+Check `Smithing input`, `Smithing preview`, `Smithing form`, `Smithing safeguards` and `Java smithing parity` once per protocol and boot. Look for `[HYDRAULIC-TEST] PASS`. Repeat on another empty fixture with `-Dhydraulic.disableSmithingForms=true` before the NeoForge argument file for the native control. Expect `Smithing control` instead of the form and safeguards lines in that control. The original CP39 production control used the CP40 QA driver and the disable flag. Always pair the QA driver with the intended production binary. The detailed test record distinguishes normal native packet tests from the UI visible to a player.
 
 
-## Reproduce the focused check
+## Reproduce the Fabric cable, printer and smithing checks
 
-Use a **new, disposable, loopback-only** dedicated Fabric 26.3 installation already initialized under the operator's Minecraft terms. Shut it down. No real players, existing saves or extra mods. This QA mod writes blocks and inventories. It checks that the server is dedicated, bound to loopback, empty and marked for QA. Require `fabric-server-launch.jar`, `libraries/`, `versions/26.3/server-26.3.jar`, an empty `mods/` and an unused level. Keep both Java and Geyser bound to loopback, `online-mode=true`, `max-tick-time=60000`. The test used a new default level named `world`, flat plains, seed `837`, a bedrock layer, two dirt layers and a grass block layer. Structures were off. Use survival, spawn protection 0, view/simulation distance 3 and `pause-when-empty-seconds=600`. Keep `white-list=true` and `enforce-secure-profile=true`. Leave Geyser authentication at its default. Keep RCON, status and query disabled. [Integration setup](integration/README.md) gives the loader prerequisites.
-
-Run from the source root in Bash. Set `SERVER` to the disposable installation. The guard prevents copying QA into an existing default world or mod set. The functions also support a separate large fixture below.
+Use the `new_lab` function defined above from the source root with another empty, stopped installation. Require Fabric's normal dedicated launcher, libraries and `versions/26.3/server-26.3.jar`. See [Integration setup](integration/README.md) for both loaders. No live worlds or real players. To reuse `prepare_fixture` for the large pack, define both shell functions without executing the small server block.
 
 ~~~bash
 set -eu
@@ -80,16 +154,7 @@ STAGE=$(mktemp -d)
 prepare_fixture() {
   test -f "$SERVER/fabric-server-launch.jar"
   test -f "$SERVER/versions/26.3/server-26.3.jar"
-  grep -Fxq 'level-name=world' "$SERVER/server.properties"
-  test ! -e "$SERVER/world"
-  test ! -e "$SERVER/config/hydraulic/storage"
-  grep -Fxq 'server-ip=127.0.0.1' "$SERVER/server.properties"
-  grep -Fxq 'online-mode=true' "$SERVER/server.properties"
-  grep -Fxq 'max-tick-time=60000' "$SERVER/server.properties"
-  mkdir -p "$SERVER/mods" "$SERVER/config/Geyser-Fabric" "$SERVER/config/hydraulic"
-  test -z "$(find "$SERVER/mods" -name '*.jar' -print -quit)"
-  test ! -e "$SERVER/config/Geyser-Fabric/config.yml"
-  printf 'config-version: 12\nbedrock:\n  address: 127.0.0.1\n  port: 19132\n' > "$SERVER/config/Geyser-Fabric/config.yml"
+  new_lab "$SERVER" Geyser-Fabric
   cp "$STAGE/kit/mods/"*.jar "$SERVER/mods/"
   cp integration/registry/menu-profiles.json "$SERVER/config/hydraulic/"
   python3 -B integration/compile.py fabric "$SERVER" --registry
@@ -101,7 +166,7 @@ python3 -B tools/stage.py --loader fabric --mods cc-tweaked advancednetherite \
 prepare_fixture
 run_wired() (
   cd "$SERVER"
-  java -Xmx5400m -XX:TieredStopAtLevel=4 -XX:CICompilerCount=2 \
+  taskset -c 0-3 java -Xmx5400m -XX:TieredStopAtLevel=4 -XX:CICompilerCount=2 \
     -Dhydraulic.integration=true -Dhydraulic.integration.matrix=true \
     -Dhydraulic.integration.timings=true -Dhydraulic.integration.transfers=true \
     -Dhydraulic.integration.packCache="$1" -Dhydraulic.integration.batches=true \
@@ -120,21 +185,20 @@ run_wired replay
 python3 tools/audit_packs.py "$SERVER/config/hydraulic/storage" --wire "$SERVER"/hydraulic-qa-*.json
 ~~~
 
-The commands above cover all five protocols. For a 2259-only run, set `-Dhydraulic.integration.matrix=false`. Require `[HYDRAULIC-TEST] PASS`, `CC wired` and `Smithing pickaxe`. A clean process exit can still contain a failed assertion. Replay requires all recorded `hydraulic-qa-packs-*.txt` files for the chosen protocols and unchanged packs. A missing or altered stack should fail. On NeoForge use the loader's staged JARs, `integration/compile.py neoforge "$SERVER" --registry`, `integration/build/registry-neoforge/hydraulic-qa.jar`, `config/Geyser-NeoForge` and replace the Fabric launch suffix with `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Keep test mods, marker and flags out of actual playtests.
-
+The commands above cover all five protocols. For a 2259-only run, set `-Dhydraulic.integration.matrix=false`. Require `[HYDRAULIC-TEST] PASS`, `CC wired`, `CC devices`, `Smithing pickaxe` and `Smithing form`. A clean process exit can still contain a failed assertion. Replay requires all recorded `hydraulic-qa-packs-*.txt` files for the chosen protocols and unchanged packs. A missing or altered stack should fail. On NeoForge use the loader's staged JARs, `integration/compile.py neoforge "$SERVER" --registry`, `integration/build/registry-neoforge/hydraulic-qa.jar`, `config/Geyser-NeoForge` and replace the Fabric launch suffix with `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Keep test mods, marker and flags out of actual playtests.
 
 ## Reproduce the one-CPU test on five protocols
 
-Use the same shell, from the project root, with the `prepare_fixture` function defined above. Use another new loopback installation. No other server should run concurrently. Pin to one available logical CPU (here CPU 0). All eight Fabric artifacts in [the lock](tools/dependencies.json) and the [24 additions](integration/evidence/fabric-28-additions.json) are required. `taskset` controls CPU affinity. The actual QA work uses the same server JVM. Record and replay use the same world and generated packs. The JVM reported one effective CPU under `taskset -c 0 java -XshowSettings:system -version` and four without affinity. Start a new fixture for every cold replicate.
+Use the same shell, from the project root, with the `prepare_fixture` function defined above. Use another new loopback installation. No other server should run concurrently. Pin to one available logical CPU (here CPU 0). All eight Fabric artifacts in [the lock](tools/dependencies.json) and the [24 additions](integration/evidence/fabric-28-additions.json) are required. `taskset` controls CPU affinity. The actual QA work uses the same server JVM. Record and replay use the same world and generated packs. The JVM reported one effective CPU under `taskset -c 0 java -XshowSettings:system -version` and four under `taskset -c 0-3`. Start a new fixture for every cold replicate.
 
-The full verification extends the original diagnostic with all five codecs and the complete normal interaction and capture flags. The original shorter run tested only the 2259 peer after building the same palettes. For like-for-like profiling we kept the Checkpoint 37 QA JAR fixed across all three production builds. To do that, run `python3 -B integration/compile.py fabric "$SERVER" --registry` in a separate extraction of 37 against a prepared large installation, then copy its `integration/build/registry-fabric/hydraulic-qa.jar` outside both source directories. Set `FROZEN_QA` to that absolute copy before calling `prepare_fixture` below. Avoid reusing a path that a later compile will overwrite. For a standalone rerun with only this ZIP, leave `FROZEN_QA` unset and compile its included QA sources for both sides. Keep the optional index diagnostic off. The identical code paths are exercised, but the 37 test binary has a different checksum. The additional index diagnostics in 38 run after startup and are off by default. Use the 38 or 39 QA JAR for the opt-in check. The 39 QA sources are identical to 38. Do not copy the old production JAR into a new build's test.
+For the release check, compare all five protocols with `paletteIndexes=true` after startup. The large fixture used the same frozen CP39 registry observer plus the first-tick timer from [the benchmark procedure](integration/STARTUP.md). Its SHA-256 is `a6f9f0701f73baf8fb72955713aa5a24d9318e244bf8772fdc870cd394b04311`. Set `FROZEN_QA` to your separate copy before running `prepare_fixture` or use this ZIP's registry harness by leaving it unset for all arms. Avoid replacing a reference observer during compilation. The special smithing and wired flags run in the smaller fixtures. The large run checks readiness, transport, registries, states and the pre-existing interaction suite.
 
 ~~~bash
 # Each comparison starts from the same independently prepared server template.
 SERVER=/absolute/path/to/another-fresh-fabric-fixture
 PRODUCTION_JAR=fabric/build/libs/hydraulic-fabric.jar
-# For the immediate baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-38-fabric.jar
-# For paired diagnostics set FROZEN_QA=/absolute/path/to/copied-37-hydraulic-qa.jar
+# For the immediate baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-39-fabric.jar
+# For paired diagnostics set FROZEN_QA=/absolute/path/to/frozen-timing-observer.jar
 STAGE=$(mktemp -d)
 python3 -B tools/stage.py --loader fabric --mods waystones advancednetherite avaritia cc-tweaked \
   --hydraulic "$PRODUCTION_JAR" --output "$STAGE/kit"
@@ -153,7 +217,7 @@ for entry in extras:
     (Path(sys.argv[1]) / name).write_bytes(data)
 PY
 prepare_fixture
-# The full run uses true. To reproduce the original shorter diagnostic set FULL=false.
+# The full run uses true. The historical CP37 diagnostic instead used the original QA, FULL=false, and no paletteIndexes.
 FULL=true
 run_pressure() (
   cd "$SERVER"
@@ -162,7 +226,7 @@ run_pressure() (
     -Dhydraulic.integration=true -Dhydraulic.integration.matrix="$FULL" \
     -Dhydraulic.integration.transfers=true -Dhydraulic.integration.packCache="$1" \
     -Dhydraulic.integration.timings=true -Dhydraulic.integration.batches=true \
-    -Dhydraulic.integration.transport=true -Dhydraulic.integration.palette=true \
+    -Dhydraulic.integration.transport=true -Dhydraulic.integration.palette=true -Dhydraulic.integration.paletteIndexes=true \
     -Dhydraulic.integration.modelBlock=computercraft:cable -Dhydraulic.integration.settleTicks=105 \
     -Dhydraulic.integration.unspawnable=avaritia:tnt_pro \
     -Dhydraulic.integration.componentDetails=waystones:purpur_waystone \
@@ -190,7 +254,7 @@ The full fixture selects all five protocol IDs in order, 2168, 2169, 2193, 2225,
 
 The measured boot must reach the Geyser ready line after Java's first “Done”, register all 28 required packs and print an explicit QA PASS. The cold run must transfer and validate chunks. Warm replay must show zero chunks and the same offer, hashes and pack stack. Never label a watchdog exit, server-only startup or successful process exit a join. For the separate scheduling control add `-Dhydraulic.deferPackConversion=true` before `-jar` in a fresh fixture.
 
-For the ordinary multi-core comparison, repeat the full large run with no CPU affinity or flight recording, skipping the JFR file commands. Use the current QA JAR on both sides (`unset FROZEN_QA`) and enable `-Dhydraulic.integration.paletteIndexes=true` on the 38 and 39 production JARs. The extra assertions occur after startup. The cross-build commands below take `BEFORE` and `AFTER` as the two completed server roots. For the separate cold comparison point the shape comparator at the two preserved `COLD` directories.
+For the four-CPU functional control, repeat on a new installation with `taskset -c 0-3` and no recording. Omit the JFR file commands. Keep the same observer and `paletteIndexes=true` on both sides. The extra assertions occur after startup. Set `BEFORE` and `AFTER` to the two completed server roots. For a cold-only comparison, point the shape comparator at two preserved `COLD` directories.
 
 ~~~bash
 python3 -B tools/compare_pack_contents.py "$BEFORE/config/hydraulic/storage" "$AFTER/config/hydraulic/storage"

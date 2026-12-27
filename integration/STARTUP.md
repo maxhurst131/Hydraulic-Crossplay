@@ -1,0 +1,82 @@
+# Repeating the startup benchmark
+
+Use this for a matched timing comparison. For the five-protocol functional test see the [handoff](../HANDOFF.md). These are different workloads. The original profiling study describes the measured arms and exclusions. The [common input digests](evidence/common-inputs.json) identify the original fixtures. Each new comparison should generate its own one-time seed fixture and use it for both arms. The original private world, profiles and caches are excluded from the handoff.
+
+## One clean base and one frozen QA JAR
+
+Use Linux, JDK 25, Python 3.10+ and the exact 26.3 Fabric kit in the handoff. From the source root, complete the large-fixture staging commands **through the call to the prepare_fixture function**, then stop before the first launch. The directory must be an unused, disposable installation, with no level, caches or previous user records. Use a server initialized under the operator's Minecraft terms and keep the QA marker. Set both listeners to loopback, Java online mode, secure profile, whitelist and the normal 60,000 ms watchdog. The form and menu tests write into disposable worlds. Never use a play server, a personal save or a live server copy.
+
+The benchmark uses protocol 2259 after all palettes load. The original comparison used the CP39 registry sources plus the first-tick timing hooks. To reproduce the exact code for the observer, start with CP39 and copy only these files from CP40 before compiling its registry fixture.
+
+* `integration/src/qa/StartupTiming.java`
+* `integration/src/qa/mixin/ServerHook.java`
+
+Alternatively use the current registry fixture unchanged for both arms of a new comparison. Use the **same compiled QA file** for every launch in a block. Ensure the 32 pinned dependencies, both loader and Geyser configuration, flat seed 837, generator settings and JVM are identical. Do not run builds or other game servers during measurements.
+
+## Prepare a new pristine world
+
+Set SERVER to the prepared private base above. Use the stock CP39 Fabric JAR in that base to generate the seed, or use the same chosen seed build for the entire new experiment. Only the seed copy is started in this step. The QA mod and marker are absent from that copy. The normal Fabric server should reach Geyser ready with no connected players. Issue the dedicated server console command `stop` immediately on the Geyser ready line, and wait for normal shutdown. No playtest or player login is involved.
+
+~~~bash
+set -eu
+umask 077
+BASE=$(realpath "$SERVER")
+RUN=$(mktemp -d)
+cp "$BASE/mods/hydraulic-qa.jar" "$RUN/observer.jar"
+python3 -B - "$BASE" "$RUN" <<'PY'
+import shutil, sys
+from pathlib import Path
+sys.path.insert(0, "integration")
+from measure_startup import guard, tree
+base, run = map(Path, sys.argv[1:])
+guard(base)
+tree(base)
+assert len(list((base / "mods").glob("*.jar"))) == 34
+shutil.copytree(base, run / "seed", ignore=shutil.ignore_patterns("hydraulic-qa.jar", ".hydraulic-qa-world"))
+PY
+(cd "$RUN/seed" && taskset -c 0-3 java -Xmx5400m -XX:TieredStopAtLevel=4 -XX:CICompilerCount=2 -jar fabric-server-launch.jar nogui)
+python3 -B - "$RUN" <<'PY'
+import shutil, sys
+from pathlib import Path
+run = Path(sys.argv[1])
+world = run / "seed/world"
+assert (world / "level.dat").is_file()
+assert not list((world / "playerdata").glob("*"))
+shutil.copytree(world, run / "template", ignore=shutil.ignore_patterns("session.lock"))
+PY
+~~~
+
+## Alternate launch order
+
+Use one process at a time. Set BEFORE and AFTER to the distinct absolute Fabric JAR paths. To compare the original experiment, build the separate profiling patch on a fresh CP39 source extraction. The reported experiment is independent of the workstation implementation. The example below makes one pair per round. The runner stops the disposable server on the explicit test result, observes its exit and writes verified.json only after validation. It removes its own temporary server copies.
+
+~~~bash
+BEFORE=/absolute/path/to/Hydraulic-39-fabric.jar
+AFTER=/absolute/path/to/comparison-fabric.jar
+measure() {
+  python3 -B integration/measure_startup.py --base "$BASE" --world "$RUN/template" \
+    --vanilla "$RUN/seed/config/hydraulic/cache" --qa "$RUN/observer.jar" \
+    --cpus "$1" --jar "$2" --output "$3"
+}
+for mask in 0 0-3; do
+  for round in 1 2 3 4; do
+    if ((round % 2)); then order="before after"; else order="after before"; fi
+    for arm in $order; do
+      if [ "$arm" = before ]; then jar="$BEFORE"; else jar="$AFTER"; fi
+      path="$RUN/$mask/$round-$arm"
+      if ! measure "$mask" "$jar" "$path"; then
+        grep -qs 'A single server tick took' "$path"/*/server.log || exit 1
+        printf 'Watchdog failure in %s\n' "$path"
+      fi
+    done
+  done
+  python3 -B integration/compare_startups.py \
+    --pair "$RUN/$mask"/1-{before,after} --pair "$RUN/$mask"/2-{before,after} \
+    --pair "$RUN/$mask"/3-{before,after} --pair "$RUN/$mask"/4-{before,after} \
+    >"$RUN/$mask-paired.csv" || printf 'Inspect exclusions for %s\n' "$mask"
+done
+~~~
+
+Cold starts have an empty pack store and a pinned vanilla asset cache. Replays restore only the corresponding recorded pack store and offer ledger, and begin from the same pristine world. To measure one-CPU warm starts independently after a watchdog failure, add `--replay-from "$RUN/0-3/$round-$arm"` to the runner with the same build, a new output directory and `--cpus 0`. It requires a verified origin and compares every input except affinity. Report this block with `compare_startups.py --mode replay` separately. Never treat that as a successful restart of a failed process.
+
+For a local profile, run `java integration/evidence/StartupSamples.java "$RUN/0/1-before/record/startup.jfr"`. Recheck line 307 of PackConverter 3.5.3-SNAPSHOT after dependency changes. The counts are sampled stack inclusions, with possible overlap and truncation. Use `python3 -B tools/compare_pack_contents.py "$RUN/0-3/1-before/record/storage" "$RUN/0-3/1-after/record/storage"` for normalized pack comparison. Record all attempts separately from the complete pairs. Keep logs and JFR files private.

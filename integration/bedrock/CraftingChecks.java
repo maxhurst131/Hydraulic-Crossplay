@@ -235,6 +235,9 @@ final class CraftingChecks {
                 && ingredient(r.getAddition(), ingot)).findFirst().orElseThrow();
         var station = new CraftingChecks(true);
         station.upgrade(recipe, template, base, ingot, to);
+        new CraftingChecks(true).plainBase(template, base, ingot, to);
+        new CraftingChecks(true).plainBase(template, "minecraft:diamond_pickaxe", ingot, null);
+        new CraftingChecks(false).ordinaryInput(base);
 
         // Synthetic requests can reach the server even when a retail client's local
         // filter would never send them. Inspect the actual item definitions separately.
@@ -252,12 +255,72 @@ final class CraftingChecks {
         reset();
     }
 
+    /** Manually submitted requests isolate Geyser and Java from client-side filtering. */
+    private void plainBase(String template, String base, String material, String expected) {
+        var inventory = player.getInventory();
+        inventory.setItem(9, item(template));
+        inventory.setItem(10, item(base));
+        inventory.setItem(11, item(material));
+        if (expected != null) inventory.setItem(12, item("minecraft:diamond_pickaxe"));
+        resync();
+        request(List.of(new PlaceAction(1, source(0), smithSlot(0))));
+        check(menu.getSlot(1).mayPlace(item(base)), "plain Java smithing base predicate " + base);
+        request(List.of(new TakeAction(1, source(1), slot(ContainerSlotType.CURSOR, 0, 0))));
+        var cursor = slot(ContainerSlotType.CURSOR, 0, session.getPlayerInventory().getCursor().getNetId());
+        request(List.of(new PlaceAction(1, cursor, smithSlot(1))));
+        check(ItemStack.matches(menu.getSlot(1).getItem(), item(base)) && menu.getCarried().isEmpty(),
+                "plain unmodified pickaxe in Java base slot");
+        session.drain();
+        translator.updateSlot(session, mirror, 1);
+        var echo = session.wire((InventorySlotPacket) session.drain().getFirst());
+        check(echo.getContainerId() == 124 && echo.getSlot() == 51 && echo.getItem().getCount() == 1
+                && base.equals(echo.getItem().getDefinition().getIdentifier()), "base echoed in Bedrock UI slot 51");
+        request(List.of(new PlaceAction(1, source(2), smithSlot(2))));
+        var result = menu.getSlot(3).getItem();
+        check(expected == null ? result.isEmpty() : result.is(item(expected).getItem()), "Java result for " + base);
+        checkSmithingPreview(expected);
+        if (expected != null) {
+            var diamond = item("minecraft:diamond_pickaxe");
+            request(List.of(new SwapAction(source(3), smithSlot(1))));
+            check(ItemStack.matches(menu.getSlot(1).getItem(), diamond) && ItemStack.matches(inventory.getItem(12), item(base))
+                    && !menu.getSlot(3).hasItem(), "swap to diamond cleared the preview without losing the base");
+            checkSmithingPreview(null);
+            request(List.of(new SwapAction(source(3), smithSlot(1))));
+            check(ItemStack.matches(menu.getSlot(1).getItem(), item(base)) && ItemStack.matches(inventory.getItem(12), diamond)
+                    && menu.getSlot(3).getItem().is(item(expected).getItem()), "swapped netherite back into the recipe");
+            checkSmithingPreview(expected);
+            log("Smithing wire swap · " + session.protocolVersion() + " · base exchanged twice, output cleared and restored");
+        }
+        player.closeContainer();
+        for (String id : List.of(template, base, material)) check(inventory.countItem(item(id).getItem()) == 1,
+                "closing without taking the preview restored " + id);
+        if (expected != null) check(inventory.countItem(item(expected).getItem()) == 0, "preview never granted on close");
+        log("Smithing input · " + session.protocolVersion() + " · " + base + " · UI 51 to Java 1 · UI 50 "
+                + (expected == null ? "empty" : expected) + " · close returned all inputs");
+    }
+
+    private void ordinaryInput(String base) {
+        player.getInventory().setItem(9, item(base));
+        resync();
+        check(menu.getSlot(1).mayPlace(item(base)), "ordinary crafting accepts a non-ingredient");
+        request(List.of(new PlaceAction(1, source(0), grid(0))));
+        check(ItemStack.matches(menu.getSlot(1).getItem(), item(base)) && !menu.getSlot(0).hasItem(),
+                "non-ingredient accepted in grid without a result");
+        request(List.of(new TakeAction(1, grid(0), source(0))));
+        check(!menu.getSlot(1).hasItem() && ItemStack.matches(player.getInventory().getItem(9), item(base)),
+                "ordinary crafting returned the input");
+        player.closeContainer();
+        check(player.getInventory().countItem(item(base).getItem()) == 1, "one pickaxe after leaving crafting");
+        log("Ordinary crafting · " + session.protocolVersion() + " · netherite pickaxe placed and removed, no spurious result");
+    }
+
     /** Exercise the same workstation without a Geyser connection. */
     private static void javaSmithing() {
         var previous = connection;
         try {
             connection = null;
             reset();
+            level.setBlock(WORK, Blocks.SMITHING_TABLE.defaultBlockState(), 2);
             var tool = item("minecraft:diamond_pickaxe");
             var name = Component.literal("Java control");
             tool.set(DataComponents.CUSTOM_NAME, name);
@@ -284,6 +347,22 @@ final class CraftingChecks {
         }
     }
 
+    // Exercise Geyser's normal output-slot updater on the mirrored Java menu.
+    // Decoding this packet checks what can reach a client, without assuming it renders the UI.
+    private void checkSmithingPreview(String expected) {
+        session.drain();
+        translator.updateSlot(session, mirror, 3);
+        var packet = session.wire((InventorySlotPacket) session.drain().getFirst());
+        check(packet.getContainerId() == 124 && packet.getSlot() == 50, "Java result 3 routed to Bedrock UI slot 50");
+        var stack = packet.getItem();
+        if (expected == null) {
+            check(stack.isNull(), "no stale smithing output");
+        } else {
+            check(!stack.isNull() && stack.getCount() == 1 && expected.equals(stack.getDefinition().getIdentifier()),
+                    "one matching smithing preview on the Bedrock wire");
+        }
+    }
+
     private void upgrade(SmithingTransformRecipeData recipe, String template, String base, String ingot, String to) {
         ItemStack tool = item(base);
         var name = Component.literal("Survey pick");
@@ -301,6 +380,7 @@ final class CraftingChecks {
         check(menu.getSlot(2).mayPlace(item(ingot)) && !menu.getSlot(2).mayPlace(item("minecraft:stick")),
                 "Java addition predicate accepts the alloy and rejects a stick");
         check(!menu.getSlot(3).hasItem(), "no output before addition");
+        checkSmithingPreview(null);
         request(List.of(new TakeAction(3, source(2), slot(ContainerSlotType.CURSOR, 0, 0))));
         check(menu.getCarried().getCount() == 3 && menu.getCarried().is(item(ingot).getItem()), "alloy on cursor");
         var cursor = slot(ContainerSlotType.CURSOR, 0, session.getPlayerInventory().getCursor().getNetId());
@@ -313,6 +393,7 @@ final class CraftingChecks {
         check(update.getContainerId() == 124 && update.getSlot() == 52 && update.getItem().getCount() == 3
                 && update.getItem().getDefinition().getIdentifier().equals(ingot), "material echoed to Bedrock UI slot 52");
         check(menu.getSlot(3).getItem().is(item(to).getItem()), "Java result in slot 3");
+        checkSmithingPreview(to);
         request(List.of(new CraftRecipeAction(recipe.getNetId(), 1),
                 new CraftResultsDeprecatedAction(new ItemData[]{recipe.getResult()}, 1),
                 new ConsumeAction(1, smithSlot(0)), new ConsumeAction(1, smithSlot(1)), new ConsumeAction(1, smithSlot(2)),
@@ -323,11 +404,13 @@ final class CraftingChecks {
                 && Integer.valueOf(7).equals(result.get(DataComponents.REPAIR_COST)), "named, damaged, enchanted pickaxe data retained");
         check(menu.getSlot(0).getItem().getCount() == 1 && !menu.getSlot(1).hasItem()
                 && menu.getSlot(2).getItem().getCount() == 2 && !menu.getSlot(3).hasItem(), "exactly one of each input consumed");
+        checkSmithingPreview(null);
         player.closeContainer();
         var inventory = player.getInventory();
         check(inventory.countItem(item(to).getItem()) == 1 && inventory.countItem(item(base).getItem()) == 0
                 && inventory.countItem(item(template).getItem()) == 1 && inventory.countItem(item(ingot).getItem()) == 2,
                 "result and remainders returned once");
+        log("Smithing preview · " + session.protocolVersion() + " · UI 50 empty, one upgraded pickaxe, empty after take");
         log("Smithing pickaxe · " + session.protocolVersion() + " · cursor to 52 to Java 2 · output taken · data and counts preserved");
     }
 

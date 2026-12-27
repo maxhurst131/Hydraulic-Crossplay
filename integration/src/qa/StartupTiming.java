@@ -11,8 +11,23 @@ public final class StartupTiming {
     private static long origin, preparation, vanilla, registry, listener, conversionStart, conversionEnd;
     private static long registerStart, registration, waitStart, waiting;
     private static int conversions, registered;
+    private static long firstTick;
+    private static boolean tickReported;
 
     private StartupTiming() {}
+
+    /** Fabric runs SERVER_STARTED listeners before the first tickServer invocation. */
+    public static void firstTick(boolean start) {
+        if (!ENABLED || tickReported) return;
+        if (start) {
+            firstTick = System.nanoTime();
+        } else {
+            long duration = System.nanoTime() - firstTick;
+            tickReported = true;
+            System.out.println("[HYDRAULIC-TICK] first_tick_us=" + TimeUnit.NANOSECONDS.toMicros(duration)
+                    + " processors=" + Runtime.getRuntime().availableProcessors());
+        }
+    }
 
     public static void prepare(boolean start) {
         if (!ENABLED) return;

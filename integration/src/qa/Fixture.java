@@ -115,6 +115,9 @@ public final class Fixture extends TestHost {
         MiningChecks.run();
         AdvancedChecks.run();
         PlacementChecks.run();
+        // Run translated block uses before travel. This in-process peer has no movement
+        // loop to acknowledge a teleport, so the server correctly ignores later uses.
+        RecipeChecks.run();
         WaystoneChecks.run();
         AvaritiaChecks.run();
         HeldMenuChecks.run();
@@ -123,7 +126,6 @@ public final class Fixture extends TestHost {
         if (BuiltInRegistries.ITEM.containsKey(Identifier.parse("ae2:portable_item_cell_1k"))) {
             Class.forName("qa.AppliedChecks").getDeclaredMethod("run").invoke(null);
         }
-        RecipeChecks.run();
     }
 
     static WaystoneBlockEntityBase stone(BlockPos pos, String name) {

@@ -2,7 +2,7 @@
   "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
   "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
   "byte_identical_to_archived_pair": true,
-  "checkpoint": 39,
+  "checkpoint": 40,
   "dependencies": {
     "compile": {
       "architectury-loom": "1.17-SNAPSHOT",
@@ -68,44 +68,44 @@
   "jar_origin": "Preserved original checkpoint JARs",
   "origin": "Preserved checkpoint source archive",
   "original_rebuild_sha256": {
-    "fabric": "f54de5fce0d7d1327919ba29eba1dbb543ea72eba584e1e8f396201d81c56b0c",
-    "neoforge": "68c2a38f25ce31211b2bec22b678d056c9f18617746a2eb056283525cb3fafe6"
+    "fabric": "f3e601ae2565efce2d283bdabcae76dddbed47110517479daa9843ebbbda49bc",
+    "neoforge": "4fd854e27885426dc6d2bd8acd8b2b123c3422bd31eea0feffa2b63c85a9237d"
   },
   "public_repack": {
     "fabric": {
       "canvas_count": 7,
-      "identical_classes": 2578,
+      "identical_classes": 2582,
       "nested_libraries": 21,
       "omissions": [
         "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "1d8a923a2129d3c6be8807ff67558e2dfb0637c08c376763b9cb1a0f93f6cec0",
+      "public_jar_sha256": "db88daadf78b8ac27744ea66cf2339d24fe8b289a9ae9b4aa35687bf20225ff4",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     },
     "neoforge": {
       "canvas_count": 7,
-      "identical_classes": 1864,
+      "identical_classes": 1868,
       "nested_libraries": 2,
       "omissions": [
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "d76405c027d9c44357f23818a21800afde785fecaa3ef496074b71fc37f89875",
+      "public_jar_sha256": "d9ad82547b96ac1be7017e11f3c16764deb92790c4fb7b49d73346abdfdbbef9",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     }
   },
-  "source_sha256": "f39c14443c591708ca6317e31921d30d0fae15fc4afd36afaffe9e396c44205a",
-  "tag": "cp39",
+  "source_sha256": "2aa6464d2bc6e50a2c9b79454b14d1a778eb73d735d917c4432dc1deb78c30bd",
+  "tag": "cp40",
   "tests": {
-    "headless": "The one-CPU 28-pack comparison and cached replay passed. The recorded matrix covered both loaders, 20 smithing transactions, 20 wired link scenarios, printouts and NeoForge AE2.",
+    "headless": "The historical successful subset comprised 14 boots and 70 headless protocol sessions. It included native requests and the experimental form-based chooser.",
     "java_smoke": 371,
     "junit": 58,
-    "limitation": "Startup still has a long first tick. The release evidence excludes an earlier failed mixin prototype. A clean process exit alone cannot establish test success.",
+    "limitation": "The one-CPU full Fabric start failed under the 60-second watchdog. The original chooser uses a form and has no verified retail input coverage.",
     "python": {
-      "integration": 0,
-      "tools": 11
+      "integration": 4,
+      "tools": 17
     },
     "retail_bedrock": "untested",
     "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",

@@ -1,0 +1,22 @@
+{
+  "base": "cdc94577758b0e0d28f27b40d7b3d3ad753f70473a2c251ed3592a0d832fcc40",
+  "world": "46e3d67c78820b93f9e3c10679f6cb9952ea193c39a3dcbdc65145154854fa22",
+  "vanilla": "bb1801e82d2c8764deec4102999fdbbccab7406810779de76ae110fec45d38cf",
+  "qa": "a6f9f0701f73baf8fb72955713aa5a24d9318e244bf8772fdc870cd394b04311",
+  "flags": [
+    "-Xmx5400m",
+    "-XX:TieredStopAtLevel=4",
+    "-XX:CICompilerCount=2",
+    "-Dhydraulic.integration=true",
+    "-Dhydraulic.integration.timings=true",
+    "-Dhydraulic.integration.matrix=false",
+    "-Dhydraulic.integration.interactive=true",
+    "-Dhydraulic.integration.transfers=true",
+    "-Dhydraulic.integration.transport=true",
+    "-Dhydraulic.integration.batches=true",
+    "-Dhydraulic.integration.families=true",
+    "-Dhydraulic.integration.modelBlock=computercraft:cable",
+    "-Dhydraulic.integration.componentDetails=waystones:purpur_waystone"
+  ],
+  "java": "119be7dc09c11c805f4face21d268d4b05f807a56d5c6fca1956fc35f6d2c35b"
+}

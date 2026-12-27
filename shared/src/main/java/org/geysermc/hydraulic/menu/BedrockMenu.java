@@ -47,7 +47,13 @@ public final class BedrockMenu {
                 return connection == null ? null : new BedrockMenu(player, view, view.id, connection);
             }
             var key = BuiltInRegistries.MENU.getKey(menu.getType());
-            if (key == null || "minecraft".equals(key.getNamespace())) return null;
+            if (key == null) return null;
+            if ("minecraft".equals(key.getNamespace())) {
+                if (!"smithing".equals(key.getPath())) return null;
+                var bedrock = connection(player);
+                return bedrock != null && SmithingForms.applies(player, menu)
+                        ? new BedrockMenu(player, menu, key.toString(), bedrock) : null;
+            }
             var connection = connection(player);
             return connection == null ? null : new BedrockMenu(player, menu, key.toString(), connection);
         } catch (UnsupportedOperationException ignored) {
@@ -88,6 +94,9 @@ public final class BedrockMenu {
                     close();
                 } else if (menu instanceof FormView view) {
                     view.show(this);
+                    return;
+                } else if (id.equals("minecraft:smithing")) {
+                    new SmithingForms(this).show();
                     return;
                 } else if (id.startsWith("waystones:") && WaystonesForms.open(this)) {
                     return;
