@@ -12,8 +12,9 @@ mkdir -p "$dest"
 cp resources/hydraulic-qa.mixins.json "$out/"
 sources=(src/qa/mixin/*.java)
 if [[ ${QA_REGISTRY:-0} == 1 ]]; then
-    sources+=(registry/*.java src/qa/SlotWire.java src/qa/TestHost.java)
+    sources+=(registry/*.java src/qa/StartupTiming.java src/qa/SlotWire.java src/qa/TestHost.java)
     bedrock=(bedrock/BlockRoutes.java bedrock/ChunkChecks.java bedrock/BatchChecks.java bedrock/BridgeSession.java bedrock/PackChecks.java bedrock/PaletteChecks.java bedrock/TransferChecks.java bedrock/EntityChecks.java bedrock/EffectChecks.java)
+    bedrock+=(bedrock/BedrockUse.java bedrock/CraftingChecks.java bedrock/RecipeChecks.java)
 else
     sources+=(src/qa/*.java)
     if [[ ${QA_AE2:-1} == 1 ]]; then sources+=(applied/*.java); fi

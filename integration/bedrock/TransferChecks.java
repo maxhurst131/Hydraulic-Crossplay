@@ -20,9 +20,11 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.security.MessageDigest;
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.HexFormat;
 import java.util.UUID;
 import java.util.zip.ZipFile;
 
@@ -73,9 +75,59 @@ final class TransferChecks {
             request.getPackIds().add(entry.getPackId() + "_" + entry.getPackVersion());
         }
         check(offered.keySet().containsAll(expected.keySet()), "all Hydraulic packs offered");
-        handler.handle(session.wire(request));
-        var pending = session.drain();
+        // The second process has no in-memory session or bytes from the first one.
+        // Require matching offer metadata and the exact previously downloaded Hydraulic
+        // files before exercising HAVE_ALL_PACKS without a preceding SEND_PACKS.
+        String mode = System.getProperty("hydraulic.integration.packCache", "download");
+        boolean cached = mode.equals("replay");
+        if (!cached && !mode.equals("download") && !mode.equals("record")) {
+            throw new IllegalArgumentException("packCache must be download, record or replay");
+        }
+        Path cache = Path.of("hydraulic-qa-packs-" + session.protocolVersion() + ".txt");
+        var fingerprint = new ArrayList<String>();
+        for (var id : new java.util.TreeSet<>(offered.keySet())) {
+            var entry = offered.get(id);
+            String hash = expected.containsKey(id) ? HexFormat.of().formatHex(expected.get(id)) : "external";
+            fingerprint.add(id + " " + entry.getPackVersion() + " " + entry.getPackSize() + " " + hash);
+        }
+        var previous = cached ? Files.readAllLines(cache) : java.util.List.<String>of();
         var downloaded = new HashSet<UUID>();
+        int chunks = 0;
+        long bytes = 0;
+        if (cached) {
+            check(previous.size() == fingerprint.size() * 2
+                    && previous.subList(0, fingerprint.size()).equals(fingerprint), "cached versions, sizes and Hydraulic SHA-256");
+            downloaded.addAll(offered.keySet());
+        } else {
+            handler.handle(session.wire(request));
+            var received = download(handler, offered, expected, downloaded);
+            chunks = received.chunks();
+            bytes = received.bytes();
+        }
+        var ready = new ResourcePackClientResponsePacket();
+        ready.setStatus(ResourcePackClientResponsePacket.Status.HAVE_ALL_PACKS);
+        handler.handle(session.wire(ready));
+        var result = session.drain();
+        check(result.size() == 1 && result.getFirst() instanceof ResourcePackStackPacket, "pack stack only, no unexpected chunks");
+        var stack = session.wire((ResourcePackStackPacket) result.getFirst());
+        for (var item : stack.getResourcePacks()) {
+            var id = UUID.fromString(item.getPackId());
+            check(downloaded.remove(id) && item.getPackVersion().equals(offered.get(id).getPackVersion()), "stack version");
+            fingerprint.add("stack " + id + " " + item.getPackVersion());
+        }
+        check(downloaded.isEmpty(), "stack contains the delivered packs");
+        if (cached) check(previous.equals(fingerprint), "server restart preserves pack stack order");
+        if (mode.equals("record")) Files.write(cache, fingerprint);
+        log("Pack transfer · " + session.protocolVersion() + " · " + expected.size() + " Hydraulic · " + offered.size()
+                + " total · " + chunks + " chunks · " + bytes + " bytes · SHA-256 and stack verified"
+                + (cached ? " · cached join" : ""));
+    }
+
+    private record Received(int chunks, long bytes) {}
+
+    private static Received download(UpstreamPacketHandler handler, HashMap<UUID, ResourcePacksInfoPacket.Entry> offered,
+                                     HashMap<UUID, byte[]> expected, HashSet<UUID> downloaded) throws Exception {
+        var pending = session.drain();
         int chunks = 0;
         long bytes = 0;
         while (!pending.isEmpty()) {
@@ -121,19 +173,7 @@ final class TransferChecks {
             bytes += offset;
         }
         check(downloaded.equals(offered.keySet()), "every offer was delivered");
-        var ready = new ResourcePackClientResponsePacket();
-        ready.setStatus(ResourcePackClientResponsePacket.Status.HAVE_ALL_PACKS);
-        handler.handle(session.wire(ready));
-        var result = session.drain();
-        check(result.size() == 1 && result.getFirst() instanceof ResourcePackStackPacket, "pack stack sent");
-        var stack = session.wire((ResourcePackStackPacket) result.getFirst());
-        for (var item : stack.getResourcePacks()) {
-            var id = UUID.fromString(item.getPackId());
-            check(downloaded.remove(id) && item.getPackVersion().equals(offered.get(id).getPackVersion()), "stack version");
-        }
-        check(downloaded.isEmpty(), "stack contains the delivered packs");
-        log("Pack transfer · " + session.protocolVersion() + " · " + expected.size() + " Hydraulic · " + offered.size()
-                + " total · " + chunks + " chunks · " + bytes + " bytes · SHA-256 and stack verified");
+        return new Received(chunks, bytes);
     }
 
     static void registries(java.util.Set<String> actors) {

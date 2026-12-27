@@ -44,6 +44,7 @@ import java.util.*;
 public class ItemPackModule extends TexturePackModule<ItemPackModule> {
     private final Map<Identifier, byte[]> icons = new HashMap<>();
     private final Set<Identifier> handheldItems = new HashSet<>();
+    private final SmithingTags smithing = new SmithingTags();
     private BufferedImage grassColormap;
 
     public ItemPackModule() {
@@ -191,6 +192,7 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
     private void onDefineCustomItems(PackEventContext<GeyserDefineCustomItemsEvent, ItemPackModule> context) {
         GeyserDefineCustomItemsEvent event = context.event();
         List<Item> items = context.registryValues(BuiltInRegistries.ITEM);
+        smithing.index(context.recipes());
 
         DefaultedRegistry<Item> registry = BuiltInRegistries.ITEM;
         for (Item item : items) {
@@ -206,6 +208,7 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
 
                 CustomItemBedrockOptions.Builder customItemOptions = CustomItemBedrockOptions.builder()
                         .allowOffhand(true);
+                smithing.apply(item, customItemOptions);
 
                 boolean is2d = icons.containsKey(itemLocation);
                 if (is2d) customItemOptions.icon(itemLocation.toString());

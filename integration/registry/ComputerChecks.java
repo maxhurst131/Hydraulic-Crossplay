@@ -1,5 +1,6 @@
 package qa;
 
+import net.minecraft.core.BlockPos;
 import net.minecraft.network.protocol.common.ClientboundCustomPayloadPacket;
 import net.minecraft.network.protocol.common.custom.BrandPayload;
 import net.minecraft.network.protocol.common.custom.DiscardedPayload;
@@ -7,12 +8,16 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.state.properties.BooleanProperty;
+import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 
 import static qa.TestHost.*;
 
 /** Real device activation, CraftOS, input and screen output. No CC classes are required at compile time. */
 final class ComputerChecks {
-    private enum Stage { PLACE, BOOT, OUTPUT, MONITOR, OFF, RESTART }
+    private enum Stage { PLACE, BOOT, OUTPUT, WIRED, UNPLUGGED, MONITOR, OFF, RESTART }
+    private static final boolean WIRED = Boolean.getBoolean("hydraulic.integration.wired");
+    private static final BlockPos LINK = WORK.east(2);
     private enum Device {
         DESKTOP("computer_advanced", true, null),
         NORMAL("computer_normal", false, null),
@@ -33,6 +38,7 @@ final class ComputerChecks {
     private Stage stage = Stage.PLACE;
     private Device device = Device.DESKTOP;
     private int waiting;
+    private String localModem;
     private String expected;
 
     private static void checkDisplayTraffic() {
@@ -70,6 +76,7 @@ final class ComputerChecks {
             checkDisplayTraffic();
             level.setBlock(WORK.above(), monitorState(), 3);
         }
+        if (WIRED && device == Device.NORMAL) setupLink();
         if (device.hand == null) {
             place(device.name);
         } else {
@@ -85,9 +92,31 @@ final class ComputerChecks {
         stage = Stage.BOOT;
     }
 
+    /** Pre-place a modem at each end and a printer. The player supplies the missing cable. */
+    private static void setupLink() throws Exception {
+        reset();
+        player.setPos(LINK.getX() + 0.5, LINK.getY(), LINK.getZ() + 1.5);
+        level.setBlock(LINK, Blocks.AIR.defaultBlockState(), 3);
+        level.setBlock(LINK.below(), Blocks.STONE.defaultBlockState(), 3);
+        level.setBlock(LINK.west(), block("computercraft:wired_modem_full").defaultBlockState(), 3);
+        level.setBlock(LINK.east(), block("computercraft:wired_modem_full").defaultBlockState(), 3);
+        level.setBlock(LINK.east(2), block("computercraft:printer").defaultBlockState(), 3);
+        player.setItemInHand(InteractionHand.MAIN_HAND, item("computercraft:cable"));
+        BedrockUse.useOn(LINK.below());
+        var state = level.getBlockState(LINK);
+        check(state.is(block("computercraft:cable")) && player.getMainHandItem().isEmpty(), "placed one networking cable");
+        // CC defines its own direction properties. Vanilla keys with the same name are distinct.
+        for (String side : new String[]{"east", "west"}) {
+            var property = state.getBlock().getStateDefinition().getProperty(side);
+            check(property instanceof BooleanProperty connected && state.getValue(connected),
+                    "cable joined the " + side + " modem: " + state);
+        }
+        BedrockUse.useOn(LINK.east());
+    }
+
     private static net.minecraft.world.level.block.state.BlockState monitorState() {
         return block("computercraft:monitor_advanced").defaultBlockState()
-                .setValue(net.minecraft.world.level.block.state.properties.BlockStateProperties.HORIZONTAL_FACING,
+                .setValue(BlockStateProperties.HORIZONTAL_FACING,
                         net.minecraft.core.Direction.NORTH);
     }
 
@@ -304,6 +333,13 @@ final class ComputerChecks {
             case OUTPUT -> {
                 if (!text.contains(expected)) return false;
                 log("CC terminal · " + device.name + " · " + expected + " · CraftOS reply on " + session.protocolVersion());
+                if (WIRED && device == Device.NORMAL) {
+                    click("Send text");
+                    answer("[\"peripherals\",true]");
+                    stage = Stage.WIRED;
+                    waiting = 0;
+                    return false;
+                }
                 if (device != Device.DESKTOP) {
                     if (device == Device.TURTLE) turtle();
                     if (device.hand != null) {
@@ -317,6 +353,36 @@ final class ComputerChecks {
                 click("Send text");
                 answer("[\"monitor top id\",true]");
                 stage = Stage.MONITOR;
+            }
+            case WIRED -> {
+                int first = text.lastIndexOf("Attached Peripherals:");
+                if (first < 0 || text.indexOf('>', first) < 0) return false;
+                // CC advertises multiple types for a wired modem, e.g. left (modem, peripheral_hub).
+                localModem = text.substring(first).lines()
+                        .filter(line -> line.matches("[a-z]+ \\(modem(, [^)]+)?\\)")).findFirst().orElse(null);
+                check(localModem != null, "connected local modem visible");
+                check(text.substring(first).lines().anyMatch(line -> line.matches("printer_[0-9]+ \\(printer\\)")),
+                        "remote printer visible through cable");
+                // Simulate another player removing only the link. The local modem stays attached.
+                level.setBlock(LINK, Blocks.AIR.defaultBlockState(), 3);
+                stage = Stage.UNPLUGGED;
+                waiting = 0;
+            }
+            case UNPLUGGED -> {
+                if (waiting == 4) {
+                    click("Send text");
+                    answer("[\"peripherals\",true]");
+                    return false;
+                }
+                int last = text.lastIndexOf("Attached Peripherals:");
+                // Wait for the second command to finish before asserting absence of the printer.
+                if (last <= text.indexOf("Attached Peripherals:") || text.indexOf('>', last) < 0) return false;
+                check(text.substring(last).lines().anyMatch(localModem::equals), "same local modem still attached");
+                check(!text.substring(last).contains("printer_"), "remote printer detached from the computer");
+                click("Close");
+                closed();
+                log("CC wired · " + session.protocolVersion() + " · cable placed, remote printer found, removed link, local modem only");
+                return next();
             }
             case MONITOR -> {
                 if (!text.contains("Running id on monitor top") || waiting < 12) return false;
@@ -353,6 +419,10 @@ final class ComputerChecks {
 
     void cleanup() {
         reset();
+        if (WIRED && device == Device.NORMAL) {
+            for (int dx = -1; dx <= 2; dx++) level.setBlock(LINK.east(dx), Blocks.AIR.defaultBlockState(), 3);
+            level.setBlock(LINK.below(), Blocks.AIR.defaultBlockState(), 3);
+        }
         if (device == Device.DESKTOP) level.setBlock(WORK.above(), Blocks.AIR.defaultBlockState(), 3);
         level.setBlock(WORK, Blocks.AIR.defaultBlockState(), 3);
     }

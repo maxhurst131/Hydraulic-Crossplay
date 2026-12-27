@@ -1,5 +1,6 @@
 package org.geysermc.hydraulic.pack.context;
 
+import net.minecraft.world.item.crafting.RecipeManager;
 import org.geysermc.event.Event;
 import org.geysermc.hydraulic.HydraulicImpl;
 import org.geysermc.hydraulic.pack.PackModule;
@@ -18,6 +19,10 @@ public class PackEventContext<E extends Event, T extends PackModule<T>> extends 
         super(hydraulic, mod, module);
 
         this.event = event;
+    }
+
+    public RecipeManager recipes() {
+        return hydraulic.server().getRecipeManager();
     }
 
     /**

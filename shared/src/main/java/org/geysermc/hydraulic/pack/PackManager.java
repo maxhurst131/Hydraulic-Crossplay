@@ -250,7 +250,9 @@ public class PackManager {
         generated.finishSelection();
         GeyserApi.api().eventBus().subscribe(this.hydraulic, GeyserDefineEntitiesEvent.class, actors::register);
         GeyserApi.api().eventBus().subscribe(this.hydraulic, ServerSpawnEntityEvent.class, event -> EntityViews.spawn(event, actors));
-        GeyserApi.api().eventBus().register(this.hydraulic, new PackListener(this.hydraulic, this));
+        var listener = new PackListener(this.hydraulic, this);
+        listener.prepareStartup(modules);
+        GeyserApi.api().eventBus().register(this.hydraulic, listener);
     }
 
     /**

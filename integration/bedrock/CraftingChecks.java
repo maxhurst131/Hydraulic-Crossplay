@@ -2,12 +2,16 @@ package qa;
 
 import io.netty.buffer.Unpooled;
 import net.minecraft.core.component.DataComponents;
+import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.SmithingMenu;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.inventory.CraftingMenu;
+import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ContainerSlotType;
 import org.cloudburstmc.protocol.bedrock.data.inventory.FullContainerName;
@@ -22,8 +26,13 @@ import org.cloudburstmc.protocol.bedrock.data.inventory.itemstack.request.action
 import org.cloudburstmc.protocol.bedrock.data.inventory.itemstack.response.ItemStackResponseStatus;
 import org.cloudburstmc.protocol.bedrock.packet.ItemStackRequestPacket;
 import org.cloudburstmc.protocol.bedrock.packet.ItemStackResponsePacket;
+import org.cloudburstmc.protocol.bedrock.packet.InventorySlotPacket;
+import org.cloudburstmc.protocol.bedrock.packet.ItemComponentPacket;
+import org.cloudburstmc.nbt.NbtType;
 import org.geysermc.geyser.inventory.Container;
 import org.geysermc.geyser.inventory.GeyserItemStack;
+import org.geysermc.geyser.inventory.InventoryHolder;
+import org.geysermc.geyser.translator.protocol.bedrock.BedrockItemStackRequestTranslator;
 import org.geysermc.geyser.translator.inventory.CraftingInventoryTranslator;
 import org.geysermc.geyser.translator.inventory.InventoryTranslator;
 import org.geysermc.geyser.translator.inventory.SmithingInventoryTranslator;
@@ -83,7 +92,13 @@ final class CraftingChecks {
         packet.getRequests().add(new ItemStackRequest(requestId--, actions.toArray(ItemStackRequestAction[]::new), new String[0]));
         session.drain();
         var decoded = session.wire(packet);
-        translator.translateRequests(session, mirror, decoded.getRequests());
+        var previous = session.getInventoryHolder();
+        try {
+            new InventoryHolder<>(session, mirror, translator).markCurrent();
+            new BedrockItemStackRequestTranslator().translate(session, decoded);
+        } finally {
+            session.setInventoryHolder(previous);
+        }
         var response = session.drain().stream().filter(ItemStackResponsePacket.class::isInstance)
                 .map(ItemStackResponsePacket.class::cast).findFirst().orElseThrow();
         var result = session.wire(response).getEntries().getFirst();
@@ -208,6 +223,112 @@ final class CraftingChecks {
         }
         log("Bedrock smithing · " + count + " Advanced Netherite upgrades · all inputs consumed and names preserved");
         reset();
+    }
+
+    static void pickaxe(List<SmithingTransformRecipeData> recipes) {
+        String template = "minecraft:netherite_upgrade_smithing_template";
+        String base = "minecraft:netherite_pickaxe";
+        String ingot = "advancednetherite:netherite_iron_ingot";
+        String to = "advancednetherite:netherite_iron_pickaxe";
+        var recipe = recipes.stream().filter(r -> r.getResult().getDefinition().getIdentifier().equals(to)
+                && ingredient(r.getTemplate(), template) && ingredient(r.getBase(), base)
+                && ingredient(r.getAddition(), ingot)).findFirst().orElseThrow();
+        var station = new CraftingChecks(true);
+        station.upgrade(recipe, template, base, ingot, to);
+
+        // Synthetic requests can reach the server even when a retail client's local
+        // filter would never send them. Inspect the actual item definitions separately.
+        var packet = new ItemComponentPacket();
+        packet.getItems().addAll(session.getItemMappings().getItemDefinitions().values());
+        var definitions = session.wire(packet).getItems();
+        for (String id : List.of(ingot, to, "advancednetherite:netherite_diamond_pickaxe")) {
+            var definition = definitions.stream().filter(it -> it.getIdentifier().equals(id)).findFirst().orElseThrow();
+            var tags = definition.getComponentData().getCompound("components").getList("item_tags", NbtType.STRING);
+            log("Smithing item tags · " + session.protocolVersion() + " · " + id + " · " + String.join(",", tags));
+            check(tags.contains("minecraft:transform_materials") == id.equals(ingot), "transform material tag " + id);
+            check(tags.contains("minecraft:transformable_items") == id.equals(to), "further upgrade base tag " + id);
+        }
+        javaSmithing();
+        reset();
+    }
+
+    /** Exercise the same workstation without a Geyser connection. */
+    private static void javaSmithing() {
+        var previous = connection;
+        try {
+            connection = null;
+            reset();
+            var tool = item("minecraft:diamond_pickaxe");
+            var name = Component.literal("Java control");
+            tool.set(DataComponents.CUSTOM_NAME, name);
+            var inventory = player.getInventory();
+            inventory.setItem(9, item("minecraft:netherite_upgrade_smithing_template"));
+            inventory.setItem(10, tool);
+            inventory.setItem(11, item("minecraft:netherite_ingot"));
+            check(player.openMenu(level.getBlockState(WORK).getMenuProvider(level, WORK)).isPresent()
+                    && player.containerMenu instanceof SmithingMenu && form == null, "native Java smithing menu");
+            var menu = player.containerMenu;
+            for (int i = 0; i < 3; i++) {
+                menu.clicked(4 + i, 0, ContainerInput.PICKUP, player);
+                menu.clicked(i, 0, ContainerInput.PICKUP, player);
+            }
+            menu.clicked(3, 0, ContainerInput.PICKUP, player);
+            check(menu.getCarried().is(item("minecraft:netherite_pickaxe").getItem())
+                    && name.equals(menu.getCarried().get(DataComponents.CUSTOM_NAME)), "Java vanilla upgrade retained name");
+            for (int i = 0; i < 4; i++) check(!menu.getSlot(i).hasItem(), "Java smithing consumed slot " + i);
+            player.closeContainer();
+            check(inventory.countItem(item("minecraft:netherite_pickaxe").getItem()) == 1, "one Java result");
+            log("Java smithing control · vanilla diamond to netherite pickaxe · passed");
+        } finally {
+            connection = previous;
+        }
+    }
+
+    private void upgrade(SmithingTransformRecipeData recipe, String template, String base, String ingot, String to) {
+        ItemStack tool = item(base);
+        var name = Component.literal("Survey pick");
+        tool.set(DataComponents.CUSTOM_NAME, name);
+        tool.set(DataComponents.REPAIR_COST, 7);
+        tool.setDamageValue(17);
+        tool.enchant(level.registryAccess().lookupOrThrow(Registries.ENCHANTMENT).getOrThrow(Enchantments.UNBREAKING), 2);
+        var enchantments = tool.getEnchantments();
+        player.getInventory().setItem(9, item(template).copyWithCount(2));
+        player.getInventory().setItem(10, tool);
+        player.getInventory().setItem(11, item(ingot).copyWithCount(3));
+        resync();
+        request(List.of(new PlaceAction(2, source(0), smithSlot(0))));
+        request(List.of(new PlaceAction(1, source(1), smithSlot(1))));
+        check(menu.getSlot(2).mayPlace(item(ingot)) && !menu.getSlot(2).mayPlace(item("minecraft:stick")),
+                "Java addition predicate accepts the alloy and rejects a stick");
+        check(!menu.getSlot(3).hasItem(), "no output before addition");
+        request(List.of(new TakeAction(3, source(2), slot(ContainerSlotType.CURSOR, 0, 0))));
+        check(menu.getCarried().getCount() == 3 && menu.getCarried().is(item(ingot).getItem()), "alloy on cursor");
+        var cursor = slot(ContainerSlotType.CURSOR, 0, session.getPlayerInventory().getCursor().getNetId());
+        request(List.of(new PlaceAction(3, cursor, smithSlot(2))));
+        check(menu.getCarried().isEmpty() && menu.getSlot(2).getItem().is(item(ingot).getItem())
+                && menu.getSlot(2).getItem().getCount() == 3, "stack reached real Java addition slot 2");
+        session.drain();
+        translator.updateSlot(session, mirror, 2);
+        var update = session.wire((InventorySlotPacket) session.drain().getFirst());
+        check(update.getContainerId() == 124 && update.getSlot() == 52 && update.getItem().getCount() == 3
+                && update.getItem().getDefinition().getIdentifier().equals(ingot), "material echoed to Bedrock UI slot 52");
+        check(menu.getSlot(3).getItem().is(item(to).getItem()), "Java result in slot 3");
+        request(List.of(new CraftRecipeAction(recipe.getNetId(), 1),
+                new CraftResultsDeprecatedAction(new ItemData[]{recipe.getResult()}, 1),
+                new ConsumeAction(1, smithSlot(0)), new ConsumeAction(1, smithSlot(1)), new ConsumeAction(1, smithSlot(2)),
+                new TakeAction(1, slot(ContainerSlotType.CREATED_OUTPUT, 50, 0), slot(ContainerSlotType.CURSOR, 0, 0))));
+        var result = menu.getCarried();
+        check(result.is(item(to).getItem()) && result.getCount() == 1 && name.equals(result.get(DataComponents.CUSTOM_NAME))
+                && result.getDamageValue() == 17 && enchantments.equals(result.getEnchantments())
+                && Integer.valueOf(7).equals(result.get(DataComponents.REPAIR_COST)), "named, damaged, enchanted pickaxe data retained");
+        check(menu.getSlot(0).getItem().getCount() == 1 && !menu.getSlot(1).hasItem()
+                && menu.getSlot(2).getItem().getCount() == 2 && !menu.getSlot(3).hasItem(), "exactly one of each input consumed");
+        player.closeContainer();
+        var inventory = player.getInventory();
+        check(inventory.countItem(item(to).getItem()) == 1 && inventory.countItem(item(base).getItem()) == 0
+                && inventory.countItem(item(template).getItem()) == 1 && inventory.countItem(item(ingot).getItem()) == 2,
+                "result and remainders returned once");
+        log("Smithing pickaxe · " + session.protocolVersion() + " · cursor to 52 to Java 2 · output taken · data and counts preserved");
     }
 
     static void run(ShapedRecipeData recipe) {

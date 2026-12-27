@@ -118,6 +118,10 @@ public final class Fixture extends TestHost {
             verify(targets);
             if (Boolean.getBoolean("hydraulic.integration.chunks")) ChunkChecks.run(targets);
             if (interactive) RegistryMenus.verify(targets);
+            if (Boolean.getBoolean("hydraulic.integration.smithing")) {
+                check(interactive && targets.contains("advancednetherite"), "smithing requires interactive Advanced Netherite");
+                RecipeChecks.pickaxe();
+            }
             if (Boolean.getBoolean("hydraulic.integration.computers")) {
                 check(interactive && targets.contains("computercraft"), "CC test requires a CC interactive fixture");
                 computer = new ComputerChecks();

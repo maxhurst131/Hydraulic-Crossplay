@@ -33,7 +33,7 @@ final class RecipeChecks {
         }
     }
 
-    static void run() {
+    private static void initialize() {
         var manager = level.getServer().getRecipeManager();
         session.getTrimRecipes().initializeBedrockTrimRecipes(session);
         var sync = new ClientboundUpdateRecipesPacket(manager.getSynchronizedItemProperties(), manager.getSynchronizedStonecutterRecipes());
@@ -41,6 +41,34 @@ final class RecipeChecks {
                 org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundUpdateRecipesPacket.class);
         new JavaUpdateRecipesTranslator().translate(session, info);
         session.drain();
+    }
+
+    /** The mobile fixture has no Waystones or Avaritia dependency. Discover just this recipe. */
+    static void pickaxe() {
+        initialize();
+        var manager = level.getServer().getRecipeManager();
+        var entries = new ArrayList<ClientboundRecipeBookAddPacket.Entry>();
+        for (var holder : manager.getRecipes()) {
+            if (holder.id().identifier().toString().equals("advancednetherite:netherite_iron_pickaxe_smithing")) {
+                manager.listDisplaysForRecipe(holder.id(), display ->
+                        entries.add(new ClientboundRecipeBookAddPacket.Entry(display, true, false)));
+            }
+        }
+        check(entries.size() == 1, "one iron pickaxe smithing display");
+        lastBook = null;
+        player.connection.send(new ClientboundRecipeBookAddPacket(entries, false));
+        var book = translate(ClientboundRecipeBookAddPacket.STREAM_CODEC, lastBook,
+                org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundRecipeBookAddPacket.class);
+        new JavaRecipeBookAddTranslator().translate(session, book);
+        var updates = session.drain();
+        check(updates.size() == 1 && updates.getFirst() instanceof CraftingDataPacket, "isolated smithing discovery");
+        var recipes = session.wire((CraftingDataPacket) updates.getFirst()).getSmithingTransformData();
+        CraftingChecks.pickaxe(recipes);
+    }
+
+    static void run() {
+        initialize();
+        var manager = level.getServer().getRecipeManager();
         var entries = new ArrayList<ClientboundRecipeBookAddPacket.Entry>();
         var byMod = new HashMap<String, Integer>();
         for (var holder : manager.getRecipes()) {
@@ -111,5 +139,6 @@ final class RecipeChecks {
         CraftingChecks.run(examples.get("minecraft:crafting_table"));
         CraftingChecks.run(examples.get("waystones:warp_stone"));
         CraftingChecks.smithing(transforms);
+        CraftingChecks.pickaxe(transforms);
     }
 }

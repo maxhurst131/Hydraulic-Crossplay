@@ -2,7 +2,6 @@ package org.geysermc.hydraulic.pack;
 
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.mojang.logging.LogUtils;
-import org.apache.commons.lang3.tuple.Pair;
 import org.geysermc.event.PostOrder;
 import org.geysermc.event.subscribe.Subscribe;
 import org.geysermc.geyser.api.event.lifecycle.GeyserDefineResourcePacksEvent;
@@ -11,23 +10,36 @@ import org.geysermc.geyser.api.pack.ResourcePack;
 import org.geysermc.geyser.api.pack.option.PriorityOption;
 import org.geysermc.hydraulic.Constants;
 import org.geysermc.hydraulic.HydraulicImpl;
+import org.geysermc.hydraulic.block.BlockPackModule;
+import org.geysermc.hydraulic.item.ArmorPackModule;
+import org.geysermc.hydraulic.item.BowPackModule;
+import org.geysermc.hydraulic.item.ItemPackModule;
+import org.geysermc.hydraulic.pack.modules.HydraulicPackModule;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
 import org.geysermc.hydraulic.storage.ModStorage;
-import org.geysermc.hydraulic.util.FormatUtil;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
 import java.util.Map;
+import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
+import java.util.concurrent.TimeUnit;
 
 /**
  * Listens for events related to packs.
  */
 public class PackListener {
     private static final Logger LOGGER = LogUtils.getLogger();
+    // These processors finish collecting their converter inputs during preprocessing.
+    // External modules can collect additional data in Geyser's registry events.
+    private static final Set<Class<?>> EARLY_MODULES = Set.of(BlockPackModule.class, ArmorPackModule.class,
+            BowPackModule.class, ItemPackModule.class, HydraulicPackModule.class);
+
+    private record Batch(Map<String, Path> paths, Map<String, CompletableFuture<Boolean>> jobs, long started) {}
+    private Batch startup;
 
     private final HydraulicImpl hydraulic;
     private final PackManager manager;
@@ -49,11 +61,20 @@ public class PackListener {
         });
     }
 
-    @Subscribe(postOrder = PostOrder.LATE)
-    public void onLoadResourcePacks(GeyserDefineResourcePacksEvent event) {
-        // Go over all mods and load the pack or mark them for conversion
-        Map<String, Pair<ModInfo, Path>> packsToConvert = new TreeMap<>();
-        Map<String, Path> packsToRegister = new TreeMap<>();
+    /** Called once on the server thread after model selection and before registering this listener. */
+    void prepareStartup(Iterable<PackModule<?>> modules) {
+        if (hydraulic.isDev() || Boolean.getBoolean("hydraulic.deferPackConversion")) return;
+        for (var module : modules) {
+            if (!EARLY_MODULES.contains(module.getClass())) return;
+        }
+        startup = prepare();
+    }
+
+    private Batch prepare() {
+        // Resolve storage on the calling thread before submitting any work. Only createPack
+        // runs on the converter pool. In particular, no worker modifies the paths map.
+        Map<String, ModInfo> packsToConvert = new TreeMap<>();
+        Map<String, Path> paths = new TreeMap<>();
         for (ModInfo mod : this.hydraulic.mods()) {
             if (this.manager.shouldIgnoreMod(mod)) {
                 continue;
@@ -68,43 +89,57 @@ public class PackListener {
 
             manager.report().pack(mod, "unavailable", manager.generationId(mod));
             Path packPath = storage.pack();
+            paths.put(mod.id(), packPath);
             if (this.hydraulic.isDev() || !PackCache.isCurrent(packPath, () -> manager.generationId(mod))) {
-                packsToConvert.put(mod.id(), Pair.of(mod, packPath));
+                packsToConvert.put(mod.id(), mod);
             } else {
-                // We don't need to convert the pack, just register it
                 LOGGER.info("Registering already converted pack for mod {}", mod.id());
-                packsToRegister.put(mod.id(), packPath);
             }
         }
 
+        long start = System.nanoTime();
+        Map<String, CompletableFuture<Boolean>> jobs = new TreeMap<>();
         if (!packsToConvert.isEmpty()) {
             LOGGER.info("Found {} packs to convert!", packsToConvert.size());
-            long start = System.currentTimeMillis();
-
-            Map<String, CompletableFuture<Boolean>> conversions = new TreeMap<>();
             for (var entry : packsToConvert.entrySet()) {
-                var pack = entry.getValue();
-                conversions.put(entry.getKey(), CompletableFuture.supplyAsync(() -> {
-                    LOGGER.info("Converting pack for mod {}", entry.getKey());
+                String id = entry.getKey();
+                ModInfo mod = entry.getValue();
+                Path path = paths.get(id);
+                jobs.put(id, CompletableFuture.supplyAsync(() -> {
+                    LOGGER.info("Converting pack for mod {}", id);
                     try {
-                        return this.manager.createPack(pack.getLeft(), pack.getRight());
+                        return this.manager.createPack(mod, path);
                     } catch (RuntimeException exception) {
-                        LOGGER.error("Failed to convert pack for mod {}", entry.getKey(), exception);
+                        LOGGER.error("Failed to convert pack for mod {}", id, exception);
                         return false;
                     }
                 }, this.conversionPool));
             }
+        }
+        return new Batch(paths, jobs, start);
+    }
 
+    @Subscribe(postOrder = PostOrder.LATE)
+    public synchronized void onLoadResourcePacks(GeyserDefineResourcePacksEvent event) {
+        // Only the first event consumes the startup jobs. Reloads revalidate caches
+        // and retry failed conversions. A failed job must never expose a stale pack.
+        Batch batch = startup == null ? prepare() : startup;
+        startup = null;
+        Map<String, Path> packsToRegister = batch.paths();
+        if (!batch.jobs().isEmpty()) {
+            long wait = System.nanoTime();
             int converted = 0;
-            for (var entry : conversions.entrySet()) {
+            for (var entry : batch.jobs().entrySet()) {
                 if (entry.getValue().join()) {
-                    packsToRegister.put(entry.getKey(), packsToConvert.get(entry.getKey()).getRight());
                     converted++;
+                } else {
+                    packsToRegister.remove(entry.getKey());
                 }
             }
-
-            LOGGER.info("Generated {} of {} candidate packs in {}", converted, packsToConvert.size(),
-                    FormatUtil.humanReadableFormat(System.currentTimeMillis() - start));
+            long done = System.nanoTime();
+            LOGGER.info("Generated {} of {} candidate packs. {} ms from scheduling to collection, {} ms waiting",
+                    converted, batch.jobs().size(), TimeUnit.NANOSECONDS.toMillis(done - batch.started()),
+                    TimeUnit.NANOSECONDS.toMillis(done - wait));
         }
 
         // Registration happens on the event thread, in a consistent order for both hits and rebuilds.
@@ -112,7 +147,7 @@ public class PackListener {
             try {
                 event.register(ResourcePack.create(PackCodec.path(entry.getValue())), PriorityOption.NORMAL);
                 ModInfo mod = hydraulic.mod(entry.getKey());
-                if (mod != null) manager.report().pack(mod, packsToConvert.containsKey(entry.getKey()) ? "generated" : "reused", manager.generationId(mod));
+                if (mod != null) manager.report().pack(mod, batch.jobs().containsKey(entry.getKey()) ? "generated" : "reused", manager.generationId(mod));
             } catch (RuntimeException exception) {
                 LOGGER.error("Failed to register pack for mod {}", entry.getKey(), exception);
             }

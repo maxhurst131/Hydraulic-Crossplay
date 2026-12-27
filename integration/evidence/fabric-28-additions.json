@@ -1,0 +1,146 @@
+[
+  {
+    "name": "ExplorersCompass-26.3-2.5.2-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/RV1qfVQ8/versions/69AbLioc/ExplorersCompass-26.3-2.5.2-fabric.jar",
+    "digest": "83e7b4217fee0eda42bf91ced65ea66135846a03e6cfc353067ccbbfab279e967d3c59887de286c90742d3ed95946398e4362d506092a34d0d99b39b502b6428",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "ExtendedDrawers-5.2.0+mc.26.3.jar",
+    "url": "https://cdn.modrinth.com/data/AhtxbnpG/versions/d3DnRFOA/ExtendedDrawers-5.2.0%2Bmc.26.3.jar",
+    "digest": "daa45481e88956e0964ba8316c5a4b68cd8ef919727a518c53ffd8bb4e37895e006fa1586927b27f26bbe10509827c6c1f2f2e359c51e570cb4b19bdeff7bc33",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "FarmersDelight-26.3-3.6.31+refabricated.jar",
+    "url": "https://cdn.modrinth.com/data/7vxePowz/versions/pHFuMCEs/FarmersDelight-26.3-3.6.31%2Brefabricated.jar",
+    "digest": "06745fcb8e8218db522d8783a8cc18ad8b8c0f58b4088859b5e0961811deea4ffe63b600d42ca28fa05dac25890a8f43132adb5cd8a0f93ff7df3aec2b843ed9",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "NaturesCompass-26.3-2.5.1-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/fPetb5Kh/versions/pHan4UQ9/NaturesCompass-26.3-2.5.1-fabric.jar",
+    "digest": "3a6801d74a0427cb4a041b2bc15068e76858ecb0a4aaa221675b40eb2e26b3e20a25dfc00320802af33a0f9cc06e95dfd4b61805452aa33408056f94f664c475",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "cloth-config-fabric-26.3.172.jar",
+    "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/vlfDgGDj/cloth-config-fabric-26.3.172.jar",
+    "digest": "cc6b872837c1c9080a506293cc14dfc9144fa6bc1d0c28ad4cd8ecc88449e71353f30276f7b76078cf06f29cb4b63027c0062955f2ecefc80302f694aad421fc",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "geckolib-fabric-26.3-5.5.7.jar",
+    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/kSxHvs99/geckolib-fabric-26.3-5.5.7.jar",
+    "digest": "c7c89bd6c5f2801ef1575e2e1212202f5a3eff480d73503beff12b1d60dfb751112fccf36e36c243b26b6b492261cef12d8b2c1a92a734bb0b621daa8c158fc5",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "graveyard-FABRIC-4.0.0+mc26.3.jar",
+    "url": "https://cdn.modrinth.com/data/QivVPB8W/versions/yeFv1Dnk/graveyard-FABRIC-4.0.0%2Bmc26.3.jar",
+    "digest": "2dd4fdf0111843803d5ce78e2f175e596fffcafc2196297062cce60f6f5cf366b6ad70e8ed94c0927f71d7659bffcd58dae9988cb9e48311c9e88b8dcf43d489",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "immersive_armors-1.8.3+26.3-fabric.jar",
+    "url": "https://cdn.modrinth.com/data/eE2Db4YU/versions/tHoXDaqe/immersive_armors-1.8.3%2B26.3-fabric.jar",
+    "digest": "9768018f550cefd4d3c7a456ff06b81787dd4d144d0d9f334b4f5e127359ca509f85fbc01530f34306ee8f0665b5300890a3587165105a66e2f1ee2511f6ae5b",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "just-hammers-fabric-26.3.0.1.jar",
+    "url": "https://cdn.modrinth.com/data/edU0NbZZ/versions/AAXsLPbR/just-hammers-fabric-26.3.0.1.jar",
+    "digest": "6faad3b1f0ea9993619af87f8b73b98ac1f1978d34060040e65c1bfe069a20d87232e09cf1eda53b4a4372ddef84389b8fecc81ef8b7a6fdbfdeb2cb62c4347e",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-bridges-3.1.2-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/GURcjz8O/versions/htICLqtu/mcw-bridges-3.1.2-mc26.3fabric.jar",
+    "digest": "bd7cb8b1c5651b0431717cb7c981fa9de574dcb60b05f675e04ead81d16854009f97cb96d714894a1c2974a4502fbad67f4c6494ade62431d32256387b5fecca",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-doors-1.1.5-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/kNxa8z3e/versions/xfU8SZ7D/mcw-doors-1.1.5-mc26.3fabric.jar",
+    "digest": "fec014859a250042914190053b29b0c8c6eae86187dd90160ffb2a036898720de2500c424178972fccc7c62edeca838805feb836d18d6c0ef34c7c6b1b329d53",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-fences-1.2.1-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/GmwLse2I/versions/IYu8DBo9/mcw-fences-1.2.1-mc26.3fabric.jar",
+    "digest": "d2ec720b0976004876c77a20b86d509f3391dcfb0db5827d021fefd693da9f2cf34f0ec58c5e3b08e2bd46cd274743b45951b321f9860c93a6fbf700f17ee61d",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-furniture-3.4.2-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/dtWC90iB/versions/8Z6HSCVW/mcw-furniture-3.4.2-mc26.3fabric.jar",
+    "digest": "90030a9f642c254ea954588b66c78ae4c65246a8c14148b23cde144d031d24dff09f4e14271ca9de78af9210165536d51b306144f442d75c2efa27517a083e0e",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-lights-1.1.5-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/w4an97C2/versions/LolTDv3X/mcw-lights-1.1.5-mc26.3fabric.jar",
+    "digest": "ca8d0cc9841d5071abec7286e590aaad8af9326378702a3f44dfab27f15148509f3d7c8544a610085fc4e5f3ad8f3dcf3d8a9524751589503d8cec271598c8a4",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-paths-1.1.1-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/VRLhWB91/versions/8OfVcwHY/mcw-paths-1.1.1-mc26.3fabric.jar",
+    "digest": "2656c023464d4db33550f7c5ed1ce05cea63a3d10eb70e93a9efb586343db0dc835eeff5dccb81eb2f7a76affe363c9f979693ba12c4a15d2c7c0d737bafa336",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-roofs-2.3.3-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/B8jaH3P1/versions/yNXIY14C/mcw-roofs-2.3.3-mc26.3fabric.jar",
+    "digest": "016ccba9220017b6051d6b203892adba717c9cf62ea5bb0bb201f6e3fa499036edd022701b1e5636fb96edf66bf27e6951dc9697b086833f9906c2b4078d4a82",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-trapdoors-1.1.5-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/n2fvCDlM/versions/NWZ83OcB/mcw-trapdoors-1.1.5-mc26.3fabric.jar",
+    "digest": "b599358f3432152cd36984b1e40c504280abdef106ba4135943560b07d07a92e7e33916c8b7c53363a3916f2356accadba53ceafe0c663039db0b8ffd414e227",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "mcw-windows-2.4.3-mc26.3fabric.jar",
+    "url": "https://cdn.modrinth.com/data/C7I0BCni/versions/djETsq5A/mcw-windows-2.4.3-mc26.3fabric.jar",
+    "digest": "1ae4d13bba825ddf3723963feb5cf310b7893ba25423b8457f830d3336b5bdddb48f883f0c0e01081c4bd6a639b602673342bdbe4e054f7bbb8f5adad728a262",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "nanite-library-fabric-26.3.0.6.jar",
+    "url": "https://cdn.modrinth.com/data/xSlNcCOe/versions/qBlAf6w2/nanite-library-fabric-26.3.0.6.jar",
+    "digest": "138b43c695036cc2e55fcdfed5d4fa83afc073717ea0b8cae09ff84fa9d6c3ac994311ffc1b12cd89218c32dc013a5b1f5e01ea3932913f385a3387f8ac778d6",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "naturalist-2.0.7-fabric-26.3.jar",
+    "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/4SzCjLeS/naturalist-2.0.7-fabric-26.3.jar",
+    "digest": "69ab0b21eddb4ca33e082be27803ddaff6f9241a1f33d05e6b0579dd62b1c90955e0d12cb855d05e8769bc46cb866a6f1c57951c01962def31505fda0217820c",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "simplehats-fabric-26.3-0.4.1.jar",
+    "url": "https://cdn.modrinth.com/data/iSkQCp6b/versions/sB91TMqR/simplehats-fabric-26.3-0.4.1.jar",
+    "digest": "d05aa3d65418035fdb3c93b8c8352ac5f568797fe2bd621ef367ecb8ae40270c9567d71df2e81144cce958537551268ac1243c90db0136f0d60d50faf211dcd5",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "toms_storage_fabric-26.3-2.12.2.jar",
+    "url": "https://cdn.modrinth.com/data/XZNI4Cpy/versions/e7S7Hc7o/toms_storage_fabric-26.3-2.12.2.jar",
+    "digest": "b16374830a11fe3b0c9c48b202bb2ef0b56268cf20169eabdb44e6e5ada80c3bf6a61064e40ceb9686c97dc70898d230be17dfc8190cf867083ceaa6be09228e",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "variantcraftingtables-8.1.jar",
+    "url": "https://cdn.modrinth.com/data/ckH8gssX/versions/JwOMiDP9/variantcraftingtables-8.1.jar",
+    "digest": "4ecf5a6d4179674c2ad492a6f59b395f1cadc4bdfbd88f0bb0ede02d14482a316471a529be5de3894b2fe7ea6d8bc50cb1433dad6702eb0df1a6eee92995c9b5",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "villagertradingplus-fabric-mc26.3-1.1.0.jar",
+    "url": "https://cdn.modrinth.com/data/DhOXUfnP/versions/uut3GStm/villagertradingplus-fabric-mc26.3-1.1.0.jar",
+    "digest": "297a33a1fbb28ad7dc588d877f12cd2952a33f90305f33ab3f1ce20c7ffa3671eacaf25e10ab705dfa2542817bb8d7452a780764b96be221a7f89e25a4aa9771",
+    "algorithm": "SHA512"
+  }
+]
