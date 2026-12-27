@@ -18,6 +18,7 @@
     "menu.AppliedMenuMixin",
     "creative.BlockStateSerializerMixin",
     "geyser.SmithingRecipesMixin",
+    "geyser.BlockRegistryPopulatorMixin",
     "geyser.GeyserSessionMixin",
     "geyser.DataComponentHashersMixin",
     "geyser.ComponentCacheMixin",

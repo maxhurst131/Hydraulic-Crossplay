@@ -1,12 +1,15 @@
 package qa;
 
 import com.google.gson.Gson;
+import it.unimi.dsi.fastutil.ints.Int2IntOpenHashMap;
+import it.unimi.dsi.fastutil.objects.Object2ObjectOpenCustomHashMap;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.world.level.block.Block;
 import org.cloudburstmc.nbt.NbtMap;
 import org.cloudburstmc.nbt.NbtType;
 import org.cloudburstmc.protocol.bedrock.data.BlockPropertyData;
+import org.geysermc.geyser.level.block.GeyserCustomBlockState;
 import org.geysermc.hydraulic.block.WaystoneViews;
 
 import java.nio.charset.StandardCharsets;
@@ -36,6 +39,44 @@ final class PaletteChecks {
     private static final Gson JSON = new Gson();
 
     private PaletteChecks() {}
+
+    // Run after startup. Exercise the actual runtime keys independently of the packet checks.
+    private static void indexes() {
+        var mappings = session.getBlockMappings();
+        var runtime = mappings.getBedrockRuntimeMap();
+        var tags = mappings.getStateDefinitionMap();
+        var custom = mappings.getCustomBlockStateDefinitions();
+        check(runtime.length == tags.size(), "each runtime ID has one palette entry");
+        for (int i = 0; i < runtime.length; i++) {
+            var block = runtime[i];
+            check(block.getRuntimeId() == i && tags.get(block.getState().toBuilder().build()) == block,
+                    "equivalent palette tag resolves to the original runtime entry");
+        }
+        for (var entry : custom.entrySet()) {
+            var key = entry.getKey();
+            var copy = new GeyserCustomBlockState(key.block(), new TreeMap<>(key.properties()));
+            var block = entry.getValue();
+            check(custom.get(copy) == block && runtime[block.getRuntimeId()] == block,
+                    "copied custom properties resolve to the same palette entry");
+        }
+        distribution("NBT", tags);
+        if (!custom.isEmpty()) distribution("custom", custom);
+    }
+
+    private static <K, V> void distribution(String name, Map<K, V> index) {
+        check(index instanceof Object2ObjectOpenCustomHashMap<?, ?>, "installed palette strategy " + name);
+        var strategy = ((Object2ObjectOpenCustomHashMap<K, V>) index).strategy();
+        var ordinary = new Int2IntOpenHashMap();
+        var indexed = new Int2IntOpenHashMap();
+        int before = 0, after = 0;
+        for (var key : index.keySet()) {
+            before = Math.max(before, 1 + ordinary.addTo(key.hashCode(), 1));
+            after = Math.max(after, 1 + indexed.addTo(strategy.hashCode(key), 1));
+        }
+        log("Palette index · " + session.protocolVersion() + " · " + name + " · " + index.size()
+                + " keys · distinct hashes " + ordinary.size() + " -> " + indexed.size()
+                + " · maximum equal hashes " + before + " -> " + after);
+    }
 
     private record Cell(String name, String value) {}
 
@@ -103,6 +144,7 @@ final class PaletteChecks {
     }
 
     static void capture(List<BlockPropertyData> properties, Set<String> targets, boolean source) throws Exception {
+        if (!source && Boolean.getBoolean("hydraulic.integration.paletteIndexes")) indexes();
         var definitions = new HashMap<String, NbtMap>();
         for (var property : properties) definitions.put(property.getName(), property.getProperties());
         // Opt-in diagnostic used to profile a pack even if the network decoder rejects it.
