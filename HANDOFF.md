@@ -1,8 +1,8 @@
-# CP38 developer handoff
+# CP39 developer handoff
 
-Improves the distribution of numeric property pairs in the two Geyser block-state indexes while retaining the original equality checks.
+Buffers Pack Schema language-file writes and closes the stream on failure. The serializer and its input stay the same.
 
-Use the Git tag `cp38` or extract `Hydraulic-38-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
+Use the Git tag `cp39` or extract `Hydraulic-39-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
 
 ## Build and test versions
 
@@ -23,7 +23,7 @@ python3 -B -m unittest discover -s tools -p 'test_*.py' -v
 mkdir -p distribution
 for platform in fabric neoforge
 do
-  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-38-$platform.jar"
+  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-39-$platform.jar"
 done
 sha256sum distribution/*.jar
 ~~~
@@ -32,20 +32,20 @@ The packaging tool refuses to replace an existing output. The original build con
 
 ## Recovery and provenance
 
-Preserved checkpoint source archive SHA-256 `10b7450fff9297ec113733d6edee9c170ed039b9f98cf585590a695066175d1c`.
+Preserved checkpoint source archive SHA-256 `f39c14443c591708ca6317e31921d30d0fae15fc4afd36afaffe9e396c44205a`.
 
 | Loader | Archived SHA-256 | Public SHA-256 |
 | --- | --- | --- |
-| Fabric | `aa22ae57c2ff05764d1080c1990b5b6874502af29d871cd39ee79c0953571b66` | `54638c684baa4126cc6fb63cb8874b0fda497a15c7b1ff2a956dbbbbc5b1811c` |
-| NeoForge | `5b744357400b4c9fbe9393bb0079d4331154baeedfd38a061f8b64071e3fd433` | `829fb61afc202d0983f30e11aeb789eaf91e2adcf179835e2210ab4715a8b63e` |
+| Fabric | `f54de5fce0d7d1327919ba29eba1dbb543ea72eba584e1e8f396201d81c56b0c` | `1d8a923a2129d3c6be8807ff67558e2dfb0637c08c376763b9cb1a0f93f6cec0` |
+| NeoForge | `68c2a38f25ce31211b2bec22b678d056c9f18617746a2eb056283525cb3fafe6` | `d76405c027d9c44357f23818a21800afde785fecaa3ef496074b71fc37f89875` |
 
 Preserved original checkpoint JARs. Release checksums identify the endpoints above and the distributable source ZIP. The original source digest identifies its provenance, before filtering. The public tree omits raw test transcripts, design sources and obsolete packaging metadata. Java source and test code are preserved. See [the machine-readable record](CHECKPOINT.json).
 
 ## What passed and what to verify
 
-The historical source rebuilt on both loaders and passed 55 JUnit tests in 16 suites, 371 Java smoke checks and 11 Python tests. Two cold one-CPU runs loaded 28 packs, including five-protocol negotiation and replay. Across both loaders the recorded harness completed 20 smithing transactions and 20 wired printer scenarios.
+The historical source rebuilt on both loaders and passed 58 JUnit tests in 17 suites, 371 Java smoke checks and 11 Python tests. The one-CPU 28-pack comparison and cached replay passed. The recorded matrix covered both loaders, 20 smithing transactions, 20 wired link scenarios, printouts and NeoForge AE2.
 
-The original study still recorded first lag warnings above 54 seconds. There is limited startup margin.
+Startup still has a long first tick. The release evidence excludes an earlier failed mixin prototype. A clean process exit alone cannot establish test success.
 
 The tested Bedrock codecs are 2168, 2169, 2193, 2225 and 2259. Each observed session begins after authentication in a disposable cloud server. Keep online mode, the whitelist, secure profiles, the 60,000 ms watchdog and the 10,485,760-byte decoder limit. Run the [test harness](integration/README.md) on loopback in an isolated world only. Retain the test data between cold and warm starts. Require explicit harness PASS, normal server shutdown and a clean restart. A process exit code alone is insufficient.
 
@@ -120,20 +120,20 @@ run_wired replay
 python3 tools/audit_packs.py "$SERVER/config/hydraulic/storage" --wire "$SERVER"/hydraulic-qa-*.json
 ~~~
 
-The commands above cover all five protocols. For a 2259-only run, set `-Dhydraulic.integration.matrix=false`. Require `[HYDRAULIC-TEST] PASS`, `CC wired` and `Smithing pickaxe`. A clean process exit can still contain a failed assertion. Replay requires the prior `hydraulic-qa-packs-2259.txt` and unchanged packs. A missing or altered stack should fail. On NeoForge use the loader's staged JARs, `integration/compile.py neoforge "$SERVER" --registry`, `integration/build/registry-neoforge/hydraulic-qa.jar`, `config/Geyser-NeoForge` and replace the Fabric launch suffix with `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Keep test mods, marker and flags out of actual playtests.
+The commands above cover all five protocols. For a 2259-only run, set `-Dhydraulic.integration.matrix=false`. Require `[HYDRAULIC-TEST] PASS`, `CC wired` and `Smithing pickaxe`. A clean process exit can still contain a failed assertion. Replay requires all recorded `hydraulic-qa-packs-*.txt` files for the chosen protocols and unchanged packs. A missing or altered stack should fail. On NeoForge use the loader's staged JARs, `integration/compile.py neoforge "$SERVER" --registry`, `integration/build/registry-neoforge/hydraulic-qa.jar`, `config/Geyser-NeoForge` and replace the Fabric launch suffix with `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Keep test mods, marker and flags out of actual playtests.
 
 
 ## Reproduce the one-CPU test on five protocols
 
 Use the same shell, from the project root, with the `prepare_fixture` function defined above. Use another new loopback installation. No other server should run concurrently. Pin to one available logical CPU (here CPU 0). All eight Fabric artifacts in [the lock](tools/dependencies.json) and the [24 additions](integration/evidence/fabric-28-additions.json) are required. `taskset` controls CPU affinity. The actual QA work uses the same server JVM. Record and replay use the same world and generated packs. The JVM reported one effective CPU under `taskset -c 0 java -XshowSettings:system -version` and four without affinity. Start a new fixture for every cold replicate.
 
-The full verification uses the original diagnostic with all five codecs and the complete normal interaction and capture flags. The original shorter run tested only the 2259 peer after building the same palettes. For like-for-like profiling we kept the Checkpoint 37 QA JAR fixed across both production builds. To do that, run `python3 -B integration/compile.py fabric "$SERVER" --registry` in a separate extraction of 37 against a prepared large installation, then copy its `integration/build/registry-fabric/hydraulic-qa.jar` outside both source directories. Set `FROZEN_QA` to that absolute copy before calling `prepare_fixture` below. Avoid reusing a path that a later compile will overwrite. For a standalone rerun with only this ZIP, use the 38 QA mod on both sides, with the extra diagnostic off. The identical code paths are exercised, but the 37 test binary has a different checksum. The additional index diagnostics in 38 run after startup and are off by default. Use the 38 QA JAR for the opt-in check. Do not copy the old production JAR into a new build's test.
+The full verification extends the original diagnostic with all five codecs and the complete normal interaction and capture flags. The original shorter run tested only the 2259 peer after building the same palettes. For like-for-like profiling we kept the Checkpoint 37 QA JAR fixed across all three production builds. To do that, run `python3 -B integration/compile.py fabric "$SERVER" --registry` in a separate extraction of 37 against a prepared large installation, then copy its `integration/build/registry-fabric/hydraulic-qa.jar` outside both source directories. Set `FROZEN_QA` to that absolute copy before calling `prepare_fixture` below. Avoid reusing a path that a later compile will overwrite. For a standalone rerun with only this ZIP, leave `FROZEN_QA` unset and compile its included QA sources for both sides. Keep the optional index diagnostic off. The identical code paths are exercised, but the 37 test binary has a different checksum. The additional index diagnostics in 38 run after startup and are off by default. Use the 38 or 39 QA JAR for the opt-in check. The 39 QA sources are identical to 38. Do not copy the old production JAR into a new build's test.
 
 ~~~bash
 # Each comparison starts from the same independently prepared server template.
 SERVER=/absolute/path/to/another-fresh-fabric-fixture
 PRODUCTION_JAR=fabric/build/libs/hydraulic-fabric.jar
-# For the baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-37-fabric.jar
+# For the immediate baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-38-fabric.jar
 # For paired diagnostics set FROZEN_QA=/absolute/path/to/copied-37-hydraulic-qa.jar
 STAGE=$(mktemp -d)
 python3 -B tools/stage.py --loader fabric --mods waystones advancednetherite avaritia cc-tweaked \
@@ -172,7 +172,7 @@ run_pressure() (
     -Dhydraulic.integration.dumpDefinitions="$FULL" -jar fabric-server-launch.jar nogui
 )
 run_pressure record
-# On PASS, type stop and wait for shutdown. The launcher otherwise stays running.
+# On PASS, type stop and wait for shutdown. On any failure, leave the log intact and skip replay. The launcher otherwise stays running.
 mv "$SERVER/startup.jfr" "$SERVER/cold.jfr"
 COLD=$(mktemp -d)
 cp -a "$SERVER/config/hydraulic/storage" "$COLD/storage"
@@ -181,15 +181,16 @@ run_pressure replay
 # Type stop after PASS.
 mv "$SERVER/startup.jfr" "$SERVER/warm.jfr"
 java integration/evidence/PaletteSamples.java "$SERVER/cold.jfr" "$SERVER/warm.jfr"
+java integration/evidence/ConversionSamples.java "$SERVER/cold.jfr"
 python3 -B tools/compare_pack_contents.py "$COLD/storage" "$SERVER/config/hydraulic/storage" --exact
 if [ "$FULL" = true ]; then python3 -B tools/compare_block_shapes.py "$COLD" "$SERVER"; fi
 ~~~
 
-The fixture selects all five protocol IDs in order, 2168, 2169, 2193, 2225, 2259. All run after startup on the same dedicated server. The full suite includes the original 105-tick settling interval between protocols. The `unspawnable` exception keeps the pre-existing non-spawnable TNT entity out of that one entity action. Assets and state definitions still count. Never attempt replay after a failed record.
+The full fixture selects all five protocol IDs in order, 2168, 2169, 2193, 2225, 2259. All run after startup on the same dedicated server. The full suite includes the original 105-tick settling interval between protocols. The `unspawnable` exception keeps the pre-existing non-spawnable TNT entity out of that one entity action. Assets and state definitions still count. Never attempt replay after a failed record.
 
 The measured boot must reach the Geyser ready line after Java's first “Done”, register all 28 required packs and print an explicit QA PASS. The cold run must transfer and validate chunks. Warm replay must show zero chunks and the same offer, hashes and pack stack. Never label a watchdog exit, server-only startup or successful process exit a join. For the separate scheduling control add `-Dhydraulic.deferPackConversion=true` before `-jar` in a fresh fixture.
 
-For the ordinary multi-core comparison, repeat the full large run with no CPU affinity or flight recording, skipping the JFR file commands. Use the current QA JAR on both sides (`unset FROZEN_QA`) and enable `-Dhydraulic.integration.paletteIndexes=true` only on the 38 production JAR. The extra assertions occur after startup. The cross-build commands below take `BEFORE` and `AFTER` as the two completed server roots. For the separate cold comparison point the shape comparator at the two preserved `COLD` directories.
+For the ordinary multi-core comparison, repeat the full large run with no CPU affinity or flight recording, skipping the JFR file commands. Use the current QA JAR on both sides (`unset FROZEN_QA`) and enable `-Dhydraulic.integration.paletteIndexes=true` on the 38 and 39 production JARs. The extra assertions occur after startup. The cross-build commands below take `BEFORE` and `AFTER` as the two completed server roots. For the separate cold comparison point the shape comparator at the two preserved `COLD` directories.
 
 ~~~bash
 python3 -B tools/compare_pack_contents.py "$BEFORE/config/hydraulic/storage" "$AFTER/config/hydraulic/storage"

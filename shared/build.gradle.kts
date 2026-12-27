@@ -20,6 +20,7 @@ dependencies {
     testRuntimeOnly("org.junit.platform:junit-platform-launcher:1.12.2")
     compileOnly(libs.mixin)
     compileOnly(libs.mixinextras)
+    testImplementation(libs.mixinextras)
     compileOnly(libs.geyser.api)
     testImplementation(libs.geyser.api)
     compileOnly(libs.geyser.core) {

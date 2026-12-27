@@ -26,7 +26,8 @@
     "PlayerListMixin",
     "creative.MinecraftResourcePackReaderImplMixin",
     "creative.ModelSerializerMixin",
-    "converter.VanillaPackProviderMixin"
+    "converter.VanillaPackProviderMixin",
+    "converter.LanguageExportMixin"
   ],
   "injectors": {
     "defaultRequire": 1

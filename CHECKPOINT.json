@@ -2,7 +2,7 @@
   "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
   "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
   "byte_identical_to_archived_pair": true,
-  "checkpoint": 38,
+  "checkpoint": 39,
   "dependencies": {
     "compile": {
       "architectury-loom": "1.17-SNAPSHOT",
@@ -68,48 +68,48 @@
   "jar_origin": "Preserved original checkpoint JARs",
   "origin": "Preserved checkpoint source archive",
   "original_rebuild_sha256": {
-    "fabric": "aa22ae57c2ff05764d1080c1990b5b6874502af29d871cd39ee79c0953571b66",
-    "neoforge": "5b744357400b4c9fbe9393bb0079d4331154baeedfd38a061f8b64071e3fd433"
+    "fabric": "f54de5fce0d7d1327919ba29eba1dbb543ea72eba584e1e8f396201d81c56b0c",
+    "neoforge": "68c2a38f25ce31211b2bec22b678d056c9f18617746a2eb056283525cb3fafe6"
   },
   "public_repack": {
     "fabric": {
       "canvas_count": 7,
-      "identical_classes": 2577,
+      "identical_classes": 2578,
       "nested_libraries": 21,
       "omissions": [
         "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "54638c684baa4126cc6fb63cb8874b0fda497a15c7b1ff2a956dbbbbc5b1811c",
+      "public_jar_sha256": "1d8a923a2129d3c6be8807ff67558e2dfb0637c08c376763b9cb1a0f93f6cec0",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     },
     "neoforge": {
       "canvas_count": 7,
-      "identical_classes": 1863,
+      "identical_classes": 1864,
       "nested_libraries": 2,
       "omissions": [
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "829fb61afc202d0983f30e11aeb789eaf91e2adcf179835e2210ab4715a8b63e",
+      "public_jar_sha256": "d76405c027d9c44357f23818a21800afde785fecaa3ef496074b71fc37f89875",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     }
   },
-  "source_sha256": "10b7450fff9297ec113733d6edee9c170ed039b9f98cf585590a695066175d1c",
-  "tag": "cp38",
+  "source_sha256": "f39c14443c591708ca6317e31921d30d0fae15fc4afd36afaffe9e396c44205a",
+  "tag": "cp39",
   "tests": {
-    "headless": "Two cold one-CPU runs loaded 28 packs, including five-protocol negotiation and replay. Across both loaders the recorded harness completed 20 smithing transactions and 20 wired printer scenarios.",
+    "headless": "The one-CPU 28-pack comparison and cached replay passed. The recorded matrix covered both loaders, 20 smithing transactions, 20 wired link scenarios, printouts and NeoForge AE2.",
     "java_smoke": 371,
-    "junit": 55,
-    "limitation": "The original study still recorded first lag warnings above 54 seconds. There is limited startup margin.",
+    "junit": 58,
+    "limitation": "Startup still has a long first tick. The release evidence excludes an earlier failed mixin prototype. A clean process exit alone cannot establish test success.",
     "python": {
       "integration": 0,
       "tools": 11
     },
     "retail_bedrock": "untested",
     "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
-    "suites": 16
+    "suites": 17
   },
   "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
   "upstream_repository": "https://github.com/GeyserMC/Hydraulic"
