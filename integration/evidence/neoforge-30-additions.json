@@ -1,0 +1,182 @@
+[
+  {
+    "name": "cloth-config-neoforge-26.3.172.jar",
+    "url": "https://cdn.modrinth.com/data/9s6osm5g/versions/me0X3Hfe/cloth-config-neoforge-26.3.172.jar",
+    "digest": "36a20748f056c3dbed229a8c96c752a7d67c0ef8b70af108ccc31b5ce17164fd3c796cd32f98f06e0d02ac5ed0e48e84870f8febda21189b1e7a306df229984b",
+    "algorithm": "SHA512",
+    "project": "9s6osm5g",
+    "slug": "cloth-config",
+    "version_id": "me0X3Hfe"
+  },
+  {
+    "name": "ExplorersCompass-26.3-3.3.2-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/RV1qfVQ8/versions/MhLYpmvJ/ExplorersCompass-26.3-3.3.2-neoforge.jar",
+    "digest": "c29e8633cbea1f1debb1f4980fd7894995d0be63925c5e6f63abd295730bfe632c858f6879212289abb7d45345bd0adcb17c91b1189617d0f17ec12b5e933d10",
+    "algorithm": "SHA512",
+    "project": "RV1qfVQ8",
+    "slug": "explorers-compass",
+    "version_id": "MhLYpmvJ"
+  },
+  {
+    "name": "geckolib-neoforge-26.3-5.5.7.jar",
+    "url": "https://cdn.modrinth.com/data/8BmcQJ2H/versions/2s1O42FX/geckolib-neoforge-26.3-5.5.7.jar",
+    "digest": "24a607529f57841a12d90d653a7823acf9a13284cb4631c9ee4c017bcba062e81cb8a7db8933112d9349dd05765333d54c90c9dde8feae3d2590f417201a3220",
+    "algorithm": "SHA512",
+    "project": "8BmcQJ2H",
+    "slug": "geckolib",
+    "version_id": "2s1O42FX"
+  },
+  {
+    "name": "immersive_armors-1.8.3+26.3-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/eE2Db4YU/versions/4Ws89tS3/immersive_armors-1.8.3%2B26.3-neoforge.jar",
+    "digest": "0ec9a5921ad818251cf1608b3f0092247361596b51e4ff55ea56823c714411511f5645ece6f2c18621cc6846d88273d85d62796264178bcd56ea3824ee7cd1f5",
+    "algorithm": "SHA512",
+    "project": "eE2Db4YU",
+    "slug": "immersive-armors",
+    "version_id": "4Ws89tS3"
+  },
+  {
+    "name": "just-hammers-neoforge-26.3.0.1.jar",
+    "url": "https://cdn.modrinth.com/data/edU0NbZZ/versions/4Ez4Gkst/just-hammers-neoforge-26.3.0.1.jar",
+    "digest": "67392d803397a1ec734ad7ded60d9ef5a62618f9b3ae2049002c1e0b03df9d802ab57962f799310f8ba874f84a1b77b0f0b201c257ffabed843415343024f8da",
+    "algorithm": "SHA512",
+    "project": "edU0NbZZ",
+    "slug": "just-hammers",
+    "version_id": "4Ez4Gkst"
+  },
+  {
+    "name": "mcw-bridges-3.1.2-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/GURcjz8O/versions/XYmXzoYz/mcw-bridges-3.1.2-mc26.3neoforge.jar",
+    "digest": "e2ffde5f64a09d85ef0b3a80998c41ae672968dd70ba55add2d4efcdb5ef89f4ec8611e450d52b9b15a77f4d51fb7faf770d73ef9480248f34cb7f76442a9ea9",
+    "algorithm": "SHA512",
+    "project": "GURcjz8O",
+    "slug": "macaws-bridges",
+    "version_id": "XYmXzoYz"
+  },
+  {
+    "name": "mcw-doors-1.1.5-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/kNxa8z3e/versions/E2VcPSnN/mcw-doors-1.1.5-mc26.3neoforge.jar",
+    "digest": "0334d495b433aab9144c4872275b8748c1574853f908d36eacc7a9438a0c19b7bb6671c335a9066cdb04f5ee406f4776fb46fdf5d9df8af546e6419ee7dfe1d7",
+    "algorithm": "SHA512",
+    "project": "kNxa8z3e",
+    "slug": "macaws-doors",
+    "version_id": "E2VcPSnN"
+  },
+  {
+    "name": "mcw-fences-1.2.1-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/GmwLse2I/versions/FqeBH5BQ/mcw-fences-1.2.1-mc26.3neoforge.jar",
+    "digest": "350109bfcf7c60dc823e5ba5a4a7dcdabec0e54ebf79fa187edba48ae1635964ecb69a6bed1f26fcd10cb73b01db98afdf02f0bbd3f5eee2583531a43f5e09c7",
+    "algorithm": "SHA512",
+    "project": "GmwLse2I",
+    "slug": "macaws-fences-and-walls",
+    "version_id": "FqeBH5BQ"
+  },
+  {
+    "name": "mcw-furniture-3.4.2-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/dtWC90iB/versions/uozKZar1/mcw-furniture-3.4.2-mc26.3neoforge.jar",
+    "digest": "0bd481f1c29ec86a82a366fcdc63118eacd952638637142f62d98afa1be65cef903878aadb8ef99fd1b93b04a4a3b0af33e6395b6fa9c510b17574849c520fa5",
+    "algorithm": "SHA512",
+    "project": "dtWC90iB",
+    "slug": "macaws-furniture",
+    "version_id": "uozKZar1"
+  },
+  {
+    "name": "mcw-lights-1.1.5-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/w4an97C2/versions/qpLnrKeQ/mcw-lights-1.1.5-mc26.3neoforge.jar",
+    "digest": "7459538a72038ece0b5a548d89e1f607d982810d527dee9b740ecede2f61c49bd1ae8dd8ac005481ba32ee62fb60824c226734517090200e2023dc23e5e7f0c5",
+    "algorithm": "SHA512",
+    "project": "w4an97C2",
+    "slug": "macaws-lights-and-lamps",
+    "version_id": "qpLnrKeQ"
+  },
+  {
+    "name": "mcw-paths-1.1.1-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/VRLhWB91/versions/hQ1wZDL5/mcw-paths-1.1.1-mc26.3neoforge.jar",
+    "digest": "20b729449968ef5029145404514605cb4586c44c2d0d5d614e1cad69b41fe529b463bea3d4480c1914d2a8f6dab34f16e178a68cccca13e2db046640c43e37a4",
+    "algorithm": "SHA512",
+    "project": "VRLhWB91",
+    "slug": "macaws-paths-and-pavings",
+    "version_id": "hQ1wZDL5"
+  },
+  {
+    "name": "mcw-roofs-2.3.3-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/B8jaH3P1/versions/BvcpY8hI/mcw-roofs-2.3.3-mc26.3neoforge.jar",
+    "digest": "e607af4a23d235708c217f2f6e9d619c78e5900e83f1bfc975eba2120b5c90e3442ded5d4edaf041facb0a8406259e51a47f18224fd0fa915b9ca18f62ee71c0",
+    "algorithm": "SHA512",
+    "project": "B8jaH3P1",
+    "slug": "macaws-roofs",
+    "version_id": "BvcpY8hI"
+  },
+  {
+    "name": "mcw-trapdoors-1.1.5-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/n2fvCDlM/versions/H4y0vycd/mcw-trapdoors-1.1.5-mc26.3neoforge.jar",
+    "digest": "7c7407796510f585c2493e885bbe6d8ff1f574d5eec4bcfc1c283392ee800d20241def0ff2aa371697be118d4a87847ceb2b6cd07273765027a768b3b1c2e7b5",
+    "algorithm": "SHA512",
+    "project": "n2fvCDlM",
+    "slug": "macaws-trapdoors",
+    "version_id": "H4y0vycd"
+  },
+  {
+    "name": "mcw-windows-2.4.3-mc26.3neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/C7I0BCni/versions/bR0T8isX/mcw-windows-2.4.3-mc26.3neoforge.jar",
+    "digest": "4d30d8f5cebdc400f7001f9bc8ea3de543044075cdae2c61084710799da90d90c317ade1a86d693c153ac50a35de281450367006964740c505f779dae3fa5a37",
+    "algorithm": "SHA512",
+    "project": "C7I0BCni",
+    "slug": "macaws-windows",
+    "version_id": "bR0T8isX"
+  },
+  {
+    "name": "nanite-library-neoforge-26.3.0.6.jar",
+    "url": "https://cdn.modrinth.com/data/xSlNcCOe/versions/FC2lGNc0/nanite-library-neoforge-26.3.0.6.jar",
+    "digest": "6dd7e12b527e311d2bda25fb5658d0a1a7356456512f8dbd97e4b3f1848f9e4920d51173f8e5dad6645645924eb4ae5ba7e6be38ac9740bef9a9e1017902e127",
+    "algorithm": "SHA512",
+    "project": "xSlNcCOe",
+    "slug": "nanite-library",
+    "version_id": "FC2lGNc0"
+  },
+  {
+    "name": "naturalist-2.0.7-neoforge-26.3.jar",
+    "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/UXzcxSCp/naturalist-2.0.7-neoforge-26.3.jar",
+    "digest": "b1a220dc6bcb6101911226a57d75d62f2797461c3e529e8cf7110673b69632538c4a129b135f9572411cbc60336c096e056488fbe1528638196c247eef6492cd",
+    "algorithm": "SHA512",
+    "project": "F8BQNPWX",
+    "slug": "naturalist",
+    "version_id": "UXzcxSCp"
+  },
+  {
+    "name": "NaturesCompass-26.3-3.3.1-neoforge.jar",
+    "url": "https://cdn.modrinth.com/data/fPetb5Kh/versions/PijZPpB6/NaturesCompass-26.3-3.3.1-neoforge.jar",
+    "digest": "07c93a33bea0692a643c01fa4750497068ec848c341d2b506bc8b4d5de1c5e6f0cd85f98ec863f6758d70232b27be01ab1d5d2fd4824cbcbe2c10a5bf11f0558",
+    "algorithm": "SHA512",
+    "project": "fPetb5Kh",
+    "slug": "natures-compass",
+    "version_id": "PijZPpB6"
+  },
+  {
+    "name": "simplehats-neoforge-26.3-0.4.1.jar",
+    "url": "https://cdn.modrinth.com/data/iSkQCp6b/versions/mboaQ83E/simplehats-neoforge-26.3-0.4.1.jar",
+    "digest": "6a3a65a22aa0fee2b176a9a92920b88e7fa9f359506466502038a1a020d7c49997abb9e9b02d5813a07dd1a9ea721e8249f7f70aae310a6e9328c7198fee8c57",
+    "algorithm": "SHA512",
+    "project": "iSkQCp6b",
+    "slug": "simple-hats",
+    "version_id": "mboaQ83E"
+  },
+  {
+    "name": "toms_storage-26.3-2.12.4.jar",
+    "url": "https://cdn.modrinth.com/data/XZNI4Cpy/versions/Ul4WBjra/toms_storage-26.3-2.12.4.jar",
+    "digest": "853a0dcdb85e6b689f23c55da7baa15f47bbd5c0609de07c2f3de9185fa4a08360ba6dfddf0c439bbddddcd6fa8760e96501f028ae356547920a3dbf3552a3a9",
+    "algorithm": "SHA512",
+    "project": "XZNI4Cpy",
+    "slug": "toms-storage",
+    "version_id": "Ul4WBjra"
+  },
+  {
+    "name": "villagertradingplus-neoforge-mc26.3-1.1.0.jar",
+    "url": "https://cdn.modrinth.com/data/DhOXUfnP/versions/ltf4k1E8/villagertradingplus-neoforge-mc26.3-1.1.0.jar",
+    "digest": "10702be534432c3ea184514b54012b8454f980ef0e8ec9818bdcb9aebe9ec535c55261cb60738f9a5b1f1388643807d1530373f0c4a47437adec723c886a2b65",
+    "algorithm": "SHA512",
+    "project": "DhOXUfnP",
+    "slug": "villagerstradingplus",
+    "version_id": "ltf4k1E8"
+  }
+]

@@ -2,7 +2,7 @@
   "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
   "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
   "byte_identical_to_archived_pair": true,
-  "checkpoint": 42,
+  "checkpoint": 43,
   "dependencies": {
     "compile": {
       "architectury-loom": "1.17-SNAPSHOT",
@@ -68,8 +68,8 @@
   "jar_origin": "Preserved original checkpoint JARs",
   "origin": "Preserved checkpoint source archive",
   "original_rebuild_sha256": {
-    "fabric": "ab71698c5d5300605777b4537a23a41c8b2e17af059413136c9c5404bbed0703",
-    "neoforge": "374cb677aff55d9d96b05f69456f3933b20b4e40508beba054622fb64605a56f"
+    "fabric": "8920e70f7d16a2bee9b030664289212843dd95bd3ec27be9e54106e6434210ee",
+    "neoforge": "793a87997c260b9082db9e310ac9627b1acede9a41b6cc14066d9966a85f1047"
   },
   "public_repack": {
     "fabric": {
@@ -81,7 +81,7 @@
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "f5d6e9695854dc5244a85a1a4d476e12464ebd5e5ee1205b84fa52e3adca2918",
+      "public_jar_sha256": "1e382a717c4053e147b302b8b559e4907ccd8ced18c668e1df5d44dee33bbbef",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     },
     "neoforge": {
@@ -92,19 +92,19 @@
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "592ac2b5fada72083b82cba382dc209f4f09a2fff19fe4186e8a124286cb8e47",
+      "public_jar_sha256": "cf6d48a44991530079a6d20b8975e2abe92ff3d6f976bd2b3db865f644ba4190",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     }
   },
-  "source_sha256": "f8cf5afc81e1f613999162bc8bf2e45ce627e1473620c243944bef0366296fb2",
-  "tag": "cp42",
+  "source_sha256": "b064b3dba1b81ed4e71286adc363708603bd969ef0ed6939c33ee4fe3bd66865",
+  "tag": "cp43",
   "tests": {
-    "headless": "The full matrix comprised 16 successful boots and 80 headless sessions. Fabric completed the large one-CPU pair. Separate controls covered item ordering, smithing and ComputerCraft.",
+    "headless": "Historical final binaries completed 30 dedicated-server boots and 150 headless sessions. Tests included both large one-CPU stacks and native chest behavior.",
     "java_smoke": 371,
-    "junit": 70,
-    "limitation": "The later matched NeoForge study found four one-CPU watchdog failures in four CP42 cold attempts. Use CP43 or newer for this case.",
+    "junit": 73,
+    "limitation": "The 32-pack startup batch was close to the decoder limit. This result does not establish capacity for arbitrary combinations of additional mods.",
     "python": {
-      "integration": 4,
+      "integration": 6,
       "tools": 17
     },
     "retail_bedrock": "untested",

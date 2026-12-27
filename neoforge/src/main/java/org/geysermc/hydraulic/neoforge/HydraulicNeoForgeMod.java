@@ -21,9 +21,9 @@ public class HydraulicNeoForgeMod {
         BedrockMenu.onOpened = (player, menu) -> NeoForge.EVENT_BUS.post(new PlayerContainerEvent.Open(player, menu));
         this.hydraulic = HydraulicImpl.load(HydraulicPlatform.NEOFORGE, new HydraulicNeoForgeBootstrap());
 
-        // A cold download can outlast the first tick watchdog on slower links.
+        // Unlike Fabric, NeoForge starts the dedicated watchdog before ServerStartingEvent.
         NeoForge.EVENT_BUS.addListener(ServerAboutToStartEvent.class,
-                event -> hydraulic.getPackManager().prepareVanillaAssets());
+                event -> hydraulic.onServerAboutToStart(event.getServer()));
         NeoForge.EVENT_BUS.addListener(RegisterCommandsEvent.class, event -> HydraulicCommands.register(event.getDispatcher()));
         NeoForge.EVENT_BUS.addListener(this::onServerStarting);
     }

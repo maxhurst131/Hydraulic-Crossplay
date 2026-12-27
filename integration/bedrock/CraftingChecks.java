@@ -5,12 +5,16 @@ import net.minecraft.core.component.DataComponents;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.protocol.game.ClientboundContainerSetSlotPacket;
+import net.minecraft.world.MenuProvider;
 import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.ChestMenu;
+import net.minecraft.world.inventory.MenuType;
 import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.inventory.SmithingMenu;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.world.inventory.CraftingMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.Items;
 import net.minecraft.world.item.enchantment.Enchantments;
 import net.minecraft.world.level.block.Blocks;
 import org.cloudburstmc.protocol.bedrock.data.inventory.ContainerSlotType;
@@ -36,6 +40,7 @@ import org.geysermc.geyser.translator.protocol.bedrock.BedrockItemStackRequestTr
 import org.geysermc.geyser.translator.inventory.CraftingInventoryTranslator;
 import org.geysermc.geyser.translator.inventory.InventoryTranslator;
 import org.geysermc.geyser.translator.inventory.SmithingInventoryTranslator;
+import org.geysermc.geyser.translator.inventory.chest.SingleChestInventoryTranslator;
 import org.geysermc.mcprotocollib.protocol.data.game.inventory.ContainerType;
 import org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.inventory.ServerboundContainerClickPacket;
 
@@ -64,6 +69,10 @@ final class CraftingChecks {
     }
 
     private void resync() {
+        resync(menu, mirror);
+    }
+
+    private static void resync(AbstractContainerMenu menu, Container mirror) {
         for (var slot : menu.slots) {
             var item = slot.getItem();
             var stack = item.isEmpty() ? GeyserItemStack.EMPTY
@@ -88,8 +97,13 @@ final class CraftingChecks {
     }
 
     private void request(List<ItemStackRequestAction> actions) {
+        request(menu, translator, mirror, requestId--, actions);
+    }
+
+    private static <T extends Container> void request(AbstractContainerMenu menu, InventoryTranslator<T> translator,
+                                                       T mirror, int id, List<ItemStackRequestAction> actions) {
         var packet = new ItemStackRequestPacket();
-        packet.getRequests().add(new ItemStackRequest(requestId--, actions.toArray(ItemStackRequestAction[]::new), new String[0]));
+        packet.getRequests().add(new ItemStackRequest(id, actions.toArray(ItemStackRequestAction[]::new), new String[0]));
         session.drain();
         var decoded = session.wire(packet);
         var previous = session.getInventoryHolder();
@@ -102,7 +116,7 @@ final class CraftingChecks {
         var response = session.drain().stream().filter(ItemStackResponsePacket.class::isInstance)
                 .map(ItemStackResponsePacket.class::cast).findFirst().orElseThrow();
         var result = session.wire(response).getEntries().getFirst();
-        check(result.getResult() == ItemStackResponseStatus.OK, "accepted crafting request " + actions.getFirst().getType());
+        check(result.getResult() == ItemStackResponseStatus.OK, "accepted inventory request " + actions.getFirst().getType());
         var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
         int clicks = 0;
         try {
@@ -119,7 +133,46 @@ final class CraftingChecks {
             session.clicks.clear();
         }
         check(clicks > 0, "Geyser produced Java clicks");
-        resync();
+        resync(menu, mirror);
+    }
+
+    /** Some mods expose an ordinary Java chest. Exercise Geyser's route without intercepting it. */
+    static void nativeChest(MenuProvider provider) throws Exception {
+        var inventory = player.getInventory();
+        inventory.setItem(9, new ItemStack(Items.EMERALD, 7));
+        var translator = new SingleChestInventoryTranslator(27);
+        session.getPlayerInventory().setCursor(GeyserItemStack.EMPTY, session);
+        for (int pass = 0; pass < 2; pass++) {
+            check(player.openMenu(provider).isPresent(), "native chest open");
+            var chest = player.containerMenu;
+            check(bridge() == null && form == null && chest instanceof ChestMenu
+                    && chest.getType() == MenuType.GENERIC_9x3 && chest.slots.size() == 63, "native 27-slot menu");
+            var view = translator.createInventory(session, "Test", chest.containerId, ContainerType.GENERIC_9X3);
+            resync(chest, view);
+            var source = slot(ContainerSlotType.INVENTORY, 9, view.getItem(27).getNetId());
+            var last = slot(ContainerSlotType.LEVEL_ENTITY, 26, view.getItem(26).getNetId());
+            if (pass == 0) {
+                request(chest, translator, view, -1, List.of(new PlaceAction(7, source, last)));
+                check(inventory.countItem(Items.EMERALD) == 0 && chest.getSlot(26).getItem().getCount() == 7,
+                        "seven emeralds deposited");
+            } else {
+                check(ItemStack.matches(chest.getSlot(26).getItem(), new ItemStack(Items.EMERALD, 7)),
+                        "seven emeralds persisted across close and reopen");
+                request(chest, translator, view, -2, List.of(new TakeAction(4, last, source)));
+                check(inventory.getItem(9).getCount() == 4 && chest.getSlot(26).getItem().getCount() == 3,
+                        "four emeralds returned and three stored");
+                last = slot(ContainerSlotType.LEVEL_ENTITY, 26, view.getItem(26).getNetId());
+                source = slot(ContainerSlotType.INVENTORY, 9, view.getItem(27).getNetId());
+                request(chest, translator, view, -3, List.of(new TakeAction(3, last, source)));
+                check(!chest.getSlot(26).hasItem(), "last three removed");
+            }
+            check(chest.getCarried().isEmpty(), "no cursor leftovers");
+            player.closeContainer();
+            closed();
+        }
+        check(inventory.countItem(Items.EMERALD) == 7 && inventory.getItem(9).getCount() == 7,
+                "seven emeralds returned exactly once");
+        log("Native storage · 27-slot chest, deposited seven emeralds, reopened, retrieved four then three");
     }
 
     private void craft(ShapedRecipeData recipe, boolean auto) {

@@ -15,7 +15,7 @@ class CableShapeTest {
         Set<String> conditions = new HashSet<>();
         Set<String> shapes = new HashSet<>();
         for (int value = 0; value < CableShape.COUNT; value++) {
-            assertTrue(conditions.add(CableShape.condition(value)));
+            assertTrue(conditions.add(CableShape.condition(value, false)));
             var collision = CableShape.collision(value);
             assertTrue(shapes.add(collision.toString()));
             var bounds = CableShape.selection(collision);
@@ -37,6 +37,21 @@ class CableShapeTest {
         assertEquals(-8, CableShape.Side.EAST.arm.originX());
         assertEquals(14, CableShape.Side.UP.panel.originY());
         assertEquals(-8, CableShape.Side.NORTH.panel.originZ());
+    }
+
+    @Test
+    void compactConditionsPreserveAllSixTestsForEveryShape() {
+        int saved = 0;
+        for (int shape = 0; shape < CableShape.COUNT; shape++) {
+            String original = CableShape.condition(shape, false);
+            String compact = CableShape.condition(shape, true);
+            assertEquals(6, compact.split("&&").length);
+            assertEquals(original, compact.replace("q.block_property(", "query.block_property(")
+                    .replace("==", " == ").replace("&&", " && "));
+            if (shape != 0) saved += original.getBytes(StandardCharsets.UTF_8).length
+                    - compact.getBytes(StandardCharsets.UTF_8).length;
+        }
+        assertEquals(33_488, saved); // Shape zero uses the base components without a condition.
     }
 
     @Test

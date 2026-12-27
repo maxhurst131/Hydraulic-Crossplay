@@ -2,6 +2,7 @@ package org.geysermc.hydraulic.pack;
 
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.mojang.logging.LogUtils;
+import net.minecraft.server.MinecraftServer;
 import net.minecraft.server.dedicated.DedicatedServer;
 import org.geysermc.event.PostOrder;
 import org.geysermc.event.subscribe.Subscribe;
@@ -25,6 +26,7 @@ import org.slf4j.Logger;
 import java.nio.file.Path;
 import java.util.Collection;
 import java.util.Map;
+import java.util.ServiceLoader;
 import java.util.Set;
 import java.util.TreeMap;
 import java.util.concurrent.CompletableFuture;
@@ -65,9 +67,25 @@ public class PackListener {
         });
     }
 
+    private static boolean deferred(HydraulicImpl hydraulic) {
+        return hydraulic.isDev() || Boolean.getBoolean("hydraulic.deferPackConversion");
+    }
+
+    /** External processors may depend on the loaded world. Inspect provider types without instantiating them. */
+    public static boolean canPrepareBeforeLevel(HydraulicImpl hydraulic, MinecraftServer server) {
+        if (!(server instanceof DedicatedServer dedicated) || !dedicated.isDedicatedServer()
+                || !singleCpuStartup(Runtime.getRuntime().availableProcessors(), dedicated.getMaxTickLength())
+                || deferred(hydraulic)) return false;
+        return builtinsOnly(ServiceLoader.load(PackModule.class).stream().map(ServiceLoader.Provider::type).toList());
+    }
+
+    static boolean builtinsOnly(Collection<? extends Class<?>> types) {
+        return !types.isEmpty() && EARLY_MODULES.containsAll(types);
+    }
+
     /** Called once on the server thread after model selection and before registering this listener. */
     void prepareStartup(Iterable<PackModule<?>> modules) {
-        if (hydraulic.isDev() || Boolean.getBoolean("hydraulic.deferPackConversion")) return;
+        if (deferred(hydraulic)) return;
         BlockPackModule blocks = null;
         for (var module : modules) {
             if (!EARLY_MODULES.contains(module.getClass())) return;
@@ -98,7 +116,11 @@ public class PackListener {
     }
 
     static boolean prepareBlocks(int processors, long budgetMillis, boolean compact) {
-        return compact && processors == 1 && budgetMillis > 0;
+        return compact && singleCpuStartup(processors, budgetMillis);
+    }
+
+    static boolean singleCpuStartup(int processors, long budgetMillis) {
+        return processors == 1 && budgetMillis > 0;
     }
 
     // With one CPU, pack conversion competes with Geyser's registry load in the first tick.
@@ -106,7 +128,7 @@ public class PackListener {
     // Only the barrier can time out. The pack event still joins and checks every original job.
     static CompletableFuture<Void> startupBarrier(Collection<CompletableFuture<Boolean>> jobs,
                                                    int processors, long budgetMillis) {
-        if (processors != 1 || budgetMillis <= 0 || jobs.isEmpty()) return CompletableFuture.completedFuture(null);
+        if (!singleCpuStartup(processors, budgetMillis) || jobs.isEmpty()) return CompletableFuture.completedFuture(null);
         return CompletableFuture.allOf(jobs.toArray(CompletableFuture[]::new))
                 .completeOnTimeout(null, budgetMillis, TimeUnit.MILLISECONDS);
     }

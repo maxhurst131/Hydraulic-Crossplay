@@ -61,10 +61,12 @@ final class CableShape {
 
     private CableShape() {}
 
-    static String condition(int shape) {
+    static String condition(int shape, boolean compact) {
         var match = new StringJoiner(" && ");
         for (var side : SIDES) match.add(side.test(side.value(shape)));
-        return match.toString();
+        // Each of the 728 non-default permutations carries six tests in StartGame.
+        String condition = match.toString();
+        return compact ? PermutationTable.abbreviate(condition) : condition;
     }
 
     static List<BoxComponent> collision(int shape) {

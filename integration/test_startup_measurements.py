@@ -7,6 +7,7 @@ from tempfile import TemporaryDirectory
 import unittest
 
 from compare_startups import compare
+from measure_startup import FIXTURES, guard
 
 
 def store(path, values):
@@ -58,6 +59,48 @@ class ComparisonTests(unittest.TestCase):
             with self.subTest(key=key):
                 store(self.right / 'inputs.json', {**self.inputs, 'jar': self.right.name, key: self.left.name})
                 self.assertEqual(self.rows(), [])
+
+    def test_neoforge_keeps_its_own_pack_and_transfer_totals(self):
+        for path in (self.left, self.right):
+            store(path / 'inputs.json', {**self.inputs, 'loader': 'neoforge', 'jar': path.name})
+        self.assertEqual(self.rows(), [])  # Existing 28-pack Fabric numbers are not a NeoForge pass.
+        for path in (self.left, self.right):
+            for mode in self.modes:
+                record = path / mode / 'verified.json'
+                row = json.loads(record.read_text())
+                store(record, {**row, 'registered': 30, 'attempted': 30 if mode == 'record' else 0,
+                               'chunks': 101 if mode == 'record' else 0})
+        self.assertEqual(len(self.rows()), 4)
+        wrong = self.right / 'record/verified.json'
+        store(wrong, {**json.loads(wrong.read_text()), 'chunks': 140})
+        self.assertEqual([r[1] for r in self.rows()], ['replay', 'replay'])
+        store(self.left / 'inputs.json', {**self.inputs, 'jar': self.left.name})
+        self.assertEqual(self.rows(), [])
+
+    def test_neoforge_requires_its_own_loopback_config_and_unchanged_protections(self):
+        base = self.left
+        (base / '.hydraulic-qa-world').touch()
+        props = base / 'server.properties'
+        protected = ('server-ip=127.0.0.1', 'server-port=25565', 'online-mode=true', 'max-tick-time=60000',
+                     'white-list=true', 'enforce-secure-profile=true', 'enable-rcon=false', 'enable-query=false',
+                     'level-name=world', 'level-seed=837', 'generate-structures=false',
+                     'simulation-distance=3', 'view-distance=3')
+        config = base / 'config/Geyser-NeoForge/config.yml'
+        config.parent.mkdir(parents=True)
+        config.write_text('config-version: 12\nbedrock:\n  address: 127.0.0.1\n  port: 19132\n')
+        original = '\n'.join(protected) + '\n'
+        props.write_text(original)
+        guard(base, FIXTURES['neoforge'])
+        with self.assertRaises(FileNotFoundError):
+            guard(base)
+        for key in protected[:8]:
+            props.write_text(original.replace(key, ''))
+            with self.subTest(key=key), self.assertRaises(ValueError):
+                guard(base, FIXTURES['neoforge'])
+        props.write_text(original)
+        config.write_text(config.read_text().replace('127.0.0.1', '0.0.0.0'))
+        with self.assertRaises(ValueError):
+            guard(base, FIXTURES['neoforge'])
 
     def test_no_double_counting(self):
         with self.assertRaises(ValueError):

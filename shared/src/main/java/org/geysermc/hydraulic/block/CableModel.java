@@ -85,7 +85,7 @@ final class CableModel {
         return MaterialInstance.builder().texture(texture(layer)).renderMethod("alpha_test_single_sided").build();
     }
 
-    void register(GeyserDefineCustomBlocksEvent event, Logger logger) {
+    void register(GeyserDefineCustomBlocksEvent event, Logger logger, boolean compact) {
         if (owner == null || Boolean.getBoolean("hydraulic.disableCableParts")) return;
         try {
             var block = NonVanillaCustomBlockData.builder().name("me_bus").namespace("hydraulic")
@@ -101,7 +101,7 @@ final class CableModel {
             for (int shape = 1; shape < CableShape.COUNT; shape++) {
                 var boxes = CableShape.collision(shape);
                 var parts = CustomBlockComponents.builder().collisionBoxes(boxes).selectionBox(CableShape.selection(boxes)).build();
-                variants.add(new CustomBlockPermutation(parts, CableShape.condition(shape)));
+                variants.add(new CustomBlockPermutation(parts, CableShape.condition(shape, compact)));
             }
             var data = block.components(base.build()).permutations(variants).build();
             event.register(data);

@@ -9,6 +9,7 @@ import org.geysermc.geyser.api.event.EventRegistrar;
 import org.geysermc.hydraulic.config.ConfigLoader;
 import org.geysermc.hydraulic.menu.MenuProfiles;
 import org.geysermc.hydraulic.config.HydraulicConfig;
+import org.geysermc.hydraulic.pack.PackListener;
 import org.geysermc.hydraulic.pack.PackManager;
 import org.geysermc.hydraulic.protocol.GeyserCodecs;
 import org.geysermc.hydraulic.protocol.ItemComponentBridge;
@@ -48,6 +49,7 @@ public class HydraulicImpl implements EventRegistrar {
     private final Map<String, ModStorage> modStorage = new HashMap<>();
 
     private MinecraftServer server;
+    private MinecraftServer preparedPacksFor;
 
     private HydraulicImpl(HydraulicPlatform platform, HydraulicBootstrap bootstrap) {
         instance = this;
@@ -61,6 +63,16 @@ public class HydraulicImpl implements EventRegistrar {
         } catch (ConfigurateException e) {
             throw new ExceptionInInitializerError("Failed to load config: " + e.getMessage());
         }
+    }
+
+    /** NeoForge has loaded the registries here, but the world is not available yet. */
+    public void onServerAboutToStart(@NotNull MinecraftServer server) {
+        this.packManager.prepareVanillaAssets();
+        if (!PackListener.canPrepareBeforeLevel(this, server)) return;
+
+        this.server = server;
+        this.packManager.initialize();
+        this.preparedPacksFor = server;
     }
 
     /**
@@ -82,7 +94,10 @@ public class HydraulicImpl implements EventRegistrar {
             CableViews.clear();
         });
 
-        this.packManager.initialize();
+        // Consume only a completed preparation for this exact server. Codec and tool
+        // setup still run at the usual lifecycle event on both loaders.
+        if (this.preparedPacksFor != server) this.packManager.initialize();
+        this.preparedPacksFor = null;
     }
 
     /**

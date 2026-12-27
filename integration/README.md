@@ -2,6 +2,10 @@
 
 This directory builds a **separate test-only mod**. It changes blocks and items in a disposable world. Never put it in an existing world or a public server. The production JARs exclude the fixture. It neither signs in to a service nor imitates a remote player on the network.
 
+## CP43 large NeoForge tests
+
+See the [dedicated setup](NEOFORGE_STARTUP.md) for the 30-pack timing fixture and the separate 32-pack AE2 payload test. `-Dhydraulic.integration.nativeFurniture=true` selects an explicit native chest assertion for Macaw’s Furniture on NeoForge. The menu must be the expected 27-slot chest. The probe uses Geyser inventory requests to store seven emeralds, closes and reopens the inventory, then withdraws four and three and checks the final count. The default Fabric test still requires a paged form and search. Choose the flag from the pinned fixture before testing. It cannot turn an arbitrary unhandled menu into a pass.
+
 ## Run the fixture
 
 1. Prepare an empty **dedicated** 26.3 test installation with Java 25. Use the [pinned mods](../START-HERE.md) including Waystones, Advanced Netherite and Re-Avaritia. Add AE2 and GuideME on NeoForge to enable the extra AE2 checks. Include the recipe compatibility data pack for that combination. Set `server-ip=127.0.0.1`, bind Geyser's Bedrock listener to `127.0.0.1`, and keep authentication enabled. Initialise the dedicated server under its normal terms, then stop it. Leave all players disconnected.

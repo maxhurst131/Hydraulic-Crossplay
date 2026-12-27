@@ -453,7 +453,9 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
         Identifier blockLocation = member.id();
         var states = block.getStateDefinition().getPossibleStates();
         context.families().registered(blockLocation, blockData.name());
-        if (CableModel.SOURCE.equals(blockLocation.toString())) cables.register(event, context.logger());
+        if (CableModel.SOURCE.equals(blockLocation.toString())) {
+            cables.register(event, context.logger(), context.generated().compact());
+        }
         int blockId = registry.getId(block);
         for (BlockState state : block.getStateDefinition().getPossibleStates()) {
             PistonBehavior pistonBehavior = switch (state.getPistonPushReaction()) {

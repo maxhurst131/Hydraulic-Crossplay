@@ -39,14 +39,18 @@ final class RegistryMenus {
     }
 
     private static void place(String id, String expected) throws Exception {
+        open(place(id));
+        check(title().startsWith(expected), "menu title " + title() + " for " + id);
+    }
+
+    private static MenuProvider place(String id) {
         reset();
         level.setBlock(WORK, Blocks.AIR.defaultBlockState(), 2);
         var state = block(id).defaultBlockState();
         level.setBlock(WORK, state, 2);
         MenuProvider provider = level.getBlockEntity(WORK) instanceof MenuProvider direct ? direct : state.getMenuProvider(level, WORK);
         check(provider != null, "menu provider for " + id);
-        open(provider);
-        check(title().startsWith(expected), "menu title " + title() + " for " + id);
+        return provider;
     }
 
     static void carry(int index, ItemStack item) throws Exception {
@@ -146,6 +150,11 @@ final class RegistryMenus {
     }
 
     private static void storage() throws Exception {
+        // Pin the expected route per fixture. A missing form must never silently pass as a native menu.
+        if (Boolean.getBoolean("hydraulic.integration.nativeFurniture")) {
+            CraftingChecks.nativeChest(place("mcwfurnitures:oak_double_drawer"));
+            return;
+        }
         place("mcwfurnitures:oak_double_drawer", "Furnitures");
         var menu = player.containerMenu;
         check(menu.slots.size() == 63 && button("Find item") >= 0, "automatic 27-slot storage");

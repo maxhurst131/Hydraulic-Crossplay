@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Measure one cold conversion and one isolated replay on the pinned Fabric fixture.
+"""Measure one cold conversion and one isolated replay on a pinned Fabric or NeoForge fixture.
 
 Use a pristine, empty QA world and a template with NO world, caches or players.
 Each launch gets a new private copy. Reports and JFRs stay in the private output.
 """
 import argparse
+from dataclasses import dataclass
 from hashlib import sha256
 import json
 import os
@@ -25,6 +26,29 @@ FLAGS = [
     "-Dhydraulic.integration.modelBlock=computercraft:cable",
     "-Dhydraulic.integration.componentDetails=waystones:purpur_waystone",
 ]
+
+
+@dataclass(frozen=True)
+class Fixture:
+    config: str
+    mods: int
+    packs: int
+    chunks: int
+    action: str
+    command: tuple[str, ...]
+    extra_flags: tuple[str, ...] = ()
+
+
+FIXTURES = {
+    "fabric": Fixture("Geyser-Fabric", 34, 28, 140,
+                      "Cooking pot · live timer, display-only meal, stale result and cooked rice from one rice and one bowl",
+                      ("-jar", "fabric-server-launch.jar", "nogui")),
+    "neoforge": Fixture("Geyser-NeoForge", 29, 30, 101,
+                        "Filing cabinet · rejected stackable material, stored, reopened, searched and retrieved one tool",
+                        ("@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt", "nogui"),
+                        ("-Dhydraulic.integration.nativeFurniture=true",)),
+}
+
 MARKS = {
     "java_ms": 'For help, type "help"',
     "geyser_start_ms": "Loading Geyser version",
@@ -33,7 +57,7 @@ MARKS = {
     "client_ms": "Registry scope ·",
     "transfer_ms": "Pack transfer · 2259 ·",
     "decoded_ms": "StartGame and ItemComponent ·",
-    "usable_ms": "Cooking pot · live timer, display-only meal, stale result and cooked rice from one rice and one bowl",
+    "usable_ms": FIXTURES["fabric"].action,
     "pass_ms": "[HYDRAULIC-TEST] PASS ·",
 }
 LEDGER = "hydraulic-qa-packs-2259.txt"
@@ -64,7 +88,7 @@ def tree(root, skip=()):
     return h.hexdigest()
 
 
-def guard(base):
+def guard(base, fixture=FIXTURES["fabric"]):
     require((base / '.hydraulic-qa-world').is_file(), "Missing disposable QA marker")
     for path in ('world', STORE, CACHE, 'usercache.json', LEDGER):
         require(not (base / path).exists(), f"Unexpected {path} in template")
@@ -74,16 +98,17 @@ def guard(base):
                  'level-name=world', 'level-seed=837', 'generate-structures=false',
                  'simulation-distance=3', 'view-distance=3'):
         require([p for p in props if p.startswith(item.split('=')[0] + '=')] == [item], f"Expected {item}")
-    require((base / 'config/Geyser-Fabric/config.yml').read_text().splitlines() ==
+    require((base / 'config' / fixture.config / 'config.yml').read_text().splitlines() ==
             ['config-version: 12', 'bedrock:', '  address: 127.0.0.1', '  port: 19132'],
             "Use the loopback Geyser fixture with default authentication")
 
 
-def supervise(root, dest, cpus, mode):
+def supervise(root, dest, cpus, mode, fixture):
+    milestones = {**MARKS, "usable_ms": fixture.action}
     target = dest / 'startup.jfr'
-    cmd = ['taskset', '-c', cpus, 'java', *FLAGS, '-Dhydraulic.integration.packCache=' + mode,
+    cmd = ['taskset', '-c', cpus, 'java', *FLAGS, *fixture.extra_flags, '-Dhydraulic.integration.packCache=' + mode,
            f'-XX:StartFlightRecording=filename={target},settings=profile,disk=true,dumponexit=true,maxsize=180M',
-           '-jar', 'fabric-server-launch.jar', 'nogui']
+           *fixture.command]
     marks = {}
     failed = []
     with (dest / 'server.log').open('x') as raw, (dest / 'events.txt').open('x') as events:
@@ -117,7 +142,7 @@ def supervise(root, dest, cpus, mode):
                     marks['affinity'] = sorted(os.sched_getaffinity(proc.pid))
                 raw.write(line)
                 raw.flush()
-                for key, match in MARKS.items():
+                for key, match in milestones.items():
                     if match in line and key not in marks:
                         marks[key] = elapsed
                         print(elapsed, key, file=events, flush=True)
@@ -128,7 +153,8 @@ def supervise(root, dest, cpus, mode):
                     if match:
                         marks["lag_ms"] = int(match[1])
                 if '[HYDRAULIC-TEST] Pack transfer · 2259' in line:
-                    match = re.search(r'28 Hydraulic · 29 total · (\d+) chunks · (\d+) bytes · SHA-256 and stack verified', line)
+                    match = re.search(rf'{fixture.packs} Hydraulic · {fixture.packs + 1} total · '
+                                      r'(\d+) chunks · (\d+) bytes · SHA-256 and stack verified', line)
                     if match:
                         marks['chunks'], marks['bytes'] = map(int, match.groups())
                 if 'A single server tick took' in line:
@@ -157,8 +183,8 @@ def supervise(root, dest, cpus, mode):
     require(list(marks[k] for k in MARKS) == sorted(marks[k] for k in MARKS), "Milestones out of order")
     expected = [0] if cpus == '0' else [0, 1, 2, 3]
     require(marks['processors'] == len(expected) and marks['affinity'] == expected, 'CPU mismatch')
-    require(marks['registered'] == 28 and marks['attempted'] == (28 if mode == 'record' else 0), 'Incomplete registration')
-    require((marks.get('chunks') == 140 and marks.get('bytes', 0) > 0) if mode == 'record'
+    require(marks['registered'] == fixture.packs and marks['attempted'] == (fixture.packs if mode == 'record' else 0), 'Incomplete registration')
+    require((marks.get('chunks') == fixture.chunks and marks.get('bytes', 0) > 0) if mode == 'record'
             else marks.get('chunks') == marks.get('bytes') == 0, "Unexpected transfer")
     for mark in ('geyser', 'usable', 'tick_end'):
         marks['java_to_' + mark + '_ms'] = marks[mark + '_ms'] - marks['java_ms']
@@ -166,7 +192,8 @@ def supervise(root, dest, cpus, mode):
 
 
 def run(a):
-    guard(a.base)
+    fixture = FIXTURES[a.loader]
+    guard(a.base, fixture)
     for d in ('playerdata', 'players', 'stats', 'advancements'):
         require(not any(p.is_file() for p in (a.world / d).rglob('*')), "World must have no players")
     require((a.world / 'level.dat').is_file() and not (a.world / 'session.lock').exists(), 'Expected a pristine QA world')
@@ -175,7 +202,10 @@ def run(a):
     a.output.mkdir(parents=True, mode=0o700)
     skip = ('mods/hydraulic.jar', 'mods/hydraulic-qa.jar')
     inputs = dict(base=tree(a.base, skip), world=tree(a.world), vanilla=tree(a.vanilla), jar=digest(a.jar),
-                  qa=digest(a.qa), cpus=a.cpus, flags=FLAGS, java=digest(Path(shutil.which('java'))))
+                  qa=digest(a.qa), cpus=a.cpus, flags=[*FLAGS, *fixture.extra_flags], java=digest(Path(shutil.which('java'))))
+    # Preserve the original Fabric input schema so older records can still be replayed.
+    if a.loader != "fabric":
+        inputs["loader"] = a.loader
     (a.output / 'inputs.json').write_text(json.dumps(inputs) + '\n')
     cold = a.output / 'record'
     modes = ('record', 'replay')
@@ -187,7 +217,7 @@ def run(a):
         original['cpus'] = a.cpus
         require(original == inputs, 'Unmatched origin for warm control')
         verified = json.loads((cold / 'verified.json').read_text())
-        require(verified['attempted'] == verified['registered'] == 28, 'Expected a complete cold record')
+        require(verified['attempted'] == verified['registered'] == fixture.packs, 'Expected a complete cold record')
         cold_hash = verified['packs']
         modes = ('replay',)
     for mode in modes:
@@ -198,8 +228,8 @@ def run(a):
             shutil.copytree(a.base, root)
             for name, path in zip(skip, (a.jar, a.qa)):
                 shutil.copy2(path, root / name)
-            guard(root)
-            require(len(list((root / 'mods').glob('*.jar'))) == 34 and tree(root, skip) == inputs['base'], 'Template drift')
+            guard(root, fixture)
+            require(len(list((root / 'mods').glob('*.jar'))) == fixture.mods and tree(root, skip) == inputs['base'], 'Template drift')
             require(all(digest(root / name) == inputs[key] for name, key in zip(skip, ('jar', 'qa'))), 'JAR mismatch')
             shutil.copytree(a.world, root / 'world')
             shutil.copytree(a.vanilla, root / CACHE)
@@ -209,9 +239,9 @@ def run(a):
                 shutil.copy2(cold / LEDGER, root / LEDGER)
                 require(tree(root / STORE) == cold_hash, "Replay source differs")
             print(a.output.name, mode, 'launch', flush=True)
-            marks = supervise(root, dest, a.cpus, mode)
+            marks = supervise(root, dest, a.cpus, mode, fixture)
             require(tree(root / CACHE) == inputs['vanilla'], 'Vanilla cache changed')
-            require(len(list((root / STORE).glob('*/*.mcpack'))) == 28, 'Wrong archive count')
+            require(len(list((root / STORE).glob('*/*.mcpack'))) == fixture.packs, 'Wrong archive count')
             if mode == 'record':
                 cold_hash = tree(root / STORE)
                 shutil.copytree(root / STORE, dest / 'storage')
@@ -228,6 +258,7 @@ if __name__ == '__main__':
     parser = argparse.ArgumentParser(description=__doc__)
     for option in ('base', 'world', 'vanilla', 'qa', 'jar', 'output'):
         parser.add_argument('--' + option, type=Path, required=True)
+    parser.add_argument('--loader', choices=FIXTURES, default='fabric', help='Pinned 28-pack Fabric or 30-pack NeoForge lab')
     parser.add_argument('--cpus', choices=['0', '0-3'], required=True)
     parser.add_argument('--replay-from', type=Path, help='Reuse this exact build’s verified record for a warm-only control')
     args = parser.parse_args()

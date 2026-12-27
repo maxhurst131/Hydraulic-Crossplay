@@ -6,6 +6,8 @@ import json
 from pathlib import Path
 import sys
 
+from measure_startup import FIXTURES
+
 TIMES = ('java_ms', 'geyser_ms', 'tick_end_ms', 'usable_ms', 'java_to_geyser_ms', 'first_tick_us',
          'lag_ms', 'prepare_ms', 'registry_ms', 'conversion_ms', 'wait_ms', 'client_ms', 'transfer_ms',
          'decoded_ms', 'pass_ms',
@@ -16,14 +18,14 @@ def load(path):
     return json.loads(path.read_text())
 
 
-def valid(row, cpus, mode):
+def valid(row, cpus, mode, fixture=FIXTURES['fabric']):
     cold = mode == 'record'
     expected = {'0': [0], '0-3': [0, 1, 2, 3]}[cpus]
     milestones = [row[k] for k in ('java_ms', 'geyser_ms', 'tick_end_ms', 'client_ms', 'transfer_ms',
                                     'decoded_ms', 'usable_ms', 'pass_ms')]
     return (row['exit'] == 0 and row['processors'] == len(expected) and row['affinity'] == expected
-            and row['assertions'] > 0 and row['registered'] == 28 and row['attempted'] == (28 if cold else 0)
-            and row['chunks'] == (140 if cold else 0) and (row['bytes'] > 0 if cold else row['bytes'] == 0)
+            and row['assertions'] > 0 and row['registered'] == fixture.packs and row['attempted'] == (fixture.packs if cold else 0)
+            and row['chunks'] == (fixture.chunks if cold else 0) and (row['bytes'] > 0 if cold else row['bytes'] == 0)
             and row['java_to_geyser_ms'] == row['geyser_ms'] - row['java_ms']
             and milestones == sorted(milestones) and row['first_tick_us'] > 0)
 
@@ -34,7 +36,8 @@ def comparison(left, right, inputs, mode):
         return None
     try:
         a, b = map(load, files)
-        if not all(valid(row, inputs['cpus'], mode) for row in (a, b)) or a['assertions'] != b['assertions']:
+        fixture = FIXTURES[inputs.get('loader', 'fabric')]
+        if not all(valid(row, inputs['cpus'], mode, fixture) for row in (a, b)) or a['assertions'] != b['assertions']:
             return None
     except (KeyError, TypeError, ValueError):
         return None
