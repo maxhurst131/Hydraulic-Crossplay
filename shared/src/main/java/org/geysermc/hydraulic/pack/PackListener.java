@@ -2,6 +2,7 @@ package org.geysermc.hydraulic.pack;
 
 import com.google.common.util.concurrent.ThreadFactoryBuilder;
 import com.mojang.logging.LogUtils;
+import net.minecraft.server.dedicated.DedicatedServer;
 import org.geysermc.event.PostOrder;
 import org.geysermc.event.subscribe.Subscribe;
 import org.geysermc.geyser.api.event.lifecycle.GeyserDefineResourcePacksEvent;
@@ -20,6 +21,7 @@ import org.geysermc.hydraulic.storage.ModStorage;
 import org.slf4j.Logger;
 
 import java.nio.file.Path;
+import java.util.Collection;
 import java.util.Map;
 import java.util.Set;
 import java.util.TreeMap;
@@ -68,6 +70,21 @@ public class PackListener {
             if (!EARLY_MODULES.contains(module.getClass())) return;
         }
         startup = prepare();
+        if (!startup.jobs().isEmpty() && hydraulic.server().isDedicatedServer()
+                && hydraulic.server() instanceof DedicatedServer server) {
+            startupBarrier(startup.jobs().values(), Runtime.getRuntime().availableProcessors(),
+                    server.getMaxTickLength()).join();
+        }
+    }
+
+    // With one CPU, pack conversion competes with Geyser's registry load in the first tick.
+    // Let eligible jobs run during preparation for at most one configured tick budget.
+    // Only the barrier can time out. The pack event still joins and checks every original job.
+    static CompletableFuture<Void> startupBarrier(Collection<CompletableFuture<Boolean>> jobs,
+                                                   int processors, long budgetMillis) {
+        if (processors != 1 || budgetMillis <= 0 || jobs.isEmpty()) return CompletableFuture.completedFuture(null);
+        return CompletableFuture.allOf(jobs.toArray(CompletableFuture[]::new))
+                .completeOnTimeout(null, budgetMillis, TimeUnit.MILLISECONDS);
     }
 
     private Batch prepare() {

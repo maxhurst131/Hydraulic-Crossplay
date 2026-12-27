@@ -1,8 +1,8 @@
-# CP40 developer handoff
+# CP41 developer handoff
 
-Adds a server-side input chooser for modded smithing recipes alongside the native request tests. The live Java menu owns crafting and consumption.
+Moves eligible cold conversion waits into preparation on one-CPU dedicated servers. Registration still checks each conversion result.
 
-Use the Git tag `cp40` or extract `Hydraulic-40-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
+Use the Git tag `cp41` or extract `Hydraulic-41-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
 
 ## Build and test versions
 
@@ -24,7 +24,7 @@ python3 -B -m unittest discover -s integration -p 'test_*.py' -v
 mkdir -p distribution
 for platform in fabric neoforge
 do
-  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-40-$platform.jar"
+  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-41-$platform.jar"
 done
 sha256sum distribution/*.jar
 ~~~
@@ -33,20 +33,20 @@ The packaging tool refuses to replace an existing output. The original build con
 
 ## Recovery and provenance
 
-Preserved checkpoint source archive SHA-256 `2aa6464d2bc6e50a2c9b79454b14d1a778eb73d735d917c4432dc1deb78c30bd`.
+Preserved checkpoint source archive SHA-256 `74e924ff8b9d2b8f6fdb326647c96c744f3348e79d20a15d003c460f2190fbe7`.
 
 | Loader | Archived SHA-256 | Public SHA-256 |
 | --- | --- | --- |
-| Fabric | `f3e601ae2565efce2d283bdabcae76dddbed47110517479daa9843ebbbda49bc` | `db88daadf78b8ac27744ea66cf2339d24fe8b289a9ae9b4aa35687bf20225ff4` |
-| NeoForge | `4fd854e27885426dc6d2bd8acd8b2b123c3422bd31eea0feffa2b63c85a9237d` | `d9ad82547b96ac1be7017e11f3c16764deb92790c4fb7b49d73346abdfdbbef9` |
+| Fabric | `8ea5ff585a4b721b53fa29e944981bf2170bc63f147c9121287e66c7a05b892a` | `61affe22a3108f765aac9be1cccfb815876fb689b1287c401ec7c728f7211a06` |
+| NeoForge | `57d0b37a0179fe806562667c74ed6aa08bcb12c046231e01b84e1cc59c4482cd` | `ecc94eeae4d56b49c8c2716cf7e985d60251260faa95648ae5d32cf84789d577` |
 
 Preserved original checkpoint JARs. Release checksums identify the endpoints above and the distributable source ZIP. The original source digest identifies its provenance, before filtering. The public tree omits raw test transcripts, design sources and obsolete packaging metadata. Java source and test code are preserved. See [the machine-readable record](CHECKPOINT.json).
 
 ## What passed and what to verify
 
-The historical source rebuilt on both loaders and passed 58 JUnit tests in 17 suites, 371 Java smoke checks and 21 Python tests. The historical successful subset comprised 14 boots and 70 headless protocol sessions. It included native requests and the experimental form-based chooser.
+The historical source rebuilt on both loaders and passed 62 JUnit tests in 18 suites, 371 Java smoke checks and 21 Python tests. Historical verification completed 16 boots and 80 headless sessions. All four matched one-CPU cold starts finished, against two successes and two watchdog failures on CP40.
 
-The one-CPU full Fabric start failed under the 60-second watchdog. The original chooser uses a form and has no verified retail input coverage.
+Cold readiness can move later. This timing result covers the tested Fabric setup. Large NeoForge startup has a separate issue addressed in CP43.
 
 The tested Bedrock codecs are 2168, 2169, 2193, 2225 and 2259. Each observed session begins after authentication in a disposable cloud server. Keep online mode, the whitelist, secure profiles, the 60,000 ms watchdog and the 10,485,760-byte decoder limit. Run the [test harness](integration/README.md) on loopback in an isolated world only. Retain the test data between cold and warm starts. Require explicit harness PASS, normal server shutdown and a clean restart. A process exit code alone is insufficient.
 
@@ -166,7 +166,7 @@ python3 -B tools/stage.py --loader fabric --mods cc-tweaked advancednetherite \
 prepare_fixture
 run_wired() (
   cd "$SERVER"
-  taskset -c 0-3 java -Xmx5400m -XX:TieredStopAtLevel=4 -XX:CICompilerCount=2 \
+  taskset -c 0 java -Xmx5400m -XX:TieredStopAtLevel=4 -XX:CICompilerCount=2 \
     -Dhydraulic.integration=true -Dhydraulic.integration.matrix=true \
     -Dhydraulic.integration.timings=true -Dhydraulic.integration.transfers=true \
     -Dhydraulic.integration.packCache="$1" -Dhydraulic.integration.batches=true \
@@ -187,6 +187,8 @@ python3 tools/audit_packs.py "$SERVER/config/hydraulic/storage" --wire "$SERVER"
 
 The commands above cover all five protocols. For a 2259-only run, set `-Dhydraulic.integration.matrix=false`. Require `[HYDRAULIC-TEST] PASS`, `CC wired`, `CC devices`, `Smithing pickaxe` and `Smithing form`. A clean process exit can still contain a failed assertion. Replay requires all recorded `hydraulic-qa-packs-*.txt` files for the chosen protocols and unchanged packs. A missing or altered stack should fail. On NeoForge use the loader's staged JARs, `integration/compile.py neoforge "$SERVER" --registry`, `integration/build/registry-neoforge/hydraulic-qa.jar`, `config/Geyser-NeoForge` and replace the Fabric launch suffix with `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Keep test mods, marker and flags out of actual playtests.
 
+For the **one-CPU NeoForge CC fixture**, use another empty NeoForge lab with the same library layout as the first example. Repeat the earlier NeoForge setup through the QA copy and preflight, changing `--mods advancednetherite` to `--mods advancednetherite cc-tweaked`. Set `SERVER="$LAB"`. Reuse `run_wired` above with the last launch line changed to `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Run record, stop after PASS, and replay. Keep the exact same transfer, palette, smithing and wired flags.
+
 ## Reproduce the one-CPU test on five protocols
 
 Use the same shell, from the project root, with the `prepare_fixture` function defined above. Use another new loopback installation. No other server should run concurrently. Pin to one available logical CPU (here CPU 0). All eight Fabric artifacts in [the lock](tools/dependencies.json) and the [24 additions](integration/evidence/fabric-28-additions.json) are required. `taskset` controls CPU affinity. The actual QA work uses the same server JVM. Record and replay use the same world and generated packs. The JVM reported one effective CPU under `taskset -c 0 java -XshowSettings:system -version` and four under `taskset -c 0-3`. Start a new fixture for every cold replicate.
@@ -197,7 +199,7 @@ For the release check, compare all five protocols with `paletteIndexes=true` aft
 # Each comparison starts from the same independently prepared server template.
 SERVER=/absolute/path/to/another-fresh-fabric-fixture
 PRODUCTION_JAR=fabric/build/libs/hydraulic-fabric.jar
-# For the immediate baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-39-fabric.jar
+# For the immediate baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-40-fabric.jar
 # For paired diagnostics set FROZEN_QA=/absolute/path/to/frozen-timing-observer.jar
 STAGE=$(mktemp -d)
 python3 -B tools/stage.py --loader fabric --mods waystones advancednetherite avaritia cc-tweaked \
@@ -246,6 +248,7 @@ run_pressure replay
 mv "$SERVER/startup.jfr" "$SERVER/warm.jfr"
 java integration/evidence/PaletteSamples.java "$SERVER/cold.jfr" "$SERVER/warm.jfr"
 java integration/evidence/ConversionSamples.java "$SERVER/cold.jfr"
+java integration/evidence/ConversionOverlap.java "$SERVER/cold.jfr" "$SERVER/warm.jfr"
 python3 -B tools/compare_pack_contents.py "$COLD/storage" "$SERVER/config/hydraulic/storage" --exact
 if [ "$FULL" = true ]; then python3 -B tools/compare_block_shapes.py "$COLD" "$SERVER"; fi
 ~~~

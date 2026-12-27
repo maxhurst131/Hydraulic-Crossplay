@@ -1,5 +1,7 @@
 # Repeating the startup benchmark
 
+For the CP41 scheduling study, set `BEFORE` to the SHA-verified CP40 Fabric binary and `AFTER` to CP41. Keep every attempt even when the watchdog fires. Use an empty output directory each time.
+
 Use this for a matched timing comparison. For the five-protocol functional test see the [handoff](../HANDOFF.md). These are different workloads. The original profiling study describes the measured arms and exclusions. The [common input digests](evidence/common-inputs.json) identify the original fixtures. Each new comparison should generate its own one-time seed fixture and use it for both arms. The original private world, profiles and caches are excluded from the handoff.
 
 ## One clean base and one frozen QA JAR
@@ -51,8 +53,8 @@ PY
 Use one process at a time. Set BEFORE and AFTER to the distinct absolute Fabric JAR paths. To compare the original experiment, build the separate profiling patch on a fresh CP39 source extraction. The reported experiment is independent of the workstation implementation. The example below makes one pair per round. The runner stops the disposable server on the explicit test result, observes its exit and writes verified.json only after validation. It removes its own temporary server copies.
 
 ~~~bash
-BEFORE=/absolute/path/to/Hydraulic-39-fabric.jar
-AFTER=/absolute/path/to/comparison-fabric.jar
+BEFORE=/absolute/path/to/Hydraulic-40-fabric.jar
+AFTER=/absolute/path/to/Hydraulic-41-fabric.jar
 measure() {
   python3 -B integration/measure_startup.py --base "$BASE" --world "$RUN/template" \
     --vanilla "$RUN/seed/config/hydraulic/cache" --qa "$RUN/observer.jar" \
@@ -80,3 +82,26 @@ done
 Cold starts have an empty pack store and a pinned vanilla asset cache. Replays restore only the corresponding recorded pack store and offer ledger, and begin from the same pristine world. To measure one-CPU warm starts independently after a watchdog failure, add `--replay-from "$RUN/0-3/$round-$arm"` to the runner with the same build, a new output directory and `--cpus 0`. It requires a verified origin and compares every input except affinity. Report this block with `compare_startups.py --mode replay` separately. Never treat that as a successful restart of a failed process.
 
 For a local profile, run `java integration/evidence/StartupSamples.java "$RUN/0/1-before/record/startup.jfr"`. Recheck line 307 of PackConverter 3.5.3-SNAPSHOT after dependency changes. The counts are sampled stack inclusions, with possible overlap and truncation. Use `python3 -B tools/compare_pack_contents.py "$RUN/0-3/1-before/record/storage" "$RUN/0-3/1-after/record/storage"` for normalized pack comparison. Record all attempts separately from the complete pairs. Keep logs and JFR files private.
+
+
+## Independent warm controls for CP41
+
+When a cold start fails, omit its replay. To avoid selecting only fast cold runs, repeat the one-CPU warm comparison using each build's own successful four-CPU record for that pair. Run the regular comparison first. The lab, observer, world, Java, flags and vanilla archive must still be identical. The launcher checks the origin manifest and re-reads the recorded store. No records are shared across builds.
+
+~~~bash
+for round in 1 2 3 4; do
+  if ((round % 2)); then order="before after"; else order="after before"; fi
+  for arm in $order; do
+    if [ "$arm" = before ]; then jar="$BEFORE"; else jar="$AFTER"; fi
+    python3 -B integration/measure_startup.py --base "$BASE" --world "$RUN/template" \
+      --vanilla "$RUN/seed/config/hydraulic/cache" --qa "$RUN/observer.jar" \
+      --cpus 0 --jar "$jar" --output "$RUN/independent/$round-$arm" \
+      --replay-from "$RUN/0-3/$round-$arm"
+  done
+done
+python3 -B integration/compare_startups.py --mode replay \
+  --pair "$RUN/independent"/1-{before,after} --pair "$RUN/independent"/2-{before,after} \
+  --pair "$RUN/independent"/3-{before,after} --pair "$RUN/independent"/4-{before,after} \
+  >"$RUN/independent-paired.csv"
+java integration/evidence/ConversionOverlap.java "$RUN/0"/1-{before,after}/record/startup.jfr
+~~~

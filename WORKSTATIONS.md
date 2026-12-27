@@ -1,4 +1,4 @@
-# Bedrock workstation inputs · Checkpoint 40
+# Bedrock workstation inputs · Checkpoint 41
 
 ## What changes for a Bedrock player
 
