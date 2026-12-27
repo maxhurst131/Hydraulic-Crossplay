@@ -1,4 +1,4 @@
-# Bedrock workstation inputs · Checkpoint 44
+# Bedrock workstation inputs · Checkpoint 45
 
 ## What changes for a Bedrock player
 
@@ -41,6 +41,8 @@ The shared Java package is `org.geysermc.hydraulic`.
 | 50 | 3 | Preview and crafted output |
 
 ## Verification boundary
+
+CP45 leaves both smithing paths unchanged. The current checks include the real server-side slot transaction with a simulated peer. A retail player must still test input filtering and rendering.
 
 The CP44 regression log separates the wire transaction from the form. The `Smithing preview`, `Smithing pickaxe`, `Smithing form` and `Smithing safeguards` lines describe distinct checks. The [retail procedure](HANDOFF.md#retail-checks-still-needed) remains open.
 

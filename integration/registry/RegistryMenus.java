@@ -218,6 +218,8 @@ final class RegistryMenus {
             tickMenu();
             check(form != null && title().startsWith("Elephant") && button("Saddle") >= 0 && button("Chest slot 1") == -1,
                     "animal equipment without chest");
+            int visible = ElephantChecks.checkLayout(false);
+            ElephantChecks.equip(visible);
             click("Close");
             closed();
             player.setShiftKeyDown(false);
@@ -228,6 +230,7 @@ final class RegistryMenus {
             animal.interact(player, hand, net.minecraft.world.phys.Vec3.ZERO);
             tickMenu();
             check(button("Chest slot 1") >= 0, "chest inventory appears");
+            check(ElephantChecks.checkLayout(true) == visible, "chest retains the menu layout");
             carry(0, new ItemStack(Items.APPLE));
             deposit("Chest slot 1");
             click("Chest slot 1");
@@ -244,6 +247,7 @@ final class RegistryMenus {
             check(player.getInventory().getItem(9).is(Items.APPLE), "retrieved apple");
             click("Close");
             closed();
+            ElephantChecks.lastSlotAndAccess(animal, visible);
         } finally {
             player.setShiftKeyDown(false);
             animal.discard();

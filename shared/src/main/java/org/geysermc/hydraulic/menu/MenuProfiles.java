@@ -23,8 +23,12 @@ import java.util.Set;
 /** Data-only contracts for mod menus. A profile cannot load a class, run a command or send a payload. */
 public final class MenuProfiles {
     private static final int LIMIT = 1_048_576;
+    private static final int MAX_CELLS = 1024;
+    private static final int MAX_DATA = 256;
+    private static final int MAX_METERS = 12;
+    private static final int MAX_CONTROLS = 12;
     private static final org.slf4j.Logger LOG = LoggerFactory.getLogger("Hydraulic/Menus");
-    private final Map<String, Profile> entries;
+    private final Map<String, List<Profile>> entries;
     private final Set<String> disabled;
 
     enum Role { SLOT, RESULT, DISPLAY, HIDDEN }
@@ -42,12 +46,24 @@ public final class MenuProfiles {
         }
     }
 
-    private MenuProfiles(Map<String, Profile> entries, Set<String> disabled) {
+    private MenuProfiles(Map<String, List<Profile>> entries, Set<String> disabled) {
         this.entries = Map.copyOf(entries);
         this.disabled = Set.copyOf(disabled);
     }
 
-    Profile get(String id) { return entries.get(id); }
+    /** The primary layout supplies the shared title for the compatibility report. */
+    Profile get(String id) {
+        var layouts = entries.get(id);
+        return layouts == null ? null : layouts.getFirst();
+    }
+
+    Profile match(String id, String implementation) {
+        for (var layout : entries.getOrDefault(id, List.of())) {
+            if (layout.implementation().equals(implementation)) return layout;
+        }
+        return null;
+    }
+
     boolean disabled(String id) { return disabled.contains(id); }
 
     public static MenuProfiles load(Path file) {
@@ -83,7 +99,7 @@ public final class MenuProfiles {
         var stopped = new HashSet<>(disabled);
         if (!root.has("menus")) throw new IllegalArgumentException("Missing menus array");
         for (var raw : array(root, "menus")) {
-            var entry = object(raw, "id", "class", "title", "inventory", "slots", "dataSlots", "meters", "buttons", "disabled");
+            var entry = object(raw, "id", "class", "title", "inventory", "slots", "dataSlots", "meters", "buttons", "disabled", "variants");
             String id = text(entry, "id", 256);
             if (!id.matches("[a-z0-9_.-]+:[a-z0-9_./-]+") || id.startsWith("minecraft:") || !seen.add(id)) {
                 throw new IllegalArgumentException("Invalid or repeated mod menu ID " + id);
@@ -96,7 +112,7 @@ public final class MenuProfiles {
                 map.remove(id);
             } else {
                 try {
-                    map.put(id, read(id, entry));
+                    map.put(id, layouts(id, entry));
                     stopped.remove(id);
                 } catch (RuntimeException invalid) {
                     throw new IllegalArgumentException(id + " · " + invalid.getMessage(), invalid);
@@ -106,21 +122,47 @@ public final class MenuProfiles {
         return new MenuProfiles(map, stopped);
     }
 
-    private static Profile read(String id, JsonObject entry) {
-        String implementation = className(entry);
+    /** Only the ID and title are shared. Each class has one complete, independent contract. */
+    private static List<Profile> layouts(String id, JsonObject entry) {
         String title = text(entry, "title", 48);
+        var choices = new ArrayList<JsonObject>();
+        choices.add(entry);
+        for (var raw : array(entry, "variants")) {
+            choices.add(object(raw, "class", "inventory", "slots", "dataSlots", "meters", "buttons"));
+        }
+        var seen = new HashSet<String>();
+        var profiles = new ArrayList<Profile>();
+        int slots = 0, data = 0, meters = 0, controls = 0;
+        for (var choice : choices) {
+            String implementation = className(choice);
+            if (!seen.add(implementation)) throw new IllegalArgumentException("Repeated menu class " + implementation);
+            var profile = read(id, title, implementation, choice);
+            // Keep the existing per-ID budgets even when several mod versions are listed.
+            slots += profile.cells().size();
+            data += profile.dataSlots();
+            meters += profile.meters().size();
+            controls += profile.controls().size();
+            if (slots > MAX_CELLS || data > MAX_DATA || meters > MAX_METERS || controls > MAX_CONTROLS) {
+                throw new IllegalArgumentException("Menu layouts exceed the profile limits");
+            }
+            profiles.add(profile);
+        }
+        return List.copyOf(profiles);
+    }
+
+    private static Profile read(String id, String title, String implementation, JsonObject entry) {
         var inventory = entry.has("inventory") ? Inventory.valueOf(text(entry, "inventory", 5).toUpperCase(Locale.ROOT)) : Inventory.LAST;
         var slots = new ArrayList<Cell>();
         for (var value : array(entry, "slots")) {
             var slot = object(value, "label", "count", "role", "class");
             String label = text(slot, "label", 40);
-            int count = slot.has("count") ? number(slot, "count", 1, 1024) : 1;
-            if (slots.size() + count > 1024) throw new IllegalArgumentException("Too many slots");
+            int count = slot.has("count") ? number(slot, "count", 1, MAX_CELLS) : 1;
+            if (slots.size() + count > MAX_CELLS) throw new IllegalArgumentException("Too many slots");
             Role role = slot.has("role") ? Role.valueOf(text(slot, "role", 10).toUpperCase(Locale.ROOT)) : Role.SLOT;
             String slotClass = slot.has("class") ? className(slot) : "";
             for (int i = 1; i <= count; i++) slots.add(new Cell(count == 1 ? label : label + " " + i, role, slotClass));
         }
-        int data = entry.has("dataSlots") ? number(entry, "dataSlots", 0, 256) : 0;
+        int data = entry.has("dataSlots") ? number(entry, "dataSlots", 0, MAX_DATA) : 0;
         var meters = new ArrayList<Meter>();
         for (var value : array(entry, "meters")) {
             var meter = object(value, "label", "value", "maximum", "unit");
@@ -142,7 +184,7 @@ public final class MenuProfiles {
             controls.add(new Control(text(button, "label", 44), buttonId, List.copyOf(guards)));
         }
         if (slots.isEmpty() && controls.isEmpty() && meters.isEmpty()) throw new IllegalArgumentException("Empty menu");
-        if (meters.size() > 12 || controls.size() > 12) throw new IllegalArgumentException("Too many controls or meters");
+        if (meters.size() > MAX_METERS || controls.size() > MAX_CONTROLS) throw new IllegalArgumentException("Too many controls or meters");
         return new Profile(id, implementation, title, inventory, List.copyOf(slots), data, List.copyOf(meters), List.copyOf(controls));
     }
 

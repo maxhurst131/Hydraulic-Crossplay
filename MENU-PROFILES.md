@@ -41,6 +41,40 @@ Create `config/hydraulic/menu-profiles.json` on the Java server and restart it. 
 - A file supports up to 1 MiB. Each profile can describe up to 1,024 machine slots, 256 data fields, 12 meters and 12 actions. Unknown fields, repeated menu IDs, invalid fields and bad indices reject the whole local file. The server logs the problem and retains the bundled profiles.
 - To suppress a profile or automatic layout, use an entry such as `{"id":"example:press","disabled":true}`. To replace a bundled JSON profile, specify the full new profile. This setting has no effect on built-in code adapters.
 
+## Support multiple versions of one menu
+
+Use an optional `variants` array in a format 1 entry when the same mod ID has different, verified Java menu classes. The first class is still required. Each alternative shares only the registered ID and title. Give every class its own complete layout. For example, two hypothetical mill menus could use these contracts.
+
+```json
+{
+  "format": 1,
+  "menus": [
+    {
+      "id": "example:mill",
+      "title": "Mill",
+      "class": "com.example.menu.MillMenu",
+      "slots": [{"label": "Input"}, {"label": "Product", "role": "result"}],
+      "variants": [
+        {
+          "class": "com.example.inventory.MillMenu",
+          "inventory": "first",
+          "slots": [{"label": "Input", "count": 2}, {"label": "Product", "role": "result"}],
+          "dataSlots": 2,
+          "meters": [{"label": "Progress", "value": 0, "maximum": 1}]
+        }
+      ]
+    }
+  ]
+}
+```
+
+* Match the full server class name. Then check every slot, data field count and player inventory mapping. A known ID reserves that menu. If the class or layout is unknown, Hydraulic closes it even when automatic storage could otherwise accept it.
+* Variants can contain `class`, `inventory`, `slots`, `dataSlots`, `meters` and `buttons`. The default inventory position is `last`. Omitted fields do not inherit the first class's slots, readouts or actions. The limits above apply to the sum across all layouts of one ID.
+* Repeated classes, nested alternatives and unknown fields reject the local file. A local replacement or disable applies to **all** versions of that ID. Review any older local overrides before upgrading. Older Hydraulic builds reject the new field.
+* If two releases keep the **same** class and change its layout, install one exact local profile for the running release. Never guess the meaning of a slot from the number of cells.
+
+The shipped `naturalist:elephant` entry covers both tested versions on Fabric and NeoForge. In 2.0.7 the 25 storage slots are followed by saddle and banner. In 2.1.1 only 15 storage slots are exposed. Equipment is at menu indices 15 and 16, even though the backing container uses 27 and 28. Use the menu's actual slots. The intervening storage cells are inaccessible. See the [isolated and large server checks](integration/NATURALIST.md).
+
 ## Verify the interaction
 
 Test on a disposable copy of the world. Compare the same menu on Java. Try an invalid input, close with a carried item, change an ingredient during confirmation, and check totals after reopening. Verify progress, permissions and distance checks. If the mod relies on virtual inventories, custom network protocols or a client-only screen, it may need a dedicated integration. Leave any unsupported controls out of the profile.

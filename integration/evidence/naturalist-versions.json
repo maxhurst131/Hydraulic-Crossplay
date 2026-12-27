@@ -1,0 +1,20 @@
+[
+  {
+    "name": "naturalist-2.0.7-neoforge-26.3.jar",
+    "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/UXzcxSCp/naturalist-2.0.7-neoforge-26.3.jar",
+    "digest": "b1a220dc6bcb6101911226a57d75d62f2797461c3e529e8cf7110673b69632538c4a129b135f9572411cbc60336c096e056488fbe1528638196c247eef6492cd",
+    "algorithm": "SHA512",
+    "project": "F8BQNPWX",
+    "slug": "naturalist",
+    "version_id": "UXzcxSCp"
+  },
+  {
+    "name": "naturalist-2.1.1-neoforge-26.3.jar",
+    "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/WId9r1W5/naturalist-2.1.1-neoforge-26.3.jar",
+    "digest": "c1706f74dbb369e9fd345873385b9da1745b1579e85105d3c91232f139b1453ce625ab70184d594a1d37cf9e7f7f76692c8ab2e82776c030580e5cd805621132",
+    "algorithm": "SHA512",
+    "project": "F8BQNPWX",
+    "slug": "naturalist",
+    "version_id": "WId9r1W5"
+  }
+]

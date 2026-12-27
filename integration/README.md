@@ -2,6 +2,14 @@
 
 This directory builds a **separate test-only mod**. It changes blocks and items in a disposable world. Never put it in an existing world or a public server. The production JARs exclude the fixture. It neither signs in to a service nor imitates a remote player on the network.
 
+## Verify a menu across mod versions
+
+Follow the [Naturalist procedure](NATURALIST.md) for isolated tests and the one-CPU 28-, 30- and 32-pack fixtures. Run the versions separately. A matching class selects a candidate layout. The menu's live slots and data must still agree. See the isolated results for a rejected control, an exact local override and the bundled fix.
+
+## Check inventory recovery and stale replies
+
+On the [small fixtures](../HANDOFF.md#reproduce-the-fabric-cable-printer-and-smithing-checks) add `-Dhydraulic.integration.reconnect=true` on both loaders. Expect one `Peer replacement` line per protocol. The fixture drops the simulated connection with seven emeralds on the cursor. It requires a single return, a fresh usable menu, an ignored late reply, native chest transfers and the normal Java crafting route. It keeps the same Java player. It does not exercise network reconnect or authentication. During the ComputerCraft checks, a refresh must never offer both text entry and power-on controls.
+
 ## Check the startup packets
 
 Use the [CP44 packet comparison](STARTUP_BATCHES.md) to reproduce the full five-protocol record and replay. Add `-Dhydraulic.integration.frameSizes=true` to the matrix with `batches`, `transport` and `dumpDefinitions`. Compare complete console logs with `tools/compare_startup_frames.py`. Compare both sets of decoded selectors with `tools/compare_permutations.py` and keep the existing shape and pack checks. The diagnostic reports a payload, packet ID header and length prefix per frame. It does not change serialization or any limit.
@@ -27,13 +35,33 @@ python3 integration/compile.py neoforge /path/to/test
 -Dhydraulic.integration.matrix=true
 ```
 
-4. The test starts after 45 server ticks. Wait for `[HYDRAULIC-TEST] PASS` or `[HYDRAULIC-TEST] FAIL`, then issue `stop`. A clean server exit alone does not establish a pass. For a quicker run, omit the matrix option to exercise just the newest client codec. A matrix run produces five `hydraulic-qa-*.json` files. Check their timestamps and run this from the source root.
+4. The test starts after 45 server ticks. Wait for `[HYDRAULIC-TEST] PASS` or `[HYDRAULIC-TEST] FAIL`, then issue `stop`. A clean server exit alone does not establish a pass. Omit the matrix option to exercise just the selected codec. A matrix run produces five `hydraulic-qa-*.json` files. Check their timestamps and run this from the source root.
 
 ```sh
 python3 tools/audit_packs.py /path/to/test/config/hydraulic/storage --wire /path/to/test/hydraulic-qa-*.json --json report.json
 ```
 
 5. Discard the test world, the marker, the test JAR and JVM options. Never ship the fixture to users.
+
+## Run the full interaction sequence on a selected protocol
+
+The core fixture runs common packet, item and recipe checks on each codec in matrix mode. One selected codec also handles the longer sequence that changes workstations, inventories, owner state and dimensions. By default this is the last entry in `BridgeSession.CLIENTS`, currently 2259. The registry fixture has its own sequence on every protocol.
+
+For the CP45 comparison, create a separate fresh installation for each loader and selected protocol. Use the core fixture above without `--registry`. Stage `waystones advancednetherite avaritia` on Fabric. On NeoForge also stage `ae2` and keep the resulting world datapack. Reuse the four-CPU loopback setup from the [handoff](../HANDOFF.md#start-with-the-neoforge-workstation-reproduction). Use the recorded [corefabric and coreae inputs](evidence/cp45-inputs.json). The updated QA JAR has its own digest for each pair.
+
+Add the following JVM options before the server entry point. Choose 2168, 2169, 2193, 2225 or 2259. Omit the last option to exercise the default. An unknown value must fail the test before starting any simulated peers.
+
+```text
+-Dhydraulic.integration=true
+-Dhydraulic.integration.matrix=true
+-Dhydraulic.integration.timings=true
+-Dhydraulic.integration.transfers=true
+-Dhydraulic.integration.batches=true
+-Dhydraulic.integration.packCache=record
+-Dhydraulic.integration.fullProtocol=2168
+```
+
+After an explicit PASS and normal shutdown, change only `record` to `replay` on that installation. Save both logs separately. Each boot must report five checked transfers, the selected protocol last, one matching `Full interactions` marker and a final PASS. Check for zero transferred chunks on replay, a valid startup batch per protocol and consistent pack hashes. Expect one infinity ingot for 45 ingredients and 27 XP charged each way. On NeoForge also require the AE2 missing-input, refund, cancellation and crafting checks with two tables from eight planks. The visitor and replacement Waystones sessions must use the same protocol as the selected peer.
 
 ## How it works
 

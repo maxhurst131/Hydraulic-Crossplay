@@ -1,0 +1,14 @@
+[
+  {
+    "name": "naturalist-2.0.7-fabric-26.3.jar",
+    "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/4SzCjLeS/naturalist-2.0.7-fabric-26.3.jar",
+    "digest": "69ab0b21eddb4ca33e082be27803ddaff6f9241a1f33d05e6b0579dd62b1c90955e0d12cb855d05e8769bc46cb866a6f1c57951c01962def31505fda0217820c",
+    "algorithm": "SHA512"
+  },
+  {
+    "name": "naturalist-2.1.1-fabric-26.3.jar",
+    "url": "https://cdn.modrinth.com/data/F8BQNPWX/versions/C7htfo4O/naturalist-2.1.1-fabric-26.3.jar",
+    "digest": "b4b0d9e1a065d7d998194cb33af2f5a907ea3f7740e894f026c82fe2ed34b85f7889b2a21054c555f1b23b026b1977efbc34e75acef53649bf5c31e634f4abae",
+    "algorithm": "SHA512"
+  }
+]

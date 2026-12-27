@@ -126,7 +126,10 @@ final class ComputerForms {
         var buttons = new ArrayList<Button>();
         buttons.add(new Button("Refresh", this::show));
         String content = "Power is off.";
-        if (computer.isOn()) {
+        // The computer worker can shut down mid-render. Draw one consistent state,
+        // then check live power again when processing each action.
+        boolean powered = computer.isOn();
+        if (powered) {
             // Reconstruct a point-in-time snapshot. The live terminal may be
             // running on the mod's computer thread while the form is composed.
             var screen = computer.getTerminalState().create();
@@ -156,7 +159,7 @@ final class ComputerForms {
             if (!turtleSlots(ui)) ui.close();
             else new SlotForms(ui, MenuLayout.GENERIC).turtle(this::show);
         }));
-        if (computer.isOn()) buttons.add(new Button("Power options", this::power));
+        if (powered) buttons.add(new Button("Power options", this::power));
         else buttons.add(new Button("Turn on", () -> {
             if (!computer.isOn()) computer.turnOn();
             ui.afterInput(this::follow);

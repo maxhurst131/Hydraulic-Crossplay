@@ -17,7 +17,8 @@ from avaritia_ae2_recipe import RECIPES, convert
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCK = Path(__file__).resolve().with_name("dependencies.json")
-MODS = ("waystones", "advancednetherite", "avaritia", "ae2", "cc-tweaked", "storagedrawers")
+MODS = ("waystones", "advancednetherite", "avaritia", "ae2", "cc-tweaked", "storagedrawers",
+        "naturalist@2.0.7", "naturalist@2.1.1")
 
 
 def digest(path, algorithm="sha256"):
@@ -55,14 +56,24 @@ def fetch(entry, target, cache, offline):
     return output
 
 
+def select_entries(loader, mods):
+    """Resolve only pinned groups. Alternate releases never enter the default fixture."""
+    lock = json.loads(LOCK.read_text(encoding="utf8"))
+    entries = lock[loader] + lock.get("versions", {}).get(loader, [])
+    selected = set(mods)
+    missing = selected - {entry["group"] for entry in entries if entry["group"] != "core"}
+    if missing:
+        raise ValueError(f"No tested 26.3 release in this kit for {loader} · {', '.join(sorted(missing))}")
+    if len({key.partition("@")[0] for key in selected}) != len(selected):
+        raise ValueError("Select only one version of each mod per server.")
+    return [entry for entry in entries if entry["group"] == "core" or entry["group"] in selected]
+
+
 def stage(args):
     target = args.output.absolute()
     if target.exists() or target.is_symlink():
         raise ValueError(f"Choose a new output folder. Already exists · {target}")
-    lock = json.loads(LOCK.read_text(encoding="utf8"))[args.loader]
-    missing = set(args.mods) - {entry["group"] for entry in lock}
-    if missing:
-        raise ValueError(f"No tested 26.3 release in this kit for {args.loader} · {', '.join(sorted(missing))}")
+    entries = select_entries(args.loader, args.mods)
     if args.offline and not args.cache:
         raise ValueError("Provide --cache with --offline.")
     if args.cache and not args.cache.is_dir():
@@ -90,9 +101,8 @@ def stage(args):
             hashes = dict(reversed(line.split("  ", 1)) for line in manifest.read_text().splitlines() if line)
             if digest(mods / filename) != hashes.get("mods/" + filename):
                 raise ValueError("Bundled Hydraulic checksum mismatch")
-        for entry in lock:
-            if entry["group"] == "core" or entry["group"] in args.mods:
-                fetch(entry, mods, args.cache, args.offline)
+        for entry in entries:
+            fetch(entry, mods, args.cache, args.offline)
         integrations = sorted(set(RECIPES).intersection(args.mods))
         if "avaritia" in args.mods and integrations:
             folder = base / "world" / "datapacks"

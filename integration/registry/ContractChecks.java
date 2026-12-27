@@ -45,6 +45,14 @@ final class ContractChecks {
         check(counter.clicks == 1, "replaced slot invalidated whole contract");
         mount("counter", new Counter(true));
         closed();
+        // A configured ID must stay closed even if the unknown class qualifies for automatic storage.
+        mount("counter", new PlainStorage());
+        closed();
+        mount("plain", new PlainStorage());
+        check(form != null && button("Slot 1") >= 0, "unreserved ID qualifies for automatic storage");
+        click("Close");
+        closed();
+        log("Profile isolation · unknown implementation rejected, identical unreserved storage accepted");
         mount("virtual", new CustomClicks());
         closed();
         mount("fake", new FakeStorage());
@@ -94,6 +102,62 @@ final class ContractChecks {
         closed();
         check(player.getInventory().countItem(Items.CRAFTING_TABLE) == 1, "crafting result returned on close");
         log("Synthetic menus · inherited furnace fuel and timers, crafting grid, multi-place and one actual recipe");
+        if (Boolean.getBoolean("hydraulic.integration.reconnect")) reconnect();
+    }
+
+    /** Replace the simulated post-authentication peer while keeping the same server player. */
+    private static void reconnect() throws Exception {
+        reset();
+        var oldSession = session;
+        var first = new PlainStorage();
+        try {
+            mount("plain", first);
+            RegistryMenus.carry(0, new ItemStack(Items.EMERALD, 7));
+            click("Slot 1");
+            int oldId = session.currentFormId;
+            int oldAnswer = button("Place or swap");
+            var previous = bridge();
+            check(oldAnswer >= 0 && first.getCarried().getCount() == 7, "pending transfer before connection loss");
+            connection = null;
+            for (int i = 0; i < 10; i++) previous.tick();
+            closed();
+            check(first.getCarried().isEmpty() && player.getInventory().countItem(Items.EMERALD) == 7,
+                    "disconnect returned the carried stack");
+
+            session = new BridgeSession(BridgeSession.CLIENTS.stream()
+                    .filter(codec -> codec.getProtocolVersion() == oldSession.protocolVersion()).findFirst().orElseThrow());
+            connection = session;
+            var reopened = new PlainStorage();
+            mount("plain", reopened);
+            int newId = session.currentFormId;
+            var current = bridge();
+            check(current != null && button("Slot 1") >= 0, "storage on replacement session");
+            oldSession.respond(oldId, Integer.toString(oldAnswer));
+            previous.tick();
+            tickMenu();
+            check(bridge() == current && session.currentFormId == newId && !first.getSlot(0).hasItem()
+                    && !reopened.getSlot(0).hasItem() && player.getInventory().countItem(Items.EMERALD) == 7,
+                    "late reply cannot affect reopened storage");
+            click("Close");
+            closed();
+
+            reset();
+            level.setBlock(WORK, Blocks.CHEST.defaultBlockState(), 2);
+            CraftingChecks.nativeChest(level.getBlockState(WORK).getMenuProvider(level, WORK));
+            reset();
+            level.setBlock(WORK, Blocks.CRAFTING_TABLE.defaultBlockState(), 2);
+            check(player.openMenu(level.getBlockState(WORK).getMenuProvider(level, WORK)).isPresent()
+                    && bridge() == null && form == null && player.containerMenu instanceof CraftingMenu,
+                    "vanilla crafting table keeps native route");
+            player.closeContainer();
+            closed();
+            log("Peer replacement · " + session.protocolVersion()
+                    + " · cursor returned once, late response ignored, native chest transfer and crafting table");
+        } finally {
+            reset();
+            session = oldSession;
+            connection = oldSession;
+        }
     }
 
     private static void mount(String path, AbstractContainerMenu menu) throws Exception {
@@ -138,11 +202,14 @@ final class ContractChecks {
         }
     }
 
-    private static final class CustomClicks extends Standard {
-        CustomClicks() {
+    private static class PlainStorage extends Standard {
+        PlainStorage() {
             addSlot(new Slot(new SimpleContainer(1), 0, 0, 0));
             addStandardInventorySlots(player.getInventory(), 0, 0);
         }
+    }
+
+    private static final class CustomClicks extends PlainStorage {
         @Override public void clicked(int slot, int button, ContainerInput input, Player player) {
             throw new AssertionError("Unexpected custom click");
         }

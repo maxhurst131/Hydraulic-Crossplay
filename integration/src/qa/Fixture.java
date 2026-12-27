@@ -33,6 +33,21 @@ public final class Fixture extends TestHost {
     private static Step afterTicks;
     private static int scheduled = 45;
 
+    // The long sequence mutates its world and teleports the Java player. Give it one
+    // protocol per fresh installation while keeping the other matrix checks intact.
+    private static int interactionIndex() {
+        String requested = System.getProperty("hydraulic.integration.fullProtocol");
+        if (requested == null) return BridgeSession.CLIENTS.size() - 1;
+        for (int i = 0; i < BridgeSession.CLIENTS.size(); i++) {
+            if (Integer.toString(BridgeSession.CLIENTS.get(i).getProtocolVersion()).equals(requested)) return i;
+        }
+        throw new IllegalArgumentException("Unsupported hydraulic.integration.fullProtocol");
+    }
+
+    static BridgeSession interactionSession() {
+        return new BridgeSession(BridgeSession.CLIENTS.get(interactionIndex()));
+    }
+
     static void after(int delay, Step step) {
         scheduled = ticks + delay;
         afterTicks = step;
@@ -74,6 +89,7 @@ public final class Fixture extends TestHost {
     }
 
     private static void immediate(MinecraftServer server) throws Exception {
+        var primary = BridgeSession.CLIENTS.get(interactionIndex());
         level = server.overworld();
         var root = server.getCommands().getDispatcher().getRoot().getChild("hydraulic");
         check(root != null && root.getChild("waystones") != null, "Waystones command registered");
@@ -88,7 +104,7 @@ public final class Fixture extends TestHost {
         far = stone(FAR, "Hill");
         if (Boolean.getBoolean("hydraulic.integration.matrix")) {
             for (var codec : BridgeSession.CLIENTS) {
-                if (codec == BridgeSession.CLIENTS.getLast()) continue;
+                if (codec == primary) continue;
                 session = new BridgeSession(codec);
                 connection = session;
                 new PackChecks().run();
@@ -106,8 +122,9 @@ public final class Fixture extends TestHost {
                 reset();
             }
         }
-        session = new BridgeSession();
+        session = new BridgeSession(primary);
         connection = session;
+        log("Full interactions · " + session.protocolVersion());
         new PackChecks().run();
         codec();
         ItemChecks.registry();

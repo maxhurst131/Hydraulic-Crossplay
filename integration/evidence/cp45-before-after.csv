@@ -1,0 +1,17 @@
+tag,fixture,phase,cpus,java_cp44_s,java_cp45_s,geyser_cp44_s,geyser_cp45_s,action,action_cp44_s,action_cp45_s,first_lag_cp44_ms,first_lag_cp45_ms,same_all_five_startup_batch_sizes,normalized_entries,pack_differences
+aeone,neo32single,cold,1,112.633,87.590,132.974,108.242,Filing cabinet,158.771,135.723,23123,27501,yes,12047,0
+aeone,neo32single,warm,1,74.337,75.207,96.589,95.874,Filing cabinet,123.511,121.771,24466,23819,yes,12047,0
+fabriccc,fabricsmall,cold,1,42.989,49.851,53.663,62.271,CC wired,64.518,74.402,10584,12372,yes,528,0
+fabriccc,fabricsmall,warm,1,41.502,39.034,52.607,50.726,CC wired,63.258,63.400,11073,11655,yes,528,0
+neocc,neoforgesmall,cold,1,40.378,43.806,50.392,54.612,CC wired,62.866,67.406,5781,6016,yes,546,0
+neocc,neoforgesmall,warm,1,33.541,36.939,43.263,47.480,CC wired,54.927,60.319,5335,6060,yes,546,0
+corefabric,fabriccore,cold,4,17.033,21.153,21.120,25.380,Bedrock smithing,24.626,29.912,4025,4108,yes,937,0
+corefabric,fabriccore,warm,4,13.911,15.109,18.183,21.415,Bedrock smithing,21.851,24.963,4266,6291,yes,937,0
+coreae,neoforgecore,cold,4,17.396,22.247,23.993,32.827,Bedrock smithing,28.022,37.436,5810,5672,yes,2558,0
+coreae,neoforgecore,warm,4,14.360,18.178,22.921,25.486,Bedrock smithing,26.897,30.462,3955,6170,yes,2558,0
+fabafter,fabric28,cold,1,91.784,94.304,114.838,115.179,Cooking pot,138.289,139.485,23021,20829,yes,12667,0
+fabafter,fabric28,warm,1,66.008,68.486,87.782,92.131,Cooking pot,113.029,119.230,21735,23622,yes,12667,0
+neoafter,neo30,cold,1,94.240,95.921,113.261,117.540,Filing cabinet,138.644,141.718,22902,21959,yes,10897,0
+neoafter,neo30,warm,1,59.796,77.777,80.697,102.497,Filing cabinet,103.881,127.420,20710,22663,yes,10897,0
+original,original,cold,1,90.245,91.341,110.857,112.719,Cooking pot,132.766,137.465,20545,21274,yes,12667,0
+original,original,warm,1,63.917,76.702,85.872,104.067,Cooking pot,109.467,130.062,21945,27330,yes,12667,0

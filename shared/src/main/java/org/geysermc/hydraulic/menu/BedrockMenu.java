@@ -155,11 +155,12 @@ public final class BedrockMenu {
         if (explicit != null && explicit != MenuLayout.GENERIC || builtIn(id) != null) return explicit;
         var profiles = HydraulicImpl.instance().menuProfiles();
         if (profiles.disabled(id)) return null;
-        var rule = profiles.get(id);
-        if (rule != null) {
+        // A known ID reserves every implementation, including ones we cannot safely bind.
+        if (profiles.get(id) != null) {
             if (!PROFILES) return null;
-            contract = MenuContract.bind(this, rule);
-            if (contract == null) LOG.warn("Menu {} no longer matches its profile. Got {} with {} slots", id, menu.getClass().getName(), menu.slots.size());
+            String type = menu.getClass().getName();
+            contract = MenuContract.bind(this, profiles.match(id, type));
+            if (contract == null) LOG.warn("Menu {} no longer matches its profile. Got {} with {} slots", id, type, menu.slots.size());
             return contract == null ? null : MenuLayout.GENERIC;
         }
         if (SLOTS && AUTOMATIC && !id.startsWith("ae2:") && !id.startsWith("waystones:") && !id.startsWith("avaritia:")) {

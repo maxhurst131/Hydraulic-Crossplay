@@ -324,6 +324,12 @@ final class ComputerChecks {
         if (form == null || waiting % 4 != 0) return false;
         click("Refresh");
         String text = json().get("content").getAsString();
+        boolean powered = button("Power options") >= 0;
+        check((button("Turn on") >= 0) != powered, "one computer power state per refresh");
+        for (String input : new String[]{"Send text", "Enter", "Backspace", "More keys"}) {
+            check((button(input) >= 0) == powered, "consistent terminal control " + input);
+        }
+        if (!powered) check(button("Pointer") < 0 && text.contains("Power is off."), "powered-off terminal snapshot");
         switch (stage) {
             case BOOT -> {
                 if (button("Send text") < 0 || !text.contains(">")) return false;

@@ -21,7 +21,8 @@ final class JourneyChecks {
         try {
             createPlayer(level.getServer());
             check(!player.getUUID().equals(owner.getUUID()), "two distinct server players");
-            session = new BridgeSession();
+            session = interactionSession();
+            check(session.protocolVersion() == first.protocolVersion(), "visitor uses the selected protocol");
             connection = session;
             session.watchHome();
             check(!WaystoneViews.isActive(player, base) && WaystoneViews.isActive(owner, base), "independent activation before use");
@@ -29,7 +30,8 @@ final class JourneyChecks {
             useBlock(HOME);
             check(WaystoneViews.isActive(player, base) && WaystoneViews.isActive(owner, base), "activation by a second user");
             session.runeChanged(HOME, true);
-            session = new BridgeSession();
+            session = interactionSession();
+            check(session.protocolVersion() == first.protocolVersion(), "replacement uses the selected protocol");
             connection = session;
             session.trackedRunes();
             mode.inventoryButton = "any";

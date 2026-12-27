@@ -2,7 +2,7 @@
   "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
   "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
   "byte_identical_to_archived_pair": true,
-  "checkpoint": 44,
+  "checkpoint": 45,
   "dependencies": {
     "compile": {
       "architectury-loom": "1.17-SNAPSHOT",
@@ -22,11 +22,20 @@
       "shadow": "9.6.1"
     },
     "dependency_manifest": "tools/dependencies.json",
-    "dependency_manifest_sha256": "38aaec9b98a71689f20f90cd7bdc77459bd17165579fd24953baf9ba2bae485c",
+    "dependency_manifest_sha256": "d1ed1d565cf35d65153b7d3004accbcb7bb3aa90288a100eea9f925e5f38d1e5",
     "gradle": "9.7.1",
     "java_edition": "26.3",
     "jdk": "Temurin 25.0.5.1+2",
-    "optional_mod_files": {},
+    "optional_mod_files": {
+      "fabric": [
+        "naturalist-2.0.7-fabric-26.3.jar",
+        "naturalist-2.1.1-fabric-26.3.jar"
+      ],
+      "neoforge": [
+        "naturalist-2.0.7-neoforge-26.3.jar",
+        "naturalist-2.1.1-neoforge-26.3.jar"
+      ]
+    },
     "pinned_mod_files": {
       "fabric": [
         "waystones-fabric-26.3-26.3.0.4.jar",
@@ -68,8 +77,8 @@
   "jar_origin": "Preserved original checkpoint JARs",
   "origin": "Preserved checkpoint source archive",
   "original_rebuild_sha256": {
-    "fabric": "30b8d4372756dfc9d355d2424cb640a501823d27c0506cb2e90189eb076e7598",
-    "neoforge": "6cd4104b4358bce04476f1a8978102137bb006b578da53485a251e824e27da51"
+    "fabric": "d4e831086ccd6c994f02239757c71769c9d0b3e4da01fcd16e0041249f80ea8b",
+    "neoforge": "3b498327dd1c6a802e7bed4482d5e7cf05bd0a7afe9f9475cf431d91d0e76658"
   },
   "public_repack": {
     "fabric": {
@@ -81,7 +90,7 @@
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "3ac9e91b85d6159beb26605f43a94ed3818dd4f460f11e92431ade881cfe220d",
+      "public_jar_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     },
     "neoforge": {
@@ -92,20 +101,20 @@
         "logo.psd",
         "unknown.psd"
       ],
-      "public_jar_sha256": "64821e67c4d66cab79d69f75f70dc423e6d027de7d5b648fb7d767edbf8f5192",
+      "public_jar_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     }
   },
-  "source_sha256": "813e42c0009eb9cea83143ca3a3f2e41af1e6bdb9fb0d5040750a6e2e46e88ba",
-  "tag": "cp44",
+  "source_sha256": "e822f1890c51aed2c8b11960548e1450dc60436781207abd9fb9ea5c0374f823",
+  "tag": "cp45",
   "tests": {
-    "headless": "Both loader builds were reproduced byte-for-byte. Historical tests completed 20 boots and 100 headless sessions across both loaders and covered AE2, Waystones, Re-Avaritia, Advanced Netherite and ComputerCraft.",
+    "headless": "The archived original completed 46 boots and 230 headless sessions. Those include cold and warm 28-, 30- and 32-pack runs and 20 extra boots rotating the main interaction protocol on both loaders. The largest measured 2.1.1 batch was 9,790,931 bytes, leaving 694,829 bytes.",
     "java_smoke": 371,
-    "junit": 77,
-    "limitation": "The verified Naturalist menu here has 63 Java slots. Use CP45 for the changed 53-slot layout in Naturalist 2.1.1.",
+    "junit": 82,
+    "limitation": "The inventory was exercised with the harness. The elephant has no dedicated custom actor here. Texture and sound advisories remain. Some one-CPU warm starts were slower than CP44.",
     "python": {
       "integration": 6,
-      "tools": 26
+      "tools": 33
     },
     "retail_bedrock": "untested",
     "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",

@@ -1,8 +1,8 @@
-# CP44 developer handoff
+# CP45 developer handoff
 
-Joins disjoint compact selectors that write identical components. The 32-pack fixture saved 698,760 uncompressed bytes on each protocol while retaining all six messages.
+Accepts the exact 63-slot Naturalist 2.0.7 and 53-slot 2.1.1 elephant inventories and rejects unfamiliar layouts. Also fixes inconsistent controls when ComputerCraft shuts down during refresh.
 
-Use the Git tag `cp44` or extract `Hydraulic-44-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
+Use the Git tag `cp45` or extract `Hydraulic-45-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
 
 ## Build and test versions
 
@@ -24,7 +24,7 @@ python3 -B -m unittest discover -s integration -p 'test_*.py' -v
 mkdir -p distribution
 for platform in fabric neoforge
 do
-  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-44-$platform.jar"
+  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-45-$platform.jar"
 done
 sha256sum distribution/*.jar
 ~~~
@@ -33,20 +33,20 @@ The packaging tool refuses to replace an existing output. The original build con
 
 ## Recovery and provenance
 
-Preserved checkpoint source archive SHA-256 `813e42c0009eb9cea83143ca3a3f2e41af1e6bdb9fb0d5040750a6e2e46e88ba`.
+Preserved checkpoint source archive SHA-256 `e822f1890c51aed2c8b11960548e1450dc60436781207abd9fb9ea5c0374f823`.
 
 | Loader | Archived SHA-256 | Public SHA-256 |
 | --- | --- | --- |
-| Fabric | `30b8d4372756dfc9d355d2424cb640a501823d27c0506cb2e90189eb076e7598` | `3ac9e91b85d6159beb26605f43a94ed3818dd4f460f11e92431ade881cfe220d` |
-| NeoForge | `6cd4104b4358bce04476f1a8978102137bb006b578da53485a251e824e27da51` | `64821e67c4d66cab79d69f75f70dc423e6d027de7d5b648fb7d767edbf8f5192` |
+| Fabric | `d4e831086ccd6c994f02239757c71769c9d0b3e4da01fcd16e0041249f80ea8b` | `70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b` |
+| NeoForge | `3b498327dd1c6a802e7bed4482d5e7cf05bd0a7afe9f9475cf431d91d0e76658` | `218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c` |
 
 Preserved original checkpoint JARs. Release checksums identify the endpoints above and the distributable source ZIP. The original source digest identifies its provenance, before filtering. The public tree omits raw test transcripts, design sources and obsolete packaging metadata. Java source and test code are preserved. See [the machine-readable record](CHECKPOINT.json).
 
 ## What passed and what to verify
 
-The historical source rebuilt on both loaders and passed 77 JUnit tests in 21 suites, 371 Java smoke checks and 32 Python tests. Both loader builds were reproduced byte-for-byte. Historical tests completed 20 boots and 100 headless sessions across both loaders and covered AE2, Waystones, Re-Avaritia, Advanced Netherite and ComputerCraft.
+The historical source rebuilt on both loaders and passed 82 JUnit tests in 21 suites, 371 Java smoke checks and 39 Python tests. The archived original completed 46 boots and 230 headless sessions. Those include cold and warm 28-, 30- and 32-pack runs and 20 extra boots rotating the main interaction protocol on both loaders. The largest measured 2.1.1 batch was 9,790,931 bytes, leaving 694,829 bytes.
 
-The verified Naturalist menu here has 63 Java slots. Use CP45 for the changed 53-slot layout in Naturalist 2.1.1.
+The inventory was exercised with the harness. The elephant has no dedicated custom actor here. Texture and sound advisories remain. Some one-CPU warm starts were slower than CP44.
 
 The tested Bedrock codecs are 2168, 2169, 2193, 2225 and 2259. Each observed session begins after authentication in a disposable cloud server. Keep online mode, the whitelist, secure profiles, the 60,000 ms watchdog and the 10,485,760-byte decoder limit. Run the [test harness](integration/README.md) on loopback in an isolated world only. Retain the test data between cold and warm starts. Require explicit harness PASS, normal server shutdown and a clean restart. A process exit code alone is insufficient.
 
@@ -65,6 +65,8 @@ Paths after bootstrap are relative to `shared/src/main/java/org/geysermc/hydraul
 3. **Convert and register.** `pack/PackListener.prepareStartup` prepares eligible compact definitions on a single CPU, then schedules eligible conversions after model selection. `block/BlockPackModule.compileDefinitions` builds the component groups. The definition event still validates the block data and `registerStates` emits each Java override. During Geyser’s custom item event `item/ItemRegistrationIndex` checks accepted numeric IDs alongside Geyser’s identifier map. `PackInputs`, `PackCache` and `PackArchive` control invalidation and archive integrity. `PackManager.createPack` → `convertPack` runs PackConverter and module postprocessors. On `GeyserDefineResourcePacksEvent`, `PackListener.onLoadResourcePacks` joins required jobs and registers successful files in deterministic order. Inspect `config/hydraulic/storage/*/*.mcpack` and `config/hydraulic/compatibility.json` locally.
 4. **Login and packets.** Geyser offers `ResourcePacksInfoPacket`, handles `SEND_PACKS`, data info and chunks, then `HAVE_ALL_PACKS` and `ResourcePackStackPacket`. Cached peers can go straight to `HAVE_ALL_PACKS`. `StartGamePacket` carries block properties and `ItemComponentPacket` carries item definitions. Biome, actor, creative and crafting data follow through Geyser. `protocol/BlockEntityCodec` handles modded block entity IDs. `mixin/geyser/GeyserSessionMixin` observes outgoing updates for per-player views. Read `integration/bedrock/{BridgeSession,TransferChecks,PackChecks,BatchChecks}.java` to see the simulated protocol boundary.
 5. **Play.** `protocol/BedrockPlayers` identifies Geyser users. `mixin/menu/ClientPacketMixin` and `protocol/RecipeBookView` project recipes and filter relevant Java-only display updates. `mixin/geyser/SmithingRecipesMixin` handles smithing-only discovery without sending an empty unlock list. Geyser inventory actions reach the real Java menu, which validates the transaction. `mixin/menu/ServerPlayerMixin` hooks menu open, tick and close. `menu/BedrockMenu.create` dispatches supported menus to forms such as `SmithingForms`, `ComputerForms`, `WaystonesForms` and `AppliedMenus`. The smithing adapter stages server inventory references through `WorkstationInputs` and commits one validated menu operation on confirmation. Unsupported custom screens may need [profiles](MENU-PROFILES.md) or an adapter.
+
+6. **Bind menus.** `menu/BedrockMenu.create` identifies eligible modded menus. `BedrockMenu.layout` handles explicit routes first. `MenuProfiles.match` selects a layout and `MenuContract.bind` verifies the live menu. `SlotForms` maps actions to the original Java slots, with stale-state and eligibility checks. Java controls recipes and transfers. These profiles cannot add Java client screens or run commands.
 
 ## Start with the NeoForge workstation reproduction
 
@@ -180,7 +182,7 @@ run_wired() (
     -Dhydraulic.integration.chunks=true \
     -Dhydraulic.integration.entities=true -Dhydraulic.integration.modelBlock=computercraft:cable \
     -Dhydraulic.integration.itemRegistration=true -Dhydraulic.integration.itemMappings=true \
-    -Dhydraulic.integration.smithing=true -Dhydraulic.integration.wired=true \
+    -Dhydraulic.integration.smithing=true -Dhydraulic.integration.wired=true -Dhydraulic.integration.reconnect=true \
     -jar fabric-server-launch.jar nogui
 )
 run_wired record
@@ -190,13 +192,13 @@ run_wired replay
 python3 tools/audit_packs.py "$SERVER/config/hydraulic/storage" --wire "$SERVER"/hydraulic-qa-*.json
 ~~~
 
-The commands above cover all five protocols. For a 2259-only run, set `-Dhydraulic.integration.matrix=false`. Require `[HYDRAULIC-TEST] PASS`, `CC wired`, `CC devices`, `Smithing pickaxe` and `Smithing form`. A clean process exit can still contain a failed assertion. Replay requires all recorded `hydraulic-qa-packs-*.txt` files for the chosen protocols and unchanged packs. A missing or altered stack should fail. On NeoForge use the loader's staged JARs, `integration/compile.py neoforge "$SERVER" --registry`, `integration/build/registry-neoforge/hydraulic-qa.jar`, `config/Geyser-NeoForge` and replace the Fabric launch suffix with `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Keep test mods, marker and flags out of actual playtests.
+The commands above cover all five protocols. For a 2259-only run, set `-Dhydraulic.integration.matrix=false`. Require `[HYDRAULIC-TEST] PASS`, `CC wired`, `CC devices`, `Peer replacement`, `Smithing pickaxe` and `Smithing form`. A clean process exit can still contain a failed assertion. Replay requires all recorded `hydraulic-qa-packs-*.txt` files for the chosen protocols and unchanged packs. A missing or altered stack should fail. On NeoForge use the loader's staged JARs, `integration/compile.py neoforge "$SERVER" --registry`, `integration/build/registry-neoforge/hydraulic-qa.jar`, `config/Geyser-NeoForge` and replace the Fabric launch suffix with `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Keep test mods, marker and flags out of actual playtests.
 
 For the **one-CPU NeoForge CC fixture**, use another empty NeoForge lab with the same library layout as the first example. Repeat the earlier NeoForge setup through the QA copy and preflight, changing `--mods advancednetherite` to `--mods advancednetherite cc-tweaked`. Set `SERVER="$LAB"`. Reuse `run_wired` above with the last launch line changed to `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Run record, stop after PASS, and replay. Keep the exact same transfer, palette, smithing and wired flags.
 
 For **forced compact NeoForge**, use another fresh one-CPU CC lab. Add `-Dhydraulic.compactBlocks=true`, `-Dhydraulic.integration.dumpDefinitions=true` and `-Dhydraulic.integration.itemOrder=true`. Leave `itemRegistration` and `itemMappings` off for this specific cross-build control. On CP43 expect 16 prepared definitions, cold conversion only, Java ready, Geyser load, 6,944 overrides and Geyser ready in that order. CP42 prepared these definitions **after** Java ready. In a separate fresh CP43 lab add `-Dhydraulic.deferPackConversion=true` and expect the later path with no prebuilt definitions. Compare every shape and normalized archive entry. The operator diagnostic is separate from the timing study.
 
-For the large **NeoForge** fixtures and exact CLI procedures use [NEOFORGE_STARTUP.md](integration/NEOFORGE_STARTUP.md). The 32-pack fixture includes its own compatibility data pack.
+For the large **NeoForge** fixtures and exact CLI procedures use [NEOFORGE_STARTUP.md](integration/NEOFORGE_STARTUP.md). The 32-pack fixture includes its own compatibility data pack. For the CP45 30/32-pack trials use [the Naturalist procedure](integration/NATURALIST.md).
 
 ## Reproduce the one-CPU test on five protocols
 
@@ -204,7 +206,7 @@ Use the same shell, from the project root, with the `prepare_fixture` function d
 
 For a fresh comparison compile a single observer from this tag, record its SHA-256 and reuse it on both sides.
 
-For CP44 with per-frame diagnostics, use [the current instructions](integration/STARTUP_BATCHES.md). For the earlier release check, compare all five protocols with `paletteIndexes=true` after startup. The large fixture used the same frozen CP39 registry observer plus the first-tick timer from [the benchmark procedure](integration/STARTUP.md). Its SHA-256 is `a6f9f0701f73baf8fb72955713aa5a24d9318e244bf8772fdc870cd394b04311`. Set `FROZEN_QA` to your separate copy before running `prepare_fixture` or use this ZIP's registry harness by leaving it unset for all arms. Avoid replacing a reference observer during compilation. The special smithing and wired flags run in the smaller fixtures. The large run checks readiness, transport, registries, states and the pre-existing interaction suite.
+For the CP44 historical comparison with per-frame diagnostics, use [the packet instructions](integration/STARTUP_BATCHES.md). For the earlier release check, compare all five protocols with `paletteIndexes=true` after startup. The large fixture used the same frozen CP39 registry observer plus the first-tick timer from [the benchmark procedure](integration/STARTUP.md). Its SHA-256 is `a6f9f0701f73baf8fb72955713aa5a24d9318e244bf8772fdc870cd394b04311`. Set `FROZEN_QA` to your separate copy before running `prepare_fixture` or use this ZIP's registry harness by leaving it unset for all arms. Avoid replacing a reference observer during compilation. The special smithing and wired flags run in the smaller fixtures. The large run checks readiness, transport, registries, states and the pre-existing interaction suite.
 
 ~~~bash
 # Each comparison starts from the same independently prepared server template.
@@ -278,3 +280,8 @@ python3 -B tools/audit_packs.py "$AFTER/config/hydraulic/storage" --wire "$AFTER
 ~~~
 
 Use `integration/README.md` for the additional standard menu fixture. Its core tests use `integration/compile.py` **without** `--registry`. Stage `waystones advancednetherite avaritia` on Fabric. For NeoForge add `ae2` (26.3.3-alpha and GuideME 26.3.7-alpha) and retain the generated Re-Avaritia compatibility data pack under the fresh world's `datapacks` directory. Use `-Dhydraulic.integration=true -Dhydraulic.integration.matrix=true -Dhydraulic.integration.timings=true -Dhydraulic.integration.transfers=true -Dhydraulic.integration.batches=true` plus the same `packCache=record` and `packCache=replay` flags on successive starts.
+
+
+## Check the archived measurements
+
+Run `python3 -B integration/evidence/verify_cp45.py` to recount the 46 archived boots. The optional `--artifacts` argument compares the original pre-distribution hashes in the historical evidence. To validate the public JARs use the release checksum file.

@@ -40,6 +40,16 @@
         {"label": "Chest slot", "count": 25, "class": "com.crispytwig.naturalist.world.inventory.ElephantInventoryMenu$ChestSlot"},
         {"label": "Saddle", "class": "com.crispytwig.naturalist.world.inventory.ElephantInventoryMenu$RestrictedSlot"},
         {"label": "Banner", "class": "com.crispytwig.naturalist.world.inventory.ElephantInventoryMenu$RestrictedSlot"}
+      ],
+      "variants": [
+        {
+          "class": "com.crispytwig.naturalist.common.inventory.ElephantInventoryMenu",
+          "slots": [
+            {"label": "Chest slot", "count": 15, "class": "com.crispytwig.naturalist.common.inventory.ElephantInventoryMenu$ChestSlot"},
+            {"label": "Saddle", "class": "com.crispytwig.naturalist.common.inventory.ElephantInventoryMenu$RestrictedSlot"},
+            {"label": "Banner", "class": "com.crispytwig.naturalist.common.inventory.ElephantInventoryMenu$RestrictedSlot"}
+          ]
+        }
       ]
     },
     {
