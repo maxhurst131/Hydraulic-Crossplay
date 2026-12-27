@@ -1,8 +1,8 @@
-# CP41 developer handoff
+# CP42 developer handoff
 
-Moves eligible cold conversion waits into preparation on one-CPU dedicated servers. Registration still checks each conversion result.
+Indexes custom item registrations per event and prepares compact definitions earlier on eligible dedicated servers. Ambiguous inputs keep the original checks.
 
-Use the Git tag `cp41` or extract `Hydraulic-41-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
+Use the Git tag `cp42` or extract `Hydraulic-42-source.zip`. This is a privacy-filtered source snapshot. The tags form an independent chronological history, with a clean root at CP36. The original public base is [`ac5a92a59a8aa04e969adb49c3a94c0a14aa038e`](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/ac5a92a59a8aa04e969adb49c3a94c0a14aa038e) and its GeyserMC parent is [`1ebc51063c67067803ce0e876bcd1db4bcb98a6b`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). No changes to the original branch are needed.
 
 ## Build and test versions
 
@@ -24,7 +24,7 @@ python3 -B -m unittest discover -s integration -p 'test_*.py' -v
 mkdir -p distribution
 for platform in fabric neoforge
 do
-  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-41-$platform.jar"
+  python3 -B tools/release_jar.py "$platform" "$platform/build/libs/hydraulic-$platform.jar" "distribution/Hydraulic-42-$platform.jar"
 done
 sha256sum distribution/*.jar
 ~~~
@@ -33,20 +33,20 @@ The packaging tool refuses to replace an existing output. The original build con
 
 ## Recovery and provenance
 
-Preserved checkpoint source archive SHA-256 `74e924ff8b9d2b8f6fdb326647c96c744f3348e79d20a15d003c460f2190fbe7`.
+Preserved checkpoint source archive SHA-256 `f8cf5afc81e1f613999162bc8bf2e45ce627e1473620c243944bef0366296fb2`.
 
 | Loader | Archived SHA-256 | Public SHA-256 |
 | --- | --- | --- |
-| Fabric | `8ea5ff585a4b721b53fa29e944981bf2170bc63f147c9121287e66c7a05b892a` | `61affe22a3108f765aac9be1cccfb815876fb689b1287c401ec7c728f7211a06` |
-| NeoForge | `57d0b37a0179fe806562667c74ed6aa08bcb12c046231e01b84e1cc59c4482cd` | `ecc94eeae4d56b49c8c2716cf7e985d60251260faa95648ae5d32cf84789d577` |
+| Fabric | `ab71698c5d5300605777b4537a23a41c8b2e17af059413136c9c5404bbed0703` | `f5d6e9695854dc5244a85a1a4d476e12464ebd5e5ee1205b84fa52e3adca2918` |
+| NeoForge | `374cb677aff55d9d96b05f69456f3933b20b4e40508beba054622fb64605a56f` | `592ac2b5fada72083b82cba382dc209f4f09a2fff19fe4186e8a124286cb8e47` |
 
 Preserved original checkpoint JARs. Release checksums identify the endpoints above and the distributable source ZIP. The original source digest identifies its provenance, before filtering. The public tree omits raw test transcripts, design sources and obsolete packaging metadata. Java source and test code are preserved. See [the machine-readable record](CHECKPOINT.json).
 
 ## What passed and what to verify
 
-The historical source rebuilt on both loaders and passed 62 JUnit tests in 18 suites, 371 Java smoke checks and 21 Python tests. Historical verification completed 16 boots and 80 headless sessions. All four matched one-CPU cold starts finished, against two successes and two watchdog failures on CP40.
+The historical source rebuilt on both loaders and passed 70 JUnit tests in 20 suites, 371 Java smoke checks and 21 Python tests. The full matrix comprised 16 successful boots and 80 headless sessions. Fabric completed the large one-CPU pair. Separate controls covered item ordering, smithing and ComputerCraft.
 
-Cold readiness can move later. This timing result covers the tested Fabric setup. Large NeoForge startup has a separate issue addressed in CP43.
+The later matched NeoForge study found four one-CPU watchdog failures in four CP42 cold attempts. Use CP43 or newer for this case.
 
 The tested Bedrock codecs are 2168, 2169, 2193, 2225 and 2259. Each observed session begins after authentication in a disposable cloud server. Keep online mode, the whitelist, secure profiles, the 60,000 ms watchdog and the 10,485,760-byte decoder limit. Run the [test harness](integration/README.md) on loopback in an isolated world only. Retain the test data between cold and warm starts. Require explicit harness PASS, normal server shutdown and a clean restart. A process exit code alone is insufficient.
 
@@ -62,7 +62,7 @@ Paths after bootstrap are relative to `shared/src/main/java/org/geysermc/hydraul
 
 1. **Discover content.** `fabric/src/main/java/org/geysermc/hydraulic/fabric/HydraulicFabricMod.java` uses `onInitialize` and `SERVER_STARTING`. `neoforge/src/main/java/org/geysermc/hydraulic/neoforge/HydraulicNeoForgeMod.java` listens for `ServerStartingEvent` and prepares vanilla assets earlier. Each loader's `platform/Hydraulic*Bootstrap` enumerates mods and asset roots. `HydraulicImpl.load` → `onServerStarting` starts `protocol/GeyserCodecs` and calls `pack/PackManager.initialize`.
 2. **Index assets and states.** `PackManager.initializeModLookups` associates built-in Java item and block registries with mods. The manager opens vanilla and mod packs, resolves layered models, equipment, textures, sounds and entities, loads `PackModule` services and runs their preprocessors. `GeneratedModels.finishSelection` closes model selection. `block/BlockPackModule.onDefineCustomBlocks` and `item/ItemPackModule.onDefineCustomItems` handle Geyser events. `BlockFamilies`, `PermutationTable` and `GeneratedModels` keep large palettes compact. `item/SmithingTags` reads transform ingredients through `pack/context/PackEventContext.recipes`.
-3. **Convert and register.** `pack/PackListener.prepareStartup` schedules eligible conversions after selection. `PackInputs`, `PackCache` and `PackArchive` control invalidation and archive integrity. `PackManager.createPack` → `convertPack` runs PackConverter and module postprocessors. On `GeyserDefineResourcePacksEvent`, `PackListener.onLoadResourcePacks` joins required jobs and registers successful files in deterministic order. Inspect `config/hydraulic/storage/*/*.mcpack` and `config/hydraulic/compatibility.json` locally.
+3. **Convert and register.** `pack/PackListener.prepareStartup` prepares eligible compact definitions on a single CPU, then schedules eligible conversions after model selection. `block/BlockPackModule.compileDefinitions` builds the component groups. The definition event still validates the block data and `registerStates` emits each Java override. During Geyser’s custom item event `item/ItemRegistrationIndex` checks accepted numeric IDs alongside Geyser’s identifier map. `PackInputs`, `PackCache` and `PackArchive` control invalidation and archive integrity. `PackManager.createPack` → `convertPack` runs PackConverter and module postprocessors. On `GeyserDefineResourcePacksEvent`, `PackListener.onLoadResourcePacks` joins required jobs and registers successful files in deterministic order. Inspect `config/hydraulic/storage/*/*.mcpack` and `config/hydraulic/compatibility.json` locally.
 4. **Login and packets.** Geyser offers `ResourcePacksInfoPacket`, handles `SEND_PACKS`, data info and chunks, then `HAVE_ALL_PACKS` and `ResourcePackStackPacket`. Cached peers can go straight to `HAVE_ALL_PACKS`. `StartGamePacket` carries block properties and `ItemComponentPacket` carries item definitions. Biome, actor, creative and crafting data follow through Geyser. `protocol/BlockEntityCodec` handles modded block entity IDs. `mixin/geyser/GeyserSessionMixin` observes outgoing updates for per-player views. Read `integration/bedrock/{BridgeSession,TransferChecks,PackChecks,BatchChecks}.java` to see the simulated protocol boundary.
 5. **Play.** `protocol/BedrockPlayers` identifies Geyser users. `mixin/menu/ClientPacketMixin` and `protocol/RecipeBookView` project recipes and filter relevant Java-only display updates. `mixin/geyser/SmithingRecipesMixin` handles smithing-only discovery without sending an empty unlock list. Geyser inventory actions reach the real Java menu, which validates the transaction. `mixin/menu/ServerPlayerMixin` hooks menu open, tick and close. `menu/BedrockMenu.create` dispatches supported menus to forms such as `SmithingForms`, `ComputerForms`, `WaystonesForms` and `AppliedMenus`. The smithing adapter stages server inventory references through `WorkstationInputs` and commits one validated menu operation on confirmation. Unsupported custom screens may need [profiles](MENU-PROFILES.md) or an adapter.
 
@@ -157,7 +157,11 @@ prepare_fixture() {
   new_lab "$SERVER" Geyser-Fabric
   cp "$STAGE/kit/mods/"*.jar "$SERVER/mods/"
   cp integration/registry/menu-profiles.json "$SERVER/config/hydraulic/"
-  python3 -B integration/compile.py fabric "$SERVER" --registry
+  if [ -z "${FROZEN_QA:-}" ]; then
+    python3 -B integration/compile.py fabric "$SERVER" --registry
+  else
+    test -s "$FROZEN_QA"
+  fi
   cp "${FROZEN_QA:-integration/build/registry-fabric/hydraulic-qa.jar}" "$SERVER/mods/hydraulic-qa.jar"
   touch "$SERVER/.hydraulic-qa-world"
 }
@@ -175,6 +179,7 @@ run_wired() (
     -Dhydraulic.integration.palette=true -Dhydraulic.integration.paletteIndexes=true \
     -Dhydraulic.integration.chunks=true \
     -Dhydraulic.integration.entities=true -Dhydraulic.integration.modelBlock=computercraft:cable \
+    -Dhydraulic.integration.itemRegistration=true -Dhydraulic.integration.itemMappings=true \
     -Dhydraulic.integration.smithing=true -Dhydraulic.integration.wired=true \
     -jar fabric-server-launch.jar nogui
 )
@@ -189,6 +194,8 @@ The commands above cover all five protocols. For a 2259-only run, set `-Dhydraul
 
 For the **one-CPU NeoForge CC fixture**, use another empty NeoForge lab with the same library layout as the first example. Repeat the earlier NeoForge setup through the QA copy and preflight, changing `--mods advancednetherite` to `--mods advancednetherite cc-tweaked`. Set `SERVER="$LAB"`. Reuse `run_wired` above with the last launch line changed to `@libraries/net/neoforged/neoforge/26.3.0.119/unix_args.txt nogui`. Run record, stop after PASS, and replay. Keep the exact same transfer, palette, smithing and wired flags.
 
+For an additional **forced compact NeoForge** run, start another fresh lab. Add `-Dhydraulic.compactBlocks=true`, `-Dhydraulic.integration.dumpDefinitions=true` and `-Dhydraulic.integration.itemOrder=true` to `run_wired`. Omit `itemRegistration` and `itemMappings` for the cross-build control. Use the same compiled CP42 QA file on each side. Repeat on CP41, CP42 and a separate CP42 lab with `-Dhydraulic.deferPackConversion=true`. Only the normal CP42 compact run should prepare definitions ahead of the event. For this small NeoForge fixture, require Java ready, 16 prepared definitions, conversion on a cold launch only, Geyser load, 6,944 overrides and Geyser ready, in that order. The Fabric timing order does not apply. Compare the shape captures and archive contents between servers with the commands below. Keep these separate from the timing study.
+
 ## Reproduce the one-CPU test on five protocols
 
 Use the same shell, from the project root, with the `prepare_fixture` function defined above. Use another new loopback installation. No other server should run concurrently. Pin to one available logical CPU (here CPU 0). All eight Fabric artifacts in [the lock](tools/dependencies.json) and the [24 additions](integration/evidence/fabric-28-additions.json) are required. `taskset` controls CPU affinity. The actual QA work uses the same server JVM. Record and replay use the same world and generated packs. The JVM reported one effective CPU under `taskset -c 0 java -XshowSettings:system -version` and four under `taskset -c 0-3`. Start a new fixture for every cold replicate.
@@ -199,7 +206,7 @@ For the release check, compare all five protocols with `paletteIndexes=true` aft
 # Each comparison starts from the same independently prepared server template.
 SERVER=/absolute/path/to/another-fresh-fabric-fixture
 PRODUCTION_JAR=fabric/build/libs/hydraulic-fabric.jar
-# For the immediate baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-40-fabric.jar
+# For the immediate baseline, use PRODUCTION_JAR=/absolute/path/to/Hydraulic-41-fabric.jar
 # For paired diagnostics set FROZEN_QA=/absolute/path/to/frozen-timing-observer.jar
 STAGE=$(mktemp -d)
 python3 -B tools/stage.py --loader fabric --mods waystones advancednetherite avaritia cc-tweaked \
@@ -219,7 +226,7 @@ for entry in extras:
     (Path(sys.argv[1]) / name).write_bytes(data)
 PY
 prepare_fixture
-# The full run uses true. The historical CP37 diagnostic instead used the original QA, FULL=false, and no paletteIndexes.
+# This full run uses true. The new CP37 reproduction also used true with its old observer and omitted paletteIndexes.
 FULL=true
 run_pressure() (
   cd "$SERVER"
@@ -246,6 +253,7 @@ if [ "$FULL" = true ]; then cp "$SERVER"/hydraulic-shapes-*.json.gz "$COLD/"; fi
 run_pressure replay
 # Type stop after PASS.
 mv "$SERVER/startup.jfr" "$SERVER/warm.jfr"
+java integration/evidence/BlockStartupSamples.java "$SERVER/cold.jfr" "$SERVER/warm.jfr"
 java integration/evidence/PaletteSamples.java "$SERVER/cold.jfr" "$SERVER/warm.jfr"
 java integration/evidence/ConversionSamples.java "$SERVER/cold.jfr"
 java integration/evidence/ConversionOverlap.java "$SERVER/cold.jfr" "$SERVER/warm.jfr"

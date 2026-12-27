@@ -30,6 +30,7 @@ import org.geysermc.hydraulic.Constants;
 import org.geysermc.hydraulic.pack.ModelAssets;
 import org.geysermc.hydraulic.pack.PackLogListener;
 import org.geysermc.hydraulic.pack.PackModule;
+import org.geysermc.hydraulic.pack.context.PackContext;
 import org.geysermc.hydraulic.pack.context.PackEventContext;
 import org.geysermc.hydraulic.pack.context.PackPostProcessContext;
 import org.geysermc.hydraulic.pack.context.PackPreProcessContext;
@@ -57,6 +58,7 @@ import java.util.HashSet;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
+import java.util.function.Consumer;
 
 @AutoService(PackModule.class)
 public class BlockPackModule extends PackModule<BlockPackModule> {
@@ -327,8 +329,36 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
         return !context.registryValues(BuiltInRegistries.BLOCK).isEmpty();
     }
 
+    // Keep only the compiled data and the inputs to registerStates. The per-state
+    // component tables used to group blocks can be released before pack conversion.
+    private record Target(Block block, Identifier id, BlockStateLayout layout, boolean personal) {
+        Target(BlockFamilies.Member member) {
+            this(member.block(), member.id(), member.layout(), member.personal());
+        }
+    }
+
+    private record Definition(CustomBlockData data, List<Target> targets) {}
+    private final Map<String, List<Definition>> startupDefinitions = new HashMap<>();
+
+    /** Server thread only, after every module has selected its models and item icons. */
+    public int prepareDefinitions(PackContext<BlockPackModule> context) {
+        var definitions = new ArrayList<Definition>();
+        compileDefinitions(context, definitions::add);
+        // Publish only a complete mod. A failed preparation uses the usual event path.
+        if (!definitions.isEmpty()) startupDefinitions.put(context.mod().id(), definitions);
+        return definitions.size();
+    }
+
     private void onDefineCustomBlocks(PackEventContext<GeyserDefineCustomBlocksEvent, BlockPackModule> context) {
-        GeyserDefineCustomBlocksEvent event = context.event();
+        var prepared = startupDefinitions.remove(context.mod().id());
+        if (prepared == null) {
+            compileDefinitions(context, definition -> register(context, definition));
+        } else {
+            prepared.forEach(definition -> register(context, definition));
+        }
+    }
+
+    private void compileDefinitions(PackContext<BlockPackModule> context, Consumer<Definition> emit) {
         List<Block> blocks = context.registryValues(BuiltInRegistries.BLOCK);
 
         DefaultedRegistry<Block> registry = BuiltInRegistries.BLOCK;
@@ -394,24 +424,29 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
 
         var groups = context.families().group(members);
         for (var group : groups) {
-            CustomBlockData blockData = BlockFamilies.compile(group);
-            try {
-                event.register(blockData);
-            } catch (IllegalArgumentException e) {
-                context.logger().error("Failed to register {} covering {} blocks: {}", blockData.identifier(), group.size(), e.getMessage());
-                continue;
-            }
-            for (int i = 0; i < group.size(); i++) {
-                registerStates(context, group.get(i), blockData, group.size() > 1 ? i : -1);
-            }
+            emit.accept(new Definition(BlockFamilies.compile(group), group.stream().map(Target::new).toList()));
         }
         if (groups.size() < blocks.size()) {
             context.logger().info("Packed {} {} blocks into {} Bedrock definitions", blocks.size(), context.mod().id(), groups.size());
         }
     }
 
+    private void register(PackEventContext<GeyserDefineCustomBlocksEvent, BlockPackModule> context, Definition definition) {
+        var data = definition.data();
+        var group = definition.targets();
+        try {
+            context.event().register(data);
+        } catch (IllegalArgumentException e) {
+            context.logger().error("Failed to register {} covering {} blocks: {}", data.identifier(), group.size(), e.getMessage());
+            return;
+        }
+        for (int i = 0; i < group.size(); i++) {
+            registerStates(context, group.get(i), data, group.size() > 1 ? i : -1);
+        }
+    }
+
     private void registerStates(PackEventContext<GeyserDefineCustomBlocksEvent, BlockPackModule> context,
-                                BlockFamilies.Member member, CustomBlockData blockData, int variant) {
+                                Target member, CustomBlockData blockData, int variant) {
         var event = context.event();
         var registry = BuiltInRegistries.BLOCK;
         Block block = member.block();
@@ -453,7 +488,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
         context.report().registeredBlock(blockLocation, blockData.name(), states.size(), missing, variant);
     }
 
-    private CustomBlockComponents.Builder components(PackEventContext<GeyserDefineCustomBlocksEvent, BlockPackModule> context,
+    private CustomBlockComponents.Builder components(PackContext<BlockPackModule> context,
             Identifier blockLocation, BlockState state, ModelDefinition definition, boolean fluid,
             BoxComponent baseSelectionBox, List<BoxComponent> baseCollisionBox, String renderMethod, boolean active) {
         Model model = definition.model();
@@ -670,7 +705,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
      * @param renderMethod the render method of the block
      * @param model the fluid block model
      */
-    private static void addFluidMaterials(@NotNull PackEventContext<GeyserDefineCustomBlocksEvent, BlockPackModule> context,
+    private static void addFluidMaterials(@NotNull PackContext<BlockPackModule> context,
             @NotNull CustomBlockComponents.Builder componentsBuilder, @NotNull Materials.Material material,
             @NotNull String renderMethod, @NotNull Model model) {
         String still = material.textures().getOrDefault("particle", material.textures().values().iterator().next());

@@ -1,5 +1,7 @@
 # Repeating the startup benchmark
 
+For the CP42 registration study, use the original CP41 and final CP42 Fabric JARs, in that order. Keep the earlier item-only experiment separate. The one-CPU block uses eight pairs and the four-CPU block uses six. Alternate launch order every pair, including after any watchdog. Keep one CPU mask for a complete block and avoid competing jobs.
+
 For the CP41 scheduling study, set `BEFORE` to the SHA-verified CP40 Fabric binary and `AFTER` to CP41. Keep every attempt even when the watchdog fires. Use an empty output directory each time.
 
 Use this for a matched timing comparison. For the five-protocol functional test see the [handoff](../HANDOFF.md). These are different workloads. The original profiling study describes the measured arms and exclusions. The [common input digests](evidence/common-inputs.json) identify the original fixtures. Each new comparison should generate its own one-time seed fixture and use it for both arms. The original private world, profiles and caches are excluded from the handoff.
@@ -13,7 +15,7 @@ The benchmark uses protocol 2259 after all palettes load. The original compariso
 * `integration/src/qa/StartupTiming.java`
 * `integration/src/qa/mixin/ServerHook.java`
 
-Alternatively use the current registry fixture unchanged for both arms of a new comparison. Use the **same compiled QA file** for every launch in a block. Ensure the 32 pinned dependencies, both loader and Geyser configuration, flat seed 837, generator settings and JVM are identical. Do not run builds or other game servers during measurements.
+For a fresh comparison you can compile the registry fixture in this source ZIP against the CP42 server, then copy that same QA JAR to both sides. Its optional item registration and ID comparison flags must stay off during timing. The archived b1333 comparison uses the previous frozen observer. Use the **same compiled QA file** for every launch in a block. Ensure the 32 pinned dependencies, both loader and Geyser configuration, flat seed 837, generator settings and JVM are identical. Do not run builds or other game servers during measurements.
 
 ## Prepare a new pristine world
 
@@ -50,18 +52,22 @@ PY
 
 ## Alternate launch order
 
-Use one process at a time. Set BEFORE and AFTER to the distinct absolute Fabric JAR paths. To compare the original experiment, build the separate profiling patch on a fresh CP39 source extraction. The reported experiment is independent of the workstation implementation. The example below makes one pair per round. The runner stops the disposable server on the explicit test result, observes its exit and writes verified.json only after validation. It removes its own temporary server copies.
+Use one process at a time. Set BEFORE and AFTER to the distinct absolute Fabric JAR paths. Use the two production JARs directly for the CP41 to CP42 comparison. The separate profiling patch in the older CP39 experiment does not enter these runs. The example below makes one pair per round. The runner stops the disposable server on the explicit test result, observes its exit and writes verified.json only after validation. It removes its own temporary server copies.
 
 ~~~bash
-BEFORE=/absolute/path/to/Hydraulic-40-fabric.jar
-AFTER=/absolute/path/to/Hydraulic-41-fabric.jar
+BEFORE=/absolute/path/to/Hydraulic-41-fabric.jar
+AFTER=/absolute/path/to/Hydraulic-42-fabric.jar
 measure() {
   python3 -B integration/measure_startup.py --base "$BASE" --world "$RUN/template" \
     --vanilla "$RUN/seed/config/hydraulic/cache" --qa "$RUN/observer.jar" \
     --cpus "$1" --jar "$2" --output "$3"
 }
 for mask in 0 0-3; do
-  for round in 1 2 3 4; do
+  rounds=8
+  if [ "$mask" = 0-3 ]; then rounds=6; fi
+  pairs=()
+  for ((round=1; round<=rounds; round++)); do
+    pairs+=(--pair "$RUN/$mask/$round-before" "$RUN/$mask/$round-after")
     if ((round % 2)); then order="before after"; else order="after before"; fi
     for arm in $order; do
       if [ "$arm" = before ]; then jar="$BEFORE"; else jar="$AFTER"; fi
@@ -72,10 +78,7 @@ for mask in 0 0-3; do
       fi
     done
   done
-  python3 -B integration/compare_startups.py \
-    --pair "$RUN/$mask"/1-{before,after} --pair "$RUN/$mask"/2-{before,after} \
-    --pair "$RUN/$mask"/3-{before,after} --pair "$RUN/$mask"/4-{before,after} \
-    >"$RUN/$mask-paired.csv" || printf 'Inspect exclusions for %s\n' "$mask"
+  python3 -B integration/compare_startups.py "${pairs[@]}" >"$RUN/$mask-paired.csv"
 done
 ~~~
 
@@ -84,24 +87,40 @@ Cold starts have an empty pack store and a pinned vanilla asset cache. Replays r
 For a local profile, run `java integration/evidence/StartupSamples.java "$RUN/0/1-before/record/startup.jfr"`. Recheck line 307 of PackConverter 3.5.3-SNAPSHOT after dependency changes. The counts are sampled stack inclusions, with possible overlap and truncation. Use `python3 -B tools/compare_pack_contents.py "$RUN/0-3/1-before/record/storage" "$RUN/0-3/1-after/record/storage"` for normalized pack comparison. Record all attempts separately from the complete pairs. Keep logs and JFR files private.
 
 
-## Independent warm controls for CP41
+## Independent warm controls
 
-When a cold start fails, omit its replay. To avoid selecting only fast cold runs, repeat the one-CPU warm comparison using each build's own successful four-CPU record for that pair. Run the regular comparison first. The lab, observer, world, Java, flags and vanilla archive must still be identical. The launcher checks the origin manifest and re-reads the recorded store. No records are shared across builds.
+The example uses six verified four-CPU pairs. When a cold start fails, omit its replay. To avoid selecting only fast cold runs, repeat the one-CPU warm comparison using each build's own successful four-CPU record for that pair. Run the regular comparison first. The lab, observer, world, Java, flags and vanilla archive must still be identical. The launcher checks the origin manifest and re-reads the recorded store. No records are shared across builds.
 
 ~~~bash
-for round in 1 2 3 4; do
+pairs=()
+for round in 1 2 3 4 5 6; do
+  pairs+=(--pair "$RUN/independent/$round-before" "$RUN/independent/$round-after")
   if ((round % 2)); then order="before after"; else order="after before"; fi
   for arm in $order; do
     if [ "$arm" = before ]; then jar="$BEFORE"; else jar="$AFTER"; fi
-    python3 -B integration/measure_startup.py --base "$BASE" --world "$RUN/template" \
+    path="$RUN/independent/$round-$arm"
+    if ! python3 -B integration/measure_startup.py --base "$BASE" --world "$RUN/template" \
       --vanilla "$RUN/seed/config/hydraulic/cache" --qa "$RUN/observer.jar" \
-      --cpus 0 --jar "$jar" --output "$RUN/independent/$round-$arm" \
-      --replay-from "$RUN/0-3/$round-$arm"
+      --cpus 0 --jar "$jar" --output "$path" \
+      --replay-from "$RUN/0-3/$round-$arm"; then
+      grep -qs 'A single server tick took' "$path/replay/server.log" || exit 1
+      printf 'Watchdog failure in %s\n' "$path"
+    fi
   done
 done
-python3 -B integration/compare_startups.py --mode replay \
-  --pair "$RUN/independent"/1-{before,after} --pair "$RUN/independent"/2-{before,after} \
-  --pair "$RUN/independent"/3-{before,after} --pair "$RUN/independent"/4-{before,after} \
-  >"$RUN/independent-paired.csv"
+python3 -B integration/compare_startups.py --mode replay "${pairs[@]}" >"$RUN/independent-paired.csv"
 java integration/evidence/ConversionOverlap.java "$RUN/0"/1-{before,after}/record/startup.jfr
 ~~~
+
+## Check the phase boundaries
+
+Read the full log even if the server returns zero. On CP42 the active Fabric configuration on one CPU should print `Prepared 739 block definitions before registration` once before the pack workers and Java's first `Done` line. Warm starts have no pack workers. With four CPUs the message must be absent. The original Geyser event must register 111,710 state overrides after `Loading Geyser version` on all successful launches. The fixture's 3,552 Java blocks yield 739 Hydraulic definitions. Geyser logs 746 custom blocks with its own additions. On the pinned Fabric stack this runs before Java ready. On NeoForge 26.3.0.119 the server fires `ServerStartingEvent` after Java ready and after it starts the watchdog thread. The smaller NeoForge fixtures check correctness, leaving large-pack NeoForge watchdog behavior unproven.
+
+~~~bash
+java integration/evidence/BlockStartupSamples.java "$RUN/0"/1-{before,after}/record/startup.jfr
+java integration/evidence/StartupSamples.java "$RUN/0"/1-{before,after}/record/startup.jfr
+~~~
+
+The two samplers must agree on the `Registries.load` denominator. Each execution sample can count towards multiple columns. `plans` counts server-thread samples in `BlockPackModule.prepareDefinitions` during `PackManager.initialize`. `definition` counts the server-thread `onDefineCustomBlocks` event inside registry loading. `components` and `families` are measured separately within the registry and during preparation. State overrides stay in the event. `lookup399` refers specifically to b1333's palette lookup for a custom state. `report_sizes` samples `StartupSizes.measure` separately from the registry. The exact line and class names can change with Geyser versions.
+
+On a watchdog failure, use the first `java.lang.Error: Watchdog` stack in `server.log`. Identify the method and line where it stopped, the last completed marker and the number of packs converted before Java ready. Treat later output as shutdown activity. Check stack membership in the JFR before attributing cost. Save only sanitized counts, times and relevant frame names for handoff. The raw recording, server, offer ledger and world stay private.

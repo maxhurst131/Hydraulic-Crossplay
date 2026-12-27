@@ -385,7 +385,10 @@ final class ComputerChecks {
                 return next();
             }
             case MONITOR -> {
-                if (!text.contains("Running id on monitor top") || waiting < 12) return false;
+                // CraftOS can print the redirect banner before the last monitor write.
+                // Only a new shell prompt after that banner signals command completion.
+                int redirect = text.lastIndexOf("Running id on monitor top");
+                if (redirect < 0 || waiting < 12 || text.indexOf('>', redirect) < 0) return false;
                 monitor(text);
                 click("Power options");
                 click("Shut down");

@@ -5,6 +5,7 @@ import com.mojang.logging.LogUtils;
 import net.minecraft.server.dedicated.DedicatedServer;
 import org.geysermc.event.PostOrder;
 import org.geysermc.event.subscribe.Subscribe;
+import org.geysermc.geyser.GeyserImpl;
 import org.geysermc.geyser.api.event.lifecycle.GeyserDefineResourcePacksEvent;
 import org.geysermc.geyser.api.pack.PackCodec;
 import org.geysermc.geyser.api.pack.ResourcePack;
@@ -15,6 +16,7 @@ import org.geysermc.hydraulic.block.BlockPackModule;
 import org.geysermc.hydraulic.item.ArmorPackModule;
 import org.geysermc.hydraulic.item.BowPackModule;
 import org.geysermc.hydraulic.item.ItemPackModule;
+import org.geysermc.hydraulic.pack.context.PackContext;
 import org.geysermc.hydraulic.pack.modules.HydraulicPackModule;
 import org.geysermc.hydraulic.platform.mod.ModInfo;
 import org.geysermc.hydraulic.storage.ModStorage;
@@ -66,15 +68,37 @@ public class PackListener {
     /** Called once on the server thread after model selection and before registering this listener. */
     void prepareStartup(Iterable<PackModule<?>> modules) {
         if (hydraulic.isDev() || Boolean.getBoolean("hydraulic.deferPackConversion")) return;
+        BlockPackModule blocks = null;
         for (var module : modules) {
             if (!EARLY_MODULES.contains(module.getClass())) return;
+            if (module instanceof BlockPackModule blockModule) blocks = blockModule;
+        }
+        int processors = Runtime.getRuntime().availableProcessors();
+        long budget = hydraulic.server() instanceof DedicatedServer server && server.isDedicatedServer()
+                ? server.getMaxTickLength() : 0;
+        // The compact state tables are expensive even on a pack cache hit. Compile
+        // before starting the workers. Only Geyser's event registers definitions.
+        if (blocks != null && prepareBlocks(processors, budget, manager.generated().compact())
+                && GeyserImpl.getInstance().config().gameplay().enableCustomContent()) {
+            int count = 0;
+            long start = System.nanoTime();
+            for (var mod : hydraulic.mods()) {
+                if (manager.shouldIgnoreMod(mod)) continue;
+                try {
+                    count += blocks.prepareDefinitions(new PackContext<>(hydraulic, mod, blocks));
+                } catch (RuntimeException | LinkageError error) {
+                    LOGGER.warn("Could not prepare {} blocks early, retrying at registration", mod.id(), error);
+                }
+            }
+            LOGGER.info("Prepared {} block definitions before registration in {} ms", count,
+                    TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start));
         }
         startup = prepare();
-        if (!startup.jobs().isEmpty() && hydraulic.server().isDedicatedServer()
-                && hydraulic.server() instanceof DedicatedServer server) {
-            startupBarrier(startup.jobs().values(), Runtime.getRuntime().availableProcessors(),
-                    server.getMaxTickLength()).join();
-        }
+        startupBarrier(startup.jobs().values(), processors, budget).join();
+    }
+
+    static boolean prepareBlocks(int processors, long budgetMillis, boolean compact) {
+        return compact && processors == 1 && budgetMillis > 0;
     }
 
     // With one CPU, pack conversion competes with Geyser's registry load in the first tick.

@@ -1,10 +1,10 @@
-# Installing CP41
+# Installing CP42
 
 This experimental server build targets Minecraft Java 26.3 with Java 25 and Geyser 2.12.2 build 1333. Review the [release notes](RELEASE-NOTES.md) first.
 
 1. Prepare an isolated, empty test server. Keep authentication and secure profiles enabled. Follow the Minecraft EULA and the licenses of all optional mods.
 2. Choose Fabric Loader 0.20.1 and Fabric API 0.169.0+26.3, or NeoForge 26.3.0.119. Install the matching Geyser mod and exactly one public Hydraulic JAR in `mods`.
-3. Check downloads against `SHA256SUMS.txt`. Use `Hydraulic-41-fabric.jar` for Fabric or `Hydraulic-41-neoforge.jar` for NeoForge.
+3. Check downloads against `SHA256SUMS.txt`. Use `Hydraulic-42-fabric.jar` for Fabric or `Hydraulic-42-neoforge.jar` for NeoForge.
 4. Use the same loader for each additional mod. The [dependency manifest](tools/dependencies.json) lists the optional test set including its digests. Keep the QA fixture off play servers.
 
 ## Optional staging with Python 3.10 or newer
@@ -12,11 +12,11 @@ This experimental server build targets Minecraft Java 26.3 with Java 25 and Geys
 Run from the project root. Set the JAR path for the matching loader. The examples write into new directories. Review the pinned sources before staging optional mods.
 
 ```sh
-python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-41-fabric.jar" --output basic-fabric
-python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-41-fabric.jar" --mods cc-tweaked --output cc-fabric
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-41-neoforge.jar" --mods cc-tweaked --output cc-neo
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-41-neoforge.jar" --mods waystones advancednetherite avaritia --output machines-neo
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-41-neoforge.jar" --mods waystones advancednetherite avaritia ae2 storagedrawers cc-tweaked --output storage-neo
+python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-42-fabric.jar" --output basic-fabric
+python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-42-fabric.jar" --mods cc-tweaked --output cc-fabric
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-42-neoforge.jar" --mods cc-tweaked --output cc-neo
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-42-neoforge.jar" --mods waystones advancednetherite avaritia --output machines-neo
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-42-neoforge.jar" --mods waystones advancednetherite avaritia ae2 storagedrawers cc-tweaked --output storage-neo
 ```
 
 The default set is Waystones plus Advanced Netherite. Choose any listed combination for that loader with `--mods`. For a local dependency collection, add `--cache /path/to/jars --offline`. Copy the **staged** mods into a new matching server. The script does not install a launcher, accept an EULA, start a server or alter an existing destination.

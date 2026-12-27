@@ -84,6 +84,7 @@ public final class Fixture extends TestHost {
     }
 
     private static void begin(MinecraftServer server, boolean matrix) throws Exception {
+        if (nextCodec == 0 && Boolean.getBoolean("hydraulic.integration.itemRegistration")) ItemRegistrationChecks.run();
         level = server.overworld();
         boolean interactive = Boolean.getBoolean("hydraulic.integration.interactive");
         if (interactive) {
@@ -114,7 +115,10 @@ public final class Fixture extends TestHost {
         if (Boolean.getBoolean("hydraulic.integration.paletteSource")) {
             new PackChecks().baseline(targets);
         } else {
-            new PackChecks().registry(targets);
+            var itemIds = new PackChecks().registry(targets);
+            if (Boolean.getBoolean("hydraulic.integration.itemOrder")) {
+                ItemRegistrationChecks.compareOrder(session.protocolVersion(), itemIds);
+            }
             verify(targets);
             if (Boolean.getBoolean("hydraulic.integration.chunks")) ChunkChecks.run(targets);
             if (interactive) RegistryMenus.verify(targets);

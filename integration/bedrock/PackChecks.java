@@ -44,13 +44,14 @@ final class PackChecks {
     }
 
     private transient Set<String> targets;
+    private final transient Map<String, int[]> itemIds = new TreeMap<>();
 
     private boolean modded(String id) {
         if (targets != null) return targets.contains(id.split(":", 2)[0]);
         return Set.of("waystones", "advancednetherite", "avaritia", "ae2", "guideme").contains(id.split(":", 2)[0]);
     }
 
-    void registry(Set<String> namespaces) throws Exception {
+    Map<String, int[]> registry(Set<String> namespaces) throws Exception {
         targets = namespaces;
         run();
         for (var id : net.minecraft.core.registries.BuiltInRegistries.BLOCK.keySet()) {
@@ -72,6 +73,7 @@ final class PackChecks {
         }
         if (Boolean.getBoolean("hydraulic.integration.families")) check(familyItems > 0, "family item coverage");
         if (familyItems != 0) log("Block families · " + session.protocolVersion() + " · " + familyItems + " placements and icons");
+        return itemIds;
     }
 
     void baseline(Set<String> namespaces) throws Exception {
@@ -202,6 +204,15 @@ final class PackChecks {
             }
         }
         check(decoded.getItems().size() == definitions.getItems().size(), "Bedrock item definitions");
+        if (Boolean.getBoolean("hydraulic.integration.itemMappings") || Boolean.getBoolean("hydraulic.integration.itemOrder")) {
+            for (var definition : decoded.getItems()) {
+                String name = definition.getIdentifier();
+                if (!modded(name)) continue;
+                int javaId = net.minecraft.core.registries.BuiltInRegistries.ITEM.getId(item(name).getItem());
+                check(itemIds.put(name, new int[]{javaId, definition.getRuntimeId()}) == null, "unique item " + name);
+            }
+            Files.writeString(Path.of("hydraulic-items-" + session.protocolVersion() + ".json"), new Gson().toJson(itemIds));
+        }
         int wearables = 0, durable = 0;
         for (var definition : decoded.getItems()) {
             String name = definition.getIdentifier();

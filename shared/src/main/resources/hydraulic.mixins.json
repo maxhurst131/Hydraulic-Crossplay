@@ -19,6 +19,8 @@
     "creative.BlockStateSerializerMixin",
     "geyser.SmithingRecipesMixin",
     "geyser.BlockRegistryPopulatorMixin",
+    "geyser.ItemRegistryPopulatorMixin",
+    "geyser.CustomItemRegistrationMixin",
     "geyser.GeyserSessionMixin",
     "geyser.DataComponentHashersMixin",
     "geyser.ComponentCacheMixin",
