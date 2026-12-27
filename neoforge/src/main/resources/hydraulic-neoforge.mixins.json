@@ -1,0 +1,14 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "org.geysermc.hydraulic.neoforge.mixin",
+  "plugin": "org.geysermc.hydraulic.mixin.OptionalMenuPlugin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ChannelDirectoryMixin",
+    "NetworkRegistryMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

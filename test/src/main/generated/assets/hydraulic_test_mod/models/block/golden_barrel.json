@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:block/cube_all",
+  "textures": {
+    "all": "hydraulic_test_mod:block/golden_barrel"
+  }
+}

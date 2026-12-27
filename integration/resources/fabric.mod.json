@@ -1,0 +1,5 @@
+{
+  "schemaVersion": 1, "id": "hydraulic_qa", "name": "Hydraulic disposable server checks",
+  "version": "1.0.0", "environment": "server", "mixins": ["hydraulic-qa.mixins.json"],
+  "custom": {"hydraulic:ignore": true}, "depends": {"hydraulic": "*", "minecraft": "26.3"}
+}

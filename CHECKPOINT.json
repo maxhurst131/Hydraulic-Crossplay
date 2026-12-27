@@ -1,0 +1,116 @@
+{
+  "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
+  "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
+  "byte_identical_to_archived_pair": true,
+  "checkpoint": 36,
+  "dependencies": {
+    "compile": {
+      "architectury-loom": "1.17-SNAPSHOT",
+      "architectury-plugin": "3.5-SNAPSHOT",
+      "auto-service": "1.1.1",
+      "configurate": "4.2.0-GeyserMC-20251111.004649-11",
+      "configurate-core": "4.2.0-GeyserMC-20251111.004649-12",
+      "examination": "1.3.0",
+      "fabric-api": "0.162.0+26.3",
+      "fabric-loader": "0.19.5",
+      "geyser": "2.12.2-SNAPSHOT",
+      "indra": "4.1.0",
+      "mixin": "0.8.7",
+      "mixinextras": "0.5.5",
+      "neoforge-version": "26.3.0.77",
+      "pack-converter": "3.5.3-SNAPSHOT",
+      "shadow": "9.6.1"
+    },
+    "dependency_manifest": "tools/dependencies.json",
+    "dependency_manifest_sha256": "38aaec9b98a71689f20f90cd7bdc77459bd17165579fd24953baf9ba2bae485c",
+    "gradle": "9.7.1",
+    "java_edition": "26.3",
+    "jdk": "Temurin 25.0.5.1+2",
+    "optional_mod_files": {},
+    "pinned_mod_files": {
+      "fabric": [
+        "waystones-fabric-26.3-26.3.0.4.jar",
+        "shogi-fabric-26.3-26.3.0.3.jar",
+        "balm-fabric-26.3-26.3.0.4.jar",
+        "fabric-api-0.169.0+26.3.jar",
+        "Geyser-fabric.jar",
+        "advancednetherite-fabric-2.4.4-26.3.jar",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar",
+        "cc-tweaked-26.3-fabric-1.122.0.jar"
+      ],
+      "neoforge": [
+        "waystones-neoforge-26.3-26.3.0.4.jar",
+        "shogi-neoforge-26.3-26.3.0.3.jar",
+        "balm-neoforge-26.3-26.3.0.4.jar",
+        "Geyser-neoforge.jar",
+        "advancednetherite-neoforge-2.4.4-26.3.jar",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar",
+        "appliedenergistics2-26.3.3-alpha.jar",
+        "guideme-26.3.7-alpha.jar",
+        "cc-tweaked-26.3-forge-1.122.0.jar",
+        "StorageDrawers-neoforge-26.3.0.2.jar"
+      ]
+    },
+    "protocols": [
+      2168,
+      2169,
+      2193,
+      2225,
+      2259
+    ],
+    "runtime": {
+      "fabric_api": "0.169.0+26.3",
+      "fabric_loader": "0.20.1",
+      "geyser": "2.12.2-b1333",
+      "neoforge": "26.3.0.119"
+    }
+  },
+  "jar_origin": "Reconstructed from CP36 Git, original publisher binaries unavailable",
+  "origin": "Git tree reconstruction without the wrapper binary",
+  "original_rebuild_sha256": {
+    "fabric": "e3f6e590b7815d55c8ffe5c2474bc29a2efa41498feaba01d5cabba08fde97c8",
+    "neoforge": "6a11ec50b243fe294a52a1a271b0099eee5839e33929c4a6daf4873dc611ad57"
+  },
+  "public_repack": {
+    "fabric": {
+      "canvas_count": 7,
+      "identical_classes": 2573,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "a5f99e85cdff8accd7c0ff1d68797ff77afe34abcd7b48e353d148e766fdbdf0",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "identical_classes": 1859,
+      "nested_libraries": 2,
+      "omissions": [
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "cf9d0b4e26e38d34e2a4e9eca9ad07d0d8524bc00e3cdae7235fd673e134bf0f",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "source_sha256": "9485ff0e80a668900b5a23adabbf7bb6be188a0ebde38627eb9ebd216684a557",
+  "tag": "cp36",
+  "tests": {
+    "headless": "The archived Fabric core and 28-pack runs completed cold and cached negotiation. Additional historical fixtures exercised custom menus and block models.",
+    "java_smoke": 371,
+    "junit": 51,
+    "limitation": "The focused smithing test failed on the transform material tag for the Netherite-Iron ingot. The constrained Fabric run hit the startup watchdog. Use a later build for those paths.",
+    "python": {
+      "integration": 0,
+      "tools": 9
+    },
+    "retail_bedrock": "untested",
+    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
+    "suites": 15
+  },
+  "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
+  "upstream_repository": "https://github.com/GeyserMC/Hydraulic"
+}

@@ -1,0 +1,82 @@
+{
+  "format": 1,
+  "menus": [
+    {
+      "id": "farmersdelight:cooking_pot",
+      "class": "vectorwing.farmersdelight.common.block.entity.container.CookingPotMenu",
+      "title": "Cooking pot",
+      "slots": [
+        {"label": "Ingredient", "count": 6},
+        {"label": "Food in pot", "role": "display", "class": "vectorwing.farmersdelight.common.block.entity.container.CookingPotMealSlot"},
+        {"label": "Serving container"},
+        {"label": "Served food", "role": "result", "class": "vectorwing.farmersdelight.common.block.entity.container.CookingPotResultSlot"}
+      ],
+      "dataSlots": 2,
+      "meters": [{"label": "Cooking", "value": 0, "maximum": 1, "unit": "ticks"}]
+    },
+    {
+      "id": "toms_storage:filing_cabinet",
+      "class": "com.tom.storagemod.menu.FilingCabinetMenu",
+      "title": "Filing cabinet",
+      "slots": [{"label": "File", "count": 45}]
+    },
+    {
+      "id": "storagedrawers:framing_table",
+      "class": "com.jaquadro.minecraft.storagedrawers.inventory.ContainerFramingTable",
+      "title": "Framing table",
+      "slots": [
+        {"label": "Frame"},
+        {"label": "Side material"},
+        {"label": "Trim material"},
+        {"label": "Front material"},
+        {"label": "Framed result", "role": "result", "class": "com.jaquadro.minecraft.storagedrawers.inventory.CraftResultSlot"}
+      ]
+    },
+    {
+      "id": "naturalist:elephant",
+      "class": "com.crispytwig.naturalist.world.inventory.ElephantInventoryMenu",
+      "title": "Elephant",
+      "slots": [
+        {"label": "Chest slot", "count": 25, "class": "com.crispytwig.naturalist.world.inventory.ElephantInventoryMenu$ChestSlot"},
+        {"label": "Saddle", "class": "com.crispytwig.naturalist.world.inventory.ElephantInventoryMenu$RestrictedSlot"},
+        {"label": "Banner", "class": "com.crispytwig.naturalist.world.inventory.ElephantInventoryMenu$RestrictedSlot"}
+      ]
+    },
+    {
+      "id": "storagedrawers:drawer_container_1",
+      "class": "com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers1",
+      "title": "Drawer upgrades",
+      "slots": [
+        {"label": "Stored material", "count": 1, "role": "display", "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotDrawer"},
+        {"label": "Upgrade", "count": 7, "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotUpgrade"}
+      ]
+    },
+    {
+      "id": "storagedrawers:drawer_container_2",
+      "class": "com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers2",
+      "title": "Drawer upgrades",
+      "slots": [
+        {"label": "Stored material", "count": 2, "role": "display", "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotDrawer"},
+        {"label": "Upgrade", "count": 7, "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotUpgrade"}
+      ]
+    },
+    {
+      "id": "storagedrawers:drawer_container_4",
+      "class": "com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawers4",
+      "title": "Drawer upgrades",
+      "slots": [
+        {"label": "Stored material", "count": 4, "role": "display", "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotDrawer"},
+        {"label": "Upgrade", "count": 7, "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotUpgrade"}
+      ]
+    },
+    {
+      "id": "storagedrawers:drawer_container_comp_3",
+      "class": "com.jaquadro.minecraft.storagedrawers.inventory.ContainerDrawersComp3",
+      "title": "Drawer upgrades",
+      "slots": [
+        {"label": "Stored material", "count": 3, "role": "display", "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotDrawer"},
+        {"label": "Upgrade", "count": 7, "class": "com.jaquadro.minecraft.storagedrawers.inventory.SlotUpgrade"}
+      ]
+    }
+  ]
+}

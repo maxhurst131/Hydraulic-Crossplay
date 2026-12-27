@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/handheld",
+  "textures": {
+    "layer0": "hydraulic_test_mod:item/barrel_shovel"
+  }
+}

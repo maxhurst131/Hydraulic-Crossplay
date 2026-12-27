@@ -1,0 +1,24 @@
+{
+  "layers": {
+    "horse_body": [
+      {
+        "texture": "hydraulic_test_mod:barrel"
+      }
+    ],
+    "humanoid": [
+      {
+        "texture": "hydraulic_test_mod:barrel"
+      }
+    ],
+    "humanoid_baby": [
+      {
+        "texture": "hydraulic_test_mod:barrel"
+      }
+    ],
+    "humanoid_leggings": [
+      {
+        "texture": "hydraulic_test_mod:barrel"
+      }
+    ]
+  }
+}
