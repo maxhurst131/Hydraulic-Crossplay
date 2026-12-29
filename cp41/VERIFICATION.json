@@ -1,0 +1,80 @@
+{
+  "archived_source_and_jars_verified": true,
+  "build_assertions": {
+    "headless": "Historical verification completed 16 boots and 80 headless sessions. All four matched one-CPU cold starts finished, against two successes and two watchdog failures on CP40.",
+    "java_smoke": 371,
+    "junit": 62,
+    "limitation": "Cold readiness can move later. This timing result covers the tested Fabric setup. Large NeoForge startup has a separate issue addressed in CP43.",
+    "python": {
+      "integration": 4,
+      "tools": 17
+    },
+    "retail_bedrock": "untested",
+    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
+    "suites": 18
+  },
+  "checkpoint": "cp41",
+  "classes_and_notices": {
+    "fabric": {
+      "canvas_count": 7,
+      "identical_classes": 2582,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "61affe22a3108f765aac9be1cccfb815876fb689b1287c401ec7c728f7211a06",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "identical_classes": 1868,
+      "nested_libraries": 2,
+      "omissions": [
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "ecc94eeae4d56b49c8c2716cf7e985d60251260faa95648ae5d32cf84789d577",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "distribution_server_regressions": "No new server claim for the repacked historical artifacts. See the tag notes for original coverage.",
+  "evidence_scope": "The archived checkpoint and the filtered source were rebuilt independently. The per-build test counts are not additive. Historical integration outcomes concern archived builds. See RELEASE-NOTES.md for limitations.",
+  "nested_libraries": {
+    "fabric": {
+      "META-INF/jars/adventure-api-4.24.0.jar": "4e347609934443bbe47dae41e025c789e616e4239d05a12f42b0fa66807f6a74",
+      "META-INF/jars/adventure-key-4.24.0.jar": "d182942bc18366f010f6b90f812e19f24a2596560362060fcb25b4196fc005fd",
+      "META-INF/jars/adventure-text-serializer-commons-4.24.0.jar": "411d50febf0583a896cf088911de7827a73312b52eb46f488020691e9ff0e245",
+      "META-INF/jars/adventure-text-serializer-gson-4.24.0.jar": "afffd263513b736f1f219a9003751eec9246367c65f60fb9ee6e17b2c4b76fae",
+      "META-INF/jars/adventure-text-serializer-json-4.24.0.jar": "2e26d166f6f400eb5d246860ae765999d3600338319f4bf6e321c944641b1b7c",
+      "META-INF/jars/adventure-text-serializer-legacy-4.24.0.jar": "80feec43abb77f43d7423b67bf5e250b364c8e6bdae02d6d09cfb98088cfa399",
+      "META-INF/jars/annotations-24.0.1.jar": "a54faa125aad98ca571ebfe98525e9b1b46183cc2a5e81916195632e87814b2a",
+      "META-INF/jars/common-image-3.9.4.jar": "cfd4adf06c0f84f45af7e48f88b1bf060def4651bbc85947b72c25601c4ae0e0",
+      "META-INF/jars/common-io-3.9.4.jar": "271971ef29b7186a343ffe28ac084486faebc4a5a50d7128d645e4a5f0f52aed",
+      "META-INF/jars/common-lang-3.9.4.jar": "a92186c8ac44a7245f01e9e62726a0a14be5a6dc2f9588364151707fc18778ca",
+      "META-INF/jars/commons-io-2.11.0.jar": "65d78128e656354141c70443de71d7ca1ef9db41d66a8627ea3bb76d0a5ceb70",
+      "META-INF/jars/converter-3.5.3-SNAPSHOT.jar": "b4fa73e755c82f26614691414c25547271ee914f47965975c309aca4473bd315",
+      "META-INF/jars/creative-api-1.14.4.jar": "3bfc41f7b8c780935af36cb3c9de32c9985c67bd1ae851d15d89b6f6e0e42dcc",
+      "META-INF/jars/creative-serializer-minecraft-1.14.4.jar": "ea6374c2f2728da066d26583086736f77025876443e0eddd22f4d66f66da54a0",
+      "META-INF/jars/error_prone_annotations-2.38.0.jar": "7328afc7593e127c118d5e7e98c9871d5f793d771ff1ed897f47d402ffa3e743",
+      "META-INF/jars/examination-api-1.3.0.jar": "a059115a97e4df97fb6b2cba5ae0f649ffd87c50b902f4e45f759cd6c3dd7299",
+      "META-INF/jars/examination-string-1.3.0.jar": "95babeb1abfe5fbc4de2810f3d0404cc87330a5957f398d9c5a353bd41ee1335",
+      "META-INF/jars/imageio-core-3.9.4.jar": "a6231a7c3d5c1ea444b7da7af5ef2fc12ca8f3ecc401c62fb856e3ec96c05daa",
+      "META-INF/jars/imageio-tga-3.9.4.jar": "453fa07bae980c14a6026d3569767d179fd4b306a8feb6c9d2aa9640e7ee3351",
+      "META-INF/jars/option-1.1.0.jar": "99976904b05c69e06170b641b54664877da3ae71cc7d218332d9fbc154e1d272",
+      "META-INF/jars/pack-schema-api-3.5.3-SNAPSHOT.jar": "2cee96c5d0b55d7cbfe0c774614e51c74d4e1367b520c36eda8d22d3ba1a764a"
+    },
+    "neoforge": {
+      "META-INF/jars/examination-api-1.3.0.jar": "d2a7c092f1ed9429994261895a53d57d7198b77b6effa816bee5b2c4b416856c",
+      "META-INF/jars/examination-string-1.3.0.jar": "b06a19ee7e28a07dcd3f86f51c21c454264c6c148048f967807ad014c3d57058"
+    }
+  },
+  "public_binaries_reproduced_byte_for_byte": true,
+  "public_jars": {
+    "fabric": "61affe22a3108f765aac9be1cccfb815876fb689b1287c401ec7c728f7211a06",
+    "neoforge": "ecc94eeae4d56b49c8c2716cf7e985d60251260faa95648ae5d32cf84789d577"
+  },
+  "source_files": 368,
+  "source_sha256": "c011877f8c8e87e3306a80ffee4905cdde4bbf12933d5f9a9a9173aceb82eac9"
+}
