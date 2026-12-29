@@ -1,0 +1,49 @@
+{
+  "build": "clean archive, offline dependency cache, no .git, no task output cache, JDK 25 and Gradle 9.7.1",
+  "candidate_source_commit": "b93094641d8d0e450acb0159cdf25f3cd6271899",
+  "candidate_source_sha256": "3d191b9cb4071e485aaedc15575b95bebc50b2d36b0be00e523dfd81847be296",
+  "java_smoke": 371,
+  "python": {
+    "integration": 14,
+    "tools": 40
+  },
+  "sha256": {
+    "fabric": {
+      "distribution": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "raw": "d2f17fcc83f6fccc435703c5c7ec2b8baf381fce2325244be9c95cb724b93702",
+      "raw_matches": true
+    },
+    "neoforge": {
+      "distribution": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "raw": "f2e4a6b048b8db03bdb9a4225f59819461693865956a3f8cb8ce7f6999f2082b",
+      "raw_matches": true
+    }
+  },
+  "suites": {
+    "org.geysermc.hydraulic.block.BedrockBoxesTest": 3,
+    "org.geysermc.hydraulic.block.BlockPermutationsTest": 5,
+    "org.geysermc.hydraulic.block.CableShapeTest": 3,
+    "org.geysermc.hydraulic.block.CompositeModelsTest": 4,
+    "org.geysermc.hydraulic.block.CullingRulesTest": 2,
+    "org.geysermc.hydraulic.block.FlipbookTimingTest": 4,
+    "org.geysermc.hydraulic.block.FluidTexturesTest": 2,
+    "org.geysermc.hydraulic.block.InteractableBlocksTest": 3,
+    "org.geysermc.hydraulic.block.PaletteHashTest": 4,
+    "org.geysermc.hydraulic.block.PermutationTableTest": 6,
+    "org.geysermc.hydraulic.config.ConfigLoaderTest": 2,
+    "org.geysermc.hydraulic.entity.ActorAssetsTest": 9,
+    "org.geysermc.hydraulic.item.FluidIconsTest": 2,
+    "org.geysermc.hydraulic.item.ItemIconRendererTest": 4,
+    "org.geysermc.hydraulic.item.ItemRegistrationIndexTest": 5,
+    "org.geysermc.hydraulic.menu.MenuLayoutTest": 4,
+    "org.geysermc.hydraulic.menu.MenuProfilesTest": 8,
+    "org.geysermc.hydraulic.menu.TerminalPageTest": 3,
+    "org.geysermc.hydraulic.mixin.converter.LanguageExportMixinTest": 3,
+    "org.geysermc.hydraulic.pack.GeneratedModelsTest": 2,
+    "org.geysermc.hydraulic.pack.ModResourceJsonTest": 5,
+    "org.geysermc.hydraulic.pack.StartupBarrierTest": 4,
+    "org.geysermc.hydraulic.pack.StartupDefinitionsTest": 5,
+    "org.geysermc.hydraulic.protocol.CommandTreeViewTest": 3,
+    "org.geysermc.hydraulic.util.VanillaTexturesTest": 4
+  }
+}

@@ -1,0 +1,603 @@
+{
+  "cohorts": [
+    {
+      "baseline": "CP45",
+      "comparison": "CP46-original",
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "10",
+      "loader": "fabric",
+      "method": "serial-reversed",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "phases": {
+        "cold": {
+          "baseline": {
+            "after_ready_to_observer_s": 16.121,
+            "assertions": 1175,
+            "conversion_wait_ms": 0,
+            "cpus": 1,
+            "done_s": 232.651,
+            "first_tick_s": 216.817,
+            "geyser_ready_s": 216.53,
+            "geyser_start_to_ready_s": 38.619,
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+            "java_ready_s": 175.891,
+            "java_to_first_tick_s": 40.926,
+            "java_to_geyser_start_s": 2.02,
+            "marker_to_geyser_s": 127.547,
+            "max_reported_lag_ms": 40409,
+            "overload_warnings": 1,
+            "pack_schedule_s": 138.233,
+            "pack_set_digest": "d927d9e34b324f6cf8fa288aa5cad735d0e9651f57490be73933fee411b1da05",
+            "prepare_definitions_ms": 12369,
+            "prepared_definitions": 743,
+            "process_cost": {
+              "calibration_after_s": [
+                0.197729,
+                0.219845,
+                0.210305
+              ],
+              "calibration_before_s": [
+                0.183503,
+                0.438818,
+                0.601066
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 19.503,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 211.024,
+              "linux_ticks": {
+                "busy": 16690,
+                "idle": 467,
+                "steal": 6541
+              },
+              "wall_s": 236.557
+            },
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 0,
+            "six_frame_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            },
+            "smallest_margin_bytes": 795101,
+            "startgame_payload_bytes": {
+              "2168": 6165591,
+              "2169": 6165591,
+              "2193": 6238450,
+              "2225": 6238451,
+              "2259": 6254075
+            },
+            "status": "passed",
+            "to_compact_marker_s": 88.983,
+            "to_java_after_marker_s": 86.908
+          },
+          "comparison": {
+            "after_ready_to_observer_s": 16.718,
+            "assertions": 1175,
+            "conversion_wait_ms": 0,
+            "cpus": 1,
+            "done_s": 208.927,
+            "first_tick_s": 192.486,
+            "geyser_ready_s": 192.209,
+            "geyser_start_to_ready_s": 30.847,
+            "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+            "java_ready_s": 159.888,
+            "java_to_first_tick_s": 32.598,
+            "java_to_geyser_start_s": 1.474,
+            "marker_to_geyser_s": 111.368,
+            "max_reported_lag_ms": 32115,
+            "overload_warnings": 1,
+            "pack_schedule_s": 122.824,
+            "pack_set_digest": "befd53cd07d2e1fbb41d8a3b40e1c9024a1bf4c42e92765c3c8f107ca5db2640",
+            "prepare_definitions_ms": 9210,
+            "prepared_definitions": 743,
+            "process_cost": {
+              "calibration_after_s": [
+                0.152347,
+                0.203901,
+                0.229508
+              ],
+              "calibration_before_s": [
+                0.149567,
+                0.146435,
+                0.162828
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 16.717,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 191.576,
+              "linux_ticks": {
+                "busy": 16142,
+                "idle": 347,
+                "steal": 4794
+              },
+              "wall_s": 212.561
+            },
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 0,
+            "six_frame_bytes": {
+              "2168": 9596558,
+              "2169": 9596558,
+              "2193": 9676927,
+              "2225": 9677046,
+              "2259": 9696581
+            },
+            "smallest_margin_bytes": 789179,
+            "startgame_payload_bytes": {
+              "2168": 6165663,
+              "2169": 6165663,
+              "2193": 6238522,
+              "2225": 6238523,
+              "2259": 6254147
+            },
+            "status": "passed",
+            "to_compact_marker_s": 80.841,
+            "to_java_after_marker_s": 79.047
+          },
+          "deltas": {
+            "after_ready_to_observer_s": 0.597,
+            "geyser_ready_s": -24.321,
+            "geyser_start_to_ready_s": -7.772,
+            "java_to_first_tick_s": -8.328,
+            "marker_to_geyser_s": -16.179,
+            "to_compact_marker_s": -8.142,
+            "to_java_after_marker_s": -7.861
+          }
+        },
+        "warm": {
+          "baseline": {
+            "after_ready_to_observer_s": 17.747,
+            "assertions": 1175,
+            "cpus": 1,
+            "done_s": 189.198,
+            "first_tick_s": 171.605,
+            "geyser_ready_s": 171.451,
+            "geyser_start_to_ready_s": 38.156,
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+            "java_ready_s": 131.509,
+            "java_to_first_tick_s": 40.096,
+            "java_to_geyser_start_s": 1.786,
+            "marker_to_geyser_s": 79.896,
+            "max_reported_lag_ms": 39913,
+            "overload_warnings": 1,
+            "pack_schedule_s": null,
+            "pack_set_digest": "d927d9e34b324f6cf8fa288aa5cad735d0e9651f57490be73933fee411b1da05",
+            "prepare_definitions_ms": 10273,
+            "prepared_definitions": 743,
+            "process_cost": {
+              "calibration_after_s": [
+                0.166573,
+                0.159377,
+                0.179459
+              ],
+              "calibration_before_s": [
+                0.237699,
+                0.215125,
+                0.197841
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 15.294,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 171.559,
+              "linux_ticks": {
+                "busy": 13923,
+                "idle": 504,
+                "steal": 4891
+              },
+              "wall_s": 192.845
+            },
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 28,
+            "six_frame_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            },
+            "smallest_margin_bytes": 795101,
+            "startgame_payload_bytes": {
+              "2168": 6165591,
+              "2169": 6165591,
+              "2193": 6238450,
+              "2225": 6238451,
+              "2259": 6254075
+            },
+            "status": "passed",
+            "to_compact_marker_s": 91.555,
+            "to_java_after_marker_s": 39.954
+          },
+          "comparison": {
+            "after_ready_to_observer_s": 16.841,
+            "assertions": 1175,
+            "cpus": 1,
+            "done_s": 172.349,
+            "first_tick_s": 155.841,
+            "geyser_ready_s": 155.508,
+            "geyser_start_to_ready_s": 34.174,
+            "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+            "java_ready_s": 119.763,
+            "java_to_first_tick_s": 36.078,
+            "java_to_geyser_start_s": 1.571,
+            "marker_to_geyser_s": 73.067,
+            "max_reported_lag_ms": 35822,
+            "overload_warnings": 1,
+            "pack_schedule_s": null,
+            "pack_set_digest": "befd53cd07d2e1fbb41d8a3b40e1c9024a1bf4c42e92765c3c8f107ca5db2640",
+            "prepare_definitions_ms": 10575,
+            "prepared_definitions": 743,
+            "process_cost": {
+              "calibration_after_s": [
+                0.165412,
+                0.174388,
+                0.172462
+              ],
+              "calibration_before_s": [
+                0.217245,
+                0.228435,
+                0.564129
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 14.484,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 155.603,
+              "linux_ticks": {
+                "busy": 12730,
+                "idle": 520,
+                "steal": 4369
+              },
+              "wall_s": 175.979
+            },
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 28,
+            "six_frame_bytes": {
+              "2168": 9596558,
+              "2169": 9596558,
+              "2193": 9676927,
+              "2225": 9677046,
+              "2259": 9696581
+            },
+            "smallest_margin_bytes": 789179,
+            "startgame_payload_bytes": {
+              "2168": 6165663,
+              "2169": 6165663,
+              "2193": 6238522,
+              "2225": 6238523,
+              "2259": 6254147
+            },
+            "status": "passed",
+            "to_compact_marker_s": 82.441,
+            "to_java_after_marker_s": 37.322
+          },
+          "deltas": {
+            "after_ready_to_observer_s": -0.906,
+            "geyser_ready_s": -15.943,
+            "geyser_start_to_ready_s": -3.982,
+            "java_to_first_tick_s": -4.018,
+            "marker_to_geyser_s": -6.829,
+            "to_compact_marker_s": -9.114,
+            "to_java_after_marker_s": -2.632
+          }
+        }
+      },
+      "sequence": [
+        "cp45",
+        "cp46"
+      ]
+    },
+    {
+      "baseline": "CP45",
+      "comparison": "CP46-original",
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "10",
+      "loader": "neoforge",
+      "method": "serial-reversed",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "phases": {
+        "cold": {
+          "baseline": {
+            "after_ready_to_observer_s": 14.326,
+            "assertions": 1120,
+            "conversion_wait_ms": 0,
+            "cpus": 1,
+            "done_s": 177.008,
+            "first_tick_s": 163.946,
+            "geyser_ready_s": 162.682,
+            "geyser_start_to_ready_s": 29.162,
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+            "java_ready_s": 132.27,
+            "java_to_first_tick_s": 31.676,
+            "java_to_geyser_start_s": 1.25,
+            "marker_to_geyser_s": 88.73,
+            "max_reported_lag_ms": 3972,
+            "overload_warnings": 1,
+            "pack_schedule_s": 106.183,
+            "pack_set_digest": "267c7449f37da1a5ef6c2e57f2f17556691b2cd1b319636b1e7fe1da396dad60",
+            "prepare_definitions_ms": 7366,
+            "prepared_definitions": 633,
+            "process_cost": {
+              "calibration_after_s": [
+                0.203338,
+                0.173274,
+                0.171846
+              ],
+              "calibration_before_s": [
+                0.152889,
+                0.146824,
+                0.153515
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 13.623,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 163.106,
+              "linux_ticks": {
+                "busy": 14871,
+                "idle": 342,
+                "steal": 2860
+              },
+              "wall_s": 180.589
+            },
+            "registered_blocks": 641,
+            "registered_items": 4294,
+            "reused_packs": 0,
+            "six_frame_bytes": {
+              "2168": 9690906,
+              "2169": 9690906,
+              "2193": 9771274,
+              "2225": 9771393,
+              "2259": 9790931
+            },
+            "smallest_margin_bytes": 694829,
+            "startgame_payload_bytes": {
+              "2168": 6361779,
+              "2169": 6361779,
+              "2193": 6434638,
+              "2225": 6434639,
+              "2259": 6450263
+            },
+            "status": "passed",
+            "to_compact_marker_s": 73.952,
+            "to_java_after_marker_s": 58.318
+          },
+          "comparison": {
+            "after_ready_to_observer_s": 14.769,
+            "assertions": 1120,
+            "conversion_wait_ms": 0,
+            "cpus": 1,
+            "done_s": 210.629,
+            "first_tick_s": 196.908,
+            "geyser_ready_s": 195.86,
+            "geyser_start_to_ready_s": 32.304,
+            "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+            "java_ready_s": 161.74,
+            "java_to_first_tick_s": 35.168,
+            "java_to_geyser_start_s": 1.816,
+            "marker_to_geyser_s": 98.05,
+            "max_reported_lag_ms": 3796,
+            "overload_warnings": 1,
+            "pack_schedule_s": 132.515,
+            "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+            "prepare_definitions_ms": 8649,
+            "prepared_definitions": 633,
+            "process_cost": {
+              "calibration_after_s": [
+                0.173043,
+                0.164347,
+                0.188898
+              ],
+              "calibration_before_s": [
+                0.157765,
+                0.542563,
+                0.181189
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 15.945,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 193.325,
+              "linux_ticks": {
+                "busy": 16347,
+                "idle": 413,
+                "steal": 4682
+              },
+              "wall_s": 214.252
+            },
+            "registered_blocks": 641,
+            "registered_items": 4294,
+            "reused_packs": 0,
+            "six_frame_bytes": {
+              "2168": 9695616,
+              "2169": 9695616,
+              "2193": 9775984,
+              "2225": 9776103,
+              "2259": 9795641
+            },
+            "smallest_margin_bytes": 690119,
+            "startgame_payload_bytes": {
+              "2168": 6361887,
+              "2169": 6361887,
+              "2193": 6434746,
+              "2225": 6434747,
+              "2259": 6450371
+            },
+            "status": "passed",
+            "to_compact_marker_s": 97.81,
+            "to_java_after_marker_s": 63.93
+          },
+          "deltas": {
+            "after_ready_to_observer_s": 0.443,
+            "geyser_ready_s": 33.178,
+            "geyser_start_to_ready_s": 3.142,
+            "java_to_first_tick_s": 3.492,
+            "marker_to_geyser_s": 9.32,
+            "to_compact_marker_s": 23.858,
+            "to_java_after_marker_s": 5.612
+          }
+        },
+        "warm": {
+          "baseline": {
+            "after_ready_to_observer_s": 15.817,
+            "assertions": 1120,
+            "cpus": 1,
+            "done_s": 157.608,
+            "first_tick_s": 143.238,
+            "geyser_ready_s": 141.791,
+            "geyser_start_to_ready_s": 28.274,
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+            "java_ready_s": 112.067,
+            "java_to_first_tick_s": 31.171,
+            "java_to_geyser_start_s": 1.45,
+            "marker_to_geyser_s": 64.528,
+            "max_reported_lag_ms": 4699,
+            "overload_warnings": 1,
+            "pack_schedule_s": null,
+            "pack_set_digest": "267c7449f37da1a5ef6c2e57f2f17556691b2cd1b319636b1e7fe1da396dad60",
+            "prepare_definitions_ms": 8673,
+            "prepared_definitions": 633,
+            "process_cost": {
+              "calibration_after_s": [
+                0.187054,
+                0.195462,
+                0.221846
+              ],
+              "calibration_before_s": [
+                0.194856,
+                0.163233,
+                0.17
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 11.445,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 144.167,
+              "linux_ticks": {
+                "busy": 12524,
+                "idle": 505,
+                "steal": 3100
+              },
+              "wall_s": 161.186
+            },
+            "registered_blocks": 641,
+            "registered_items": 4294,
+            "reused_packs": 32,
+            "six_frame_bytes": {
+              "2168": 9690906,
+              "2169": 9690906,
+              "2193": 9771274,
+              "2225": 9771393,
+              "2259": 9790931
+            },
+            "smallest_margin_bytes": 694829,
+            "startgame_payload_bytes": {
+              "2168": 6361779,
+              "2169": 6361779,
+              "2193": 6434638,
+              "2225": 6434639,
+              "2259": 6450263
+            },
+            "status": "passed",
+            "to_compact_marker_s": 77.263,
+            "to_java_after_marker_s": 34.804
+          },
+          "comparison": {
+            "after_ready_to_observer_s": 13.865,
+            "assertions": 1120,
+            "cpus": 1,
+            "done_s": 142.668,
+            "first_tick_s": 129.728,
+            "geyser_ready_s": 128.803,
+            "geyser_start_to_ready_s": 23.787,
+            "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+            "java_ready_s": 103.583,
+            "java_to_first_tick_s": 26.145,
+            "java_to_geyser_start_s": 1.433,
+            "marker_to_geyser_s": 61.405,
+            "max_reported_lag_ms": 3837,
+            "overload_warnings": 1,
+            "pack_schedule_s": null,
+            "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+            "prepare_definitions_ms": 7085,
+            "prepared_definitions": 633,
+            "process_cost": {
+              "calibration_after_s": [
+                0.144278,
+                0.140805,
+                0.140193
+              ],
+              "calibration_before_s": [
+                0.164059,
+                0.151436,
+                0.143351
+              ],
+              "clock_ticks_per_s": 100,
+              "cpu": 0,
+              "cpu_system_s": 11.422,
+              "cpu_throttled_s": 0.0,
+              "cpu_user_s": 128.94,
+              "linux_ticks": {
+                "busy": 12001,
+                "idle": 518,
+                "steal": 2107
+              },
+              "wall_s": 146.213
+            },
+            "registered_blocks": 641,
+            "registered_items": 4294,
+            "reused_packs": 32,
+            "six_frame_bytes": {
+              "2168": 9695616,
+              "2169": 9695616,
+              "2193": 9775984,
+              "2225": 9776103,
+              "2259": 9795641
+            },
+            "smallest_margin_bytes": 690119,
+            "startgame_payload_bytes": {
+              "2168": 6361887,
+              "2169": 6361887,
+              "2193": 6434746,
+              "2225": 6434747,
+              "2259": 6450371
+            },
+            "status": "passed",
+            "to_compact_marker_s": 67.398,
+            "to_java_after_marker_s": 36.185
+          },
+          "deltas": {
+            "after_ready_to_observer_s": -1.952,
+            "geyser_ready_s": -12.988,
+            "geyser_start_to_ready_s": -4.487,
+            "java_to_first_tick_s": -5.026,
+            "marker_to_geyser_s": -3.123,
+            "to_compact_marker_s": -9.865,
+            "to_java_after_marker_s": 1.381
+          }
+        }
+      },
+      "sequence": [
+        "cp46",
+        "cp45"
+      ]
+    }
+  ],
+  "controls": "Repeated isolated series 05 with launch order reversed within each loader. CPU 0, no other JVMs. Three short compress/decompress trials on the same core before and after each boot outside the timed interval. Each trial measures the process CPU seconds of 12 iterations of zlib level 1 round trips, CPython 3.12 random.Random(3821).randbytes(524288). These measurements describe short-term host speed. Do not subtract them from JVM time.",
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "retail": false
+}
