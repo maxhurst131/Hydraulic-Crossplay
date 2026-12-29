@@ -1,0 +1,68 @@
+{
+  "branch": "recovery/cp46-candidate",
+  "commit": "3ae5ec565cf2c0bd8ea616b3d11f4c5e0e712715",
+  "files": {
+    "HANDOFF.md": {
+      "sha256": "e67f7ab697d97f50b087b49deac3abab2d5aae617e6b1249ef2639c9148f6ef7",
+      "size": 24675
+    },
+    "Hydraulic-46-candidate-fabric.jar": {
+      "sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "size": 3750033
+    },
+    "Hydraulic-46-candidate-neoforge.jar": {
+      "sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "size": 3111019
+    },
+    "Hydraulic-46-candidate-source.zip": {
+      "sha256": "f651326e0ce918e42fc8a875bde66ff3c82458d2ea9e97ce15b68b09bfd61191",
+      "size": 793659
+    },
+    "Hydraulic-CP36-CP46-candidate.bundle": {
+      "sha256": "af8e0003407505f1afc0857eb75d1a0763c91ade9b8ffee11c13732033a323b7",
+      "size": 798057
+    },
+    "LICENSE": {
+      "sha256": "7421fa1da9de486b73147a11a0facdc7994c03b3d502720a2e269d944055595a",
+      "size": 1095
+    },
+    "RECOVER.md": {
+      "sha256": "31f06b71e7da25ca0509c5b216f55f0be275bbec000e7cfc47c3f894bed3c5a2",
+      "size": 1066
+    },
+    "RELEASE-NOTES.md": {
+      "sha256": "9038773b05ca3fd850bfd85dd50eece903a4683ca2518f8348c9ef9fb41583b4",
+      "size": 3176
+    },
+    "THIRD-PARTY-NOTICES.txt": {
+      "sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35",
+      "size": 21238
+    },
+    "UPSTREAM.md": {
+      "sha256": "0bd9b4b86b06b35c13804228f983afbf48456cd17ad196ea1f94a1fb8596af58",
+      "size": 10299
+    },
+    "cp46.json": {
+      "sha256": "443ecf5eb48f9ab5fa1a5f7ac6a517f70ce60c29834f64c1a7395393b8d3b7e8",
+      "size": 135502
+    },
+    "primary-evidence.json": {
+      "sha256": "723df5bed7549f9b4c93fbd544cc623c43812176cb61e7e76b937a12ce10347f",
+      "size": 78440
+    },
+    "results.md": {
+      "sha256": "62cc3318907ab870fecfe09f15046a71e19c43cdbec1efe3925d7993db1feba4",
+      "size": 11190
+    },
+    "startup-profile-fabric.json": {
+      "sha256": "e2f176e7073d6157c702379be644804885e3644bf50c6ad302f93e380742738b",
+      "size": 13140
+    }
+  },
+  "original_source_sha256": "c90a18a5fe5ea9e718378c5f45a25e4419f6cb2681300c31c870d2b019ca678b",
+  "parent": "42959074547e7cbe24541ce68025afd2eb549a25",
+  "status": "candidate",
+  "tag": null,
+  "tree": "1297aef7d5d300fd4be26d2cdb11b31382b93ec2",
+  "working_source_with_drafts_sha256": "fd870437d24bc42cb108fb91f26ba63d8fc04eecbbcc22c31bbd8e93efa4206d"
+}
