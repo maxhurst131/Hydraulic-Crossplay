@@ -1,0 +1,126 @@
+{
+  "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
+  "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
+  "byte_identical_to_archived_pair": true,
+  "checkpoint": 37,
+  "dependencies": {
+    "compile": {
+      "architectury-loom": "1.17-SNAPSHOT",
+      "architectury-plugin": "3.5-SNAPSHOT",
+      "auto-service": "1.1.1",
+      "configurate": "4.2.0-GeyserMC-20251111.004649-11",
+      "configurate-core": "4.2.0-GeyserMC-20251111.004649-12",
+      "examination": "1.3.0",
+      "fabric-api": "0.162.0+26.3",
+      "fabric-loader": "0.19.5",
+      "geyser": "2.12.2-SNAPSHOT",
+      "indra": "4.1.0",
+      "mixin": "0.8.7",
+      "mixinextras": "0.5.5",
+      "neoforge-version": "26.3.0.77",
+      "pack-converter": "3.5.3-SNAPSHOT",
+      "shadow": "9.6.1"
+    },
+    "dependency_manifest": "tools/dependencies.json",
+    "dependency_manifest_sha256": "38aaec9b98a71689f20f90cd7bdc77459bd17165579fd24953baf9ba2bae485c",
+    "gradle": "9.7.1",
+    "java_edition": "26.3",
+    "jdk": "Temurin 25.0.5.1+2",
+    "optional_mod_files": {},
+    "pinned_mod_files": {
+      "fabric": [
+        "waystones-fabric-26.3-26.3.0.4.jar",
+        "shogi-fabric-26.3-26.3.0.3.jar",
+        "balm-fabric-26.3-26.3.0.4.jar",
+        "fabric-api-0.169.0+26.3.jar",
+        "Geyser-fabric.jar",
+        "advancednetherite-fabric-2.4.4-26.3.jar",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar",
+        "cc-tweaked-26.3-fabric-1.122.0.jar"
+      ],
+      "neoforge": [
+        "waystones-neoforge-26.3-26.3.0.4.jar",
+        "shogi-neoforge-26.3-26.3.0.3.jar",
+        "balm-neoforge-26.3-26.3.0.4.jar",
+        "Geyser-neoforge.jar",
+        "advancednetherite-neoforge-2.4.4-26.3.jar",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar",
+        "appliedenergistics2-26.3.3-alpha.jar",
+        "guideme-26.3.7-alpha.jar",
+        "cc-tweaked-26.3-forge-1.122.0.jar",
+        "StorageDrawers-neoforge-26.3.0.2.jar"
+      ]
+    },
+    "protocols": [
+      2168,
+      2169,
+      2193,
+      2225,
+      2259
+    ],
+    "runtime": {
+      "fabric_api": "0.169.0+26.3",
+      "fabric_loader": "0.20.1",
+      "geyser": "2.12.2-b1333",
+      "neoforge": "26.3.0.119"
+    }
+  },
+  "jar_origin": "Preserved original checkpoint JARs",
+  "origin": "Preserved checkpoint source archive",
+  "original_rebuild_sha256": {
+    "fabric": "5ad799852838a930b03dc5691cfa90d6651464c8473f2bbfb6fe9ea425dc62fb",
+    "neoforge": "e27303c7f2b9c113ae35cb8e41d342a190b052405b41f7a388c628c3f80e8a4e"
+  },
+  "public_git": {
+    "commit": "e82a86623577fb088e4e4b60db6c24f278fd14ab",
+    "name": "cp37",
+    "tag_object": "d9f8a490ef30e038bdebe248cb40d930c2bf0003",
+    "tree": "bd719eab4a371c46d0b045af565391209e79888a"
+  },
+  "public_repack": {
+    "fabric": {
+      "canvas_count": 7,
+      "identical_classes": 2575,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "89ba64da4a9dc5c0d439a9755d49327c0170d8b04fd9926a5ae83424507d6690",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "identical_classes": 1861,
+      "nested_libraries": 2,
+      "omissions": [
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "24cb6e8c62b2cb73d42561618ee09cde9aae6d4a6917135e6959c1f9e6f6bbf6",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "publication_status_at_packaging": "audited local candidate, check release_url for current status",
+  "release_type": "prerelease",
+  "release_url": "https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp37",
+  "source_distribution_sha256": "ac07d1786397ba75acba93f1368ea838d0f7b23e00265abfbe96f0316c9a8648",
+  "source_sha256": "d61faebb17a458a1baa8905fdbf1194e180787b8605363c84d3ad9236638425b",
+  "tag": "cp37",
+  "tests": {
+    "headless": "Historical tests exercised the smithing slots, output and preserved tool properties. The focused Fabric 2259 test placed a cable, detected a remote printer and removed the link on both cold and cached runs.",
+    "java_smoke": 371,
+    "junit": 51,
+    "limitation": "The one-CPU cold start hit the 60-second watchdog. The historical warm comparison also regressed by 2.283 seconds. A retail client may reject a slot locally before the server sees it.",
+    "python": {
+      "integration": 0,
+      "tools": 11
+    },
+    "retail_bedrock": "untested",
+    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
+    "suites": 15
+  },
+  "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
+  "upstream_repository": "https://github.com/GeyserMC/Hydraulic"
+}
