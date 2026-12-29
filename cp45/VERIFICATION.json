@@ -1,0 +1,629 @@
+{
+  "archived_source_and_jars_verified": true,
+  "build_assertions": {
+    "headless": "The archived original completed 46 boots and 230 headless sessions. Those include cold and warm 28-, 30- and 32-pack runs and 20 extra boots rotating the main interaction protocol on both loaders. The largest measured 2.1.1 batch was 9,790,931 bytes, leaving 694,829 bytes.",
+    "java_smoke": 371,
+    "junit": 82,
+    "limitation": "The inventory was exercised with the harness. The elephant has no dedicated custom actor here. Texture and sound advisories remain. Some one-CPU warm starts were slower than CP44.",
+    "python": {
+      "integration": 6,
+      "tools": 33
+    },
+    "retail_bedrock": "untested",
+    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
+    "suites": 21
+  },
+  "checkpoint": "cp45",
+  "classes_and_notices": {
+    "fabric": {
+      "canvas_count": 7,
+      "identical_classes": 2587,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "identical_classes": 1873,
+      "nested_libraries": 2,
+      "omissions": [
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "distribution_server_regressions": {
+    "caveat": "Readiness timings are observational. Some runs shared the host with offline artifact checks. No retail client or real account was used.",
+    "comparison": "Archived and repacked CP45. All production dependencies SHA-256 matched within each pair. The two large fixtures also used byte-identical QA JARs. Smaller fixtures rebuilt the observer and checked its entries against archived CP45 test code. Cold and warm startup batch lengths checked separately on each protocol. Full startup frame sizes and decoded selector and shape checks apply to the two largest fixtures. Generated pack comparisons normalize manifest identities and JSON order.",
+    "excluded_first_attempt": "On 27 December the NeoForge 32-pack cold run passed. Warm protocol 2169 stopped on a missing pocket computer refresh in qa.ComputerChecks.tick at line 326. Both attempts are excluded from the paired counts. The fresh pair used the same production and observer JARs. Intermittent test failures require separate investigation.",
+    "fixtures": {
+      "pubcorefab": {
+        "boots": {
+          "cold": {
+            "assertions": 37468,
+            "batches_bytes": {
+              "2168": 756449,
+              "2169": 756449,
+              "2193": 836840,
+              "2225": 836959,
+              "2259": 856503
+            },
+            "geyser_seconds": 29.644,
+            "margin_bytes": 9629257
+          },
+          "warm": {
+            "assertions": 36933,
+            "batches_bytes": {
+              "2168": 756449,
+              "2169": 756449,
+              "2193": 836840,
+              "2225": 836959,
+              "2259": 856503
+            },
+            "geyser_seconds": 25.871,
+            "margin_bytes": 9629257
+          }
+        },
+        "comparison": {
+          "archive_bytes_identical": 0,
+          "changed_entry_bytes": null,
+          "entries": 937,
+          "frozen_observations": {
+            "cold": {
+              "difference_to_geyser_s": 4.264,
+              "original": {
+                "first_tick_s": 25.436,
+                "geyser_s": 25.38,
+                "java_s": 21.153,
+                "java_to_first_tick_s": 4.283,
+                "pass_s": 32.321
+              },
+              "public": {
+                "first_tick_s": 29.712,
+                "geyser_s": 29.644,
+                "java_s": 23.507,
+                "java_to_first_tick_s": 6.205,
+                "pass_s": 37.273
+              }
+            },
+            "warm": {
+              "difference_to_geyser_s": 4.456,
+              "original": {
+                "first_tick_s": 21.478,
+                "geyser_s": 21.415,
+                "java_s": 15.109,
+                "java_to_first_tick_s": 6.369,
+                "pass_s": 26.667
+              },
+              "public": {
+                "first_tick_s": 25.937,
+                "geyser_s": 25.871,
+                "java_s": 20.186,
+                "java_to_first_tick_s": 5.751,
+                "pass_s": 32.201
+              }
+            }
+          },
+          "normalized_differences": 0,
+          "pack_audit_advisories": 0,
+          "pack_audit_errors": 0,
+          "packs": 4,
+          "source": "Saved per-archive SHA lists and normalized comparison from December 27. Temporary raw archives were lost at cloud restart."
+        },
+        "fixture": "corefabric",
+        "frame_and_selector_comparison": false,
+        "loader": "fabric",
+        "observer": {
+          "classes": 42,
+          "historical_fixture_sha256": "8297579d909029dfbfa2fd0381a8e7803f752b2a32b0054a7c690ce34a30f13f",
+          "method": "fresh QA archive, all entries match preserved CP45 observer, classes match final registry or interaction control",
+          "preserved_observer_sha256": "25972e97d2ee058f9f8fad1afddc7bee2e35ce1d9446ce69707398008cb021e8",
+          "qa_sha256": "2bb0c594281bb29a605f4208ff027c596f3827634a965404af01bc397f83a293"
+        },
+        "pack_differences": 0,
+        "packs": 4
+      },
+      "pubcoreneo": {
+        "boots": {
+          "cold": {
+            "assertions": 60168,
+            "batches_bytes": {
+              "2168": 2342633,
+              "2169": 2342633,
+              "2193": 2422999,
+              "2225": 2423118,
+              "2259": 2442650
+            },
+            "geyser_seconds": 35.261,
+            "margin_bytes": 8043110
+          },
+          "warm": {
+            "assertions": 59063,
+            "batches_bytes": {
+              "2168": 2342633,
+              "2169": 2342633,
+              "2193": 2422999,
+              "2225": 2423118,
+              "2259": 2442650
+            },
+            "geyser_seconds": 27.454,
+            "margin_bytes": 8043110
+          }
+        },
+        "comparison": {
+          "archive_bytes_identical": 0,
+          "changed_entry_bytes": null,
+          "entries": 2558,
+          "frozen_observations": {
+            "cold": {
+              "difference_to_geyser_s": 2.434,
+              "original": {
+                "first_tick_s": 32.908,
+                "geyser_s": 32.827,
+                "java_s": 22.247,
+                "java_to_first_tick_s": 10.661,
+                "pass_s": 60.96
+              },
+              "public": {
+                "first_tick_s": 35.372,
+                "geyser_s": 35.261,
+                "java_s": 24.961,
+                "java_to_first_tick_s": 10.411,
+                "pass_s": 63.506
+              }
+            },
+            "warm": {
+              "difference_to_geyser_s": 1.968,
+              "original": {
+                "first_tick_s": 25.571,
+                "geyser_s": 25.486,
+                "java_s": 18.178,
+                "java_to_first_tick_s": 7.393,
+                "pass_s": 53.56
+              },
+              "public": {
+                "first_tick_s": 27.51,
+                "geyser_s": 27.454,
+                "java_s": 19.579,
+                "java_to_first_tick_s": 7.931,
+                "pass_s": 53.938
+              }
+            }
+          },
+          "normalized_differences": 0,
+          "pack_audit_advisories": 0,
+          "pack_audit_errors": 0,
+          "packs": 11,
+          "source": "Saved per-archive SHA lists and normalized comparison from December 27. Temporary raw archives were lost at cloud restart."
+        },
+        "fixture": "coreae",
+        "frame_and_selector_comparison": false,
+        "loader": "neoforge",
+        "observer": {
+          "classes": 47,
+          "historical_fixture_sha256": "de83a983da70b6fc47b273ff165d17faa31e0a21d829f287ab4c4fa84d713f8a",
+          "method": "fresh QA archive, all entries match preserved CP45 observer, classes match final registry or interaction control",
+          "preserved_observer_sha256": "af321ba4b60c907491e9897db2ecfcf22c794e03722c69b16c835fa854206702",
+          "qa_sha256": "e9d6bc344582a3670fb79dd353644811cafea10dc04f6f2d2902ffa139dec302"
+        },
+        "pack_differences": 0,
+        "packs": 11
+      },
+      "pubfab": {
+        "boots": {
+          "cold": {
+            "assertions": 13019330,
+            "batches_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            },
+            "geyser_seconds": 162.433,
+            "margin_bytes": 795101
+          },
+          "warm": {
+            "assertions": 13013819,
+            "batches_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            },
+            "geyser_seconds": 133.453,
+            "margin_bytes": 795101
+          }
+        },
+        "comparison": {
+          "archive_bytes_identical": 0,
+          "changed_entry_bytes": null,
+          "entries": 13398,
+          "frozen_observations": {
+            "cold": {
+              "difference_to_geyser_s": 39.473,
+              "original": {
+                "first_tick_s": 123.06,
+                "geyser_s": 122.96,
+                "java_s": 99.759,
+                "java_to_first_tick_s": 23.301,
+                "pass_s": 240.122
+              },
+              "public": {
+                "first_tick_s": 162.579,
+                "geyser_s": 162.433,
+                "java_s": 132.215,
+                "java_to_first_tick_s": 30.364,
+                "pass_s": 292.956
+              }
+            },
+            "warm": {
+              "difference_to_geyser_s": 32.844,
+              "original": {
+                "first_tick_s": 100.738,
+                "geyser_s": 100.609,
+                "java_s": 76.253,
+                "java_to_first_tick_s": 24.485,
+                "pass_s": 225.28
+              },
+              "public": {
+                "first_tick_s": 133.62,
+                "geyser_s": 133.453,
+                "java_s": 98.516,
+                "java_to_first_tick_s": 35.104,
+                "pass_s": 264.051
+              }
+            }
+          },
+          "normalized_differences": 0,
+          "pack_audit_advisories": 16,
+          "pack_audit_errors": 0,
+          "packs": 28,
+          "permutations_per_protocol": {
+            "2168": 11968,
+            "2169": 11968,
+            "2193": 11975,
+            "2225": 11975,
+            "2259": 11975
+          },
+          "source": "Saved per-archive SHA lists and normalized comparison from December 27. Temporary raw archives were lost at cloud restart.",
+          "states_per_protocol": {
+            "2168": 111733,
+            "2169": 111733,
+            "2193": 111733,
+            "2225": 111733,
+            "2259": 111733
+          }
+        },
+        "fixture": "fabnew",
+        "frame_and_selector_comparison": true,
+        "loader": "fabric",
+        "observer": {
+          "method": "same historical QA JAR",
+          "sha256": "6e32784514ff41585e5be75fef72b38edc4e362ce8e5b94fd576e88b4ee5d7a1"
+        },
+        "pack_differences": 0,
+        "packs": 28
+      },
+      "pubneorescue": {
+        "boots": {
+          "cold": {
+            "assertions": 12876858,
+            "batches_bytes": {
+              "2168": 9690906,
+              "2169": 9690906,
+              "2193": 9771274,
+              "2225": 9771393,
+              "2259": 9790931
+            },
+            "geyser_seconds": 175.086,
+            "margin_bytes": 694829
+          },
+          "warm": {
+            "assertions": 12872192,
+            "batches_bytes": {
+              "2168": 9690906,
+              "2169": 9690906,
+              "2193": 9771274,
+              "2225": 9771393,
+              "2259": 9790931
+            },
+            "geyser_seconds": 145.339,
+            "margin_bytes": 694829
+          }
+        },
+        "comparison": {
+          "archive_bytes_identical": 0,
+          "changed_entry_bytes": {
+            "json_serialization": 3,
+            "manifest": 32
+          },
+          "entries": 12778,
+          "frozen_observations": {
+            "cold": {
+              "difference_to_geyser_s": 24.474,
+              "original": {
+                "first_tick_s": 151.459,
+                "geyser_s": 150.612,
+                "java_s": 122.543,
+                "java_to_first_tick_s": 28.916,
+                "pass_s": 304.557
+              },
+              "public": {
+                "first_tick_s": 176.368,
+                "geyser_s": 175.086,
+                "java_s": 143.275,
+                "java_to_first_tick_s": 33.093,
+                "pass_s": 332.619
+              }
+            },
+            "warm": {
+              "difference_to_geyser_s": 9.11,
+              "original": {
+                "first_tick_s": 137.352,
+                "geyser_s": 136.229,
+                "java_s": 108.551,
+                "java_to_first_tick_s": 28.801,
+                "pass_s": 284.374
+              },
+              "public": {
+                "first_tick_s": 146.249,
+                "geyser_s": 145.339,
+                "java_s": 116.952,
+                "java_to_first_tick_s": 29.297,
+                "pass_s": 303.761
+              }
+            }
+          },
+          "normalized_differences": 0,
+          "pack_audit_advisories": 4,
+          "pack_audit_errors": 0,
+          "packs": 32,
+          "permutations_per_protocol": {
+            "2168": 12151,
+            "2169": 12151,
+            "2193": 12158,
+            "2225": 12158,
+            "2259": 12158
+          },
+          "source": "Fresh raw archive and normalized entry comparisons on December 29.",
+          "states_per_protocol": {
+            "2168": 106573,
+            "2169": 106573,
+            "2193": 106573,
+            "2225": 106573,
+            "2259": 106573
+          }
+        },
+        "fixture": "rescueorig",
+        "frame_and_selector_comparison": true,
+        "loader": "neoforge",
+        "observer": {
+          "method": "same historical QA JAR",
+          "sha256": "9a44a96cc94cdf96eb5a093fa98f37ef308426b57ed005b391e0742b76812bb4"
+        },
+        "pack_differences": 0,
+        "packs": 32
+      },
+      "pubsmallfab": {
+        "boots": {
+          "cold": {
+            "assertions": 676252,
+            "batches_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            },
+            "geyser_seconds": 73.104,
+            "margin_bytes": 9127644
+          },
+          "warm": {
+            "assertions": 676251,
+            "batches_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            },
+            "geyser_seconds": 62.547,
+            "margin_bytes": 9127644
+          }
+        },
+        "comparison": {
+          "archive_bytes_identical": 0,
+          "changed_entry_bytes": null,
+          "entries": 528,
+          "frozen_observations": {
+            "cold": {
+              "difference_to_geyser_s": 10.833,
+              "original": {
+                "first_tick_s": 62.545,
+                "geyser_s": 62.271,
+                "java_s": 49.851,
+                "java_to_first_tick_s": 12.694,
+                "pass_s": 105.227
+              },
+              "public": {
+                "first_tick_s": 73.319,
+                "geyser_s": 73.104,
+                "java_s": 60.837,
+                "java_to_first_tick_s": 12.482,
+                "pass_s": 120.914
+              }
+            },
+            "warm": {
+              "difference_to_geyser_s": 11.821,
+              "original": {
+                "first_tick_s": 50.819,
+                "geyser_s": 50.726,
+                "java_s": 39.034,
+                "java_to_first_tick_s": 11.785,
+                "pass_s": 94.433
+              },
+              "public": {
+                "first_tick_s": 62.651,
+                "geyser_s": 62.547,
+                "java_s": 49.473,
+                "java_to_first_tick_s": 13.178,
+                "pass_s": 113.652
+              }
+            }
+          },
+          "normalized_differences": 0,
+          "pack_audit_advisories": 0,
+          "pack_audit_errors": 0,
+          "packs": 3,
+          "source": "Saved per-archive SHA lists and normalized comparison from December 27. Temporary raw archives were lost at cloud restart."
+        },
+        "fixture": "fabriccc",
+        "frame_and_selector_comparison": false,
+        "loader": "fabric",
+        "observer": {
+          "classes": 44,
+          "historical_fixture_sha256": "5e67498269442a3b824f43218cea278ff8ff750db45c9a9052f8aa478d15f8b0",
+          "method": "fresh QA archive, all entries match preserved CP45 observer, classes match final registry or interaction control",
+          "preserved_observer_sha256": "40c396502d53fb54ea17026ff96e1e55eb13f8dd8b3925a6fd31ccfcdb2b6a48",
+          "qa_sha256": "ee9f11e4e9223883935bf12b5d20f6d532ac863c3995d7f1fb70876dee1470d4"
+        },
+        "pack_differences": 0,
+        "packs": 3
+      },
+      "pubsmallneo": {
+        "boots": {
+          "cold": {
+            "assertions": 675771,
+            "batches_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            },
+            "geyser_seconds": 64.952,
+            "margin_bytes": 9127644
+          },
+          "warm": {
+            "assertions": 675429,
+            "batches_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            },
+            "geyser_seconds": 56.494,
+            "margin_bytes": 9127644
+          }
+        },
+        "comparison": {
+          "archive_bytes_identical": 0,
+          "changed_entry_bytes": null,
+          "entries": 546,
+          "frozen_observations": {
+            "cold": {
+              "difference_to_geyser_s": 10.34,
+              "original": {
+                "first_tick_s": 55.281,
+                "geyser_s": 54.612,
+                "java_s": 43.806,
+                "java_to_first_tick_s": 11.475,
+                "pass_s": 98.939
+              },
+              "public": {
+                "first_tick_s": 65.58,
+                "geyser_s": 64.952,
+                "java_s": 52.803,
+                "java_to_first_tick_s": 12.777,
+                "pass_s": 108.336
+              }
+            },
+            "warm": {
+              "difference_to_geyser_s": 9.014,
+              "original": {
+                "first_tick_s": 47.874,
+                "geyser_s": 47.48,
+                "java_s": 36.939,
+                "java_to_first_tick_s": 10.935,
+                "pass_s": 92.1
+              },
+              "public": {
+                "first_tick_s": 57.203,
+                "geyser_s": 56.494,
+                "java_s": 44.395,
+                "java_to_first_tick_s": 12.808,
+                "pass_s": 103.667
+              }
+            }
+          },
+          "normalized_differences": 0,
+          "pack_audit_advisories": 0,
+          "pack_audit_errors": 0,
+          "packs": 4,
+          "source": "Saved per-archive SHA lists and normalized comparison from December 27. Temporary raw archives were lost at cloud restart."
+        },
+        "fixture": "neocc",
+        "frame_and_selector_comparison": false,
+        "loader": "neoforge",
+        "observer": {
+          "classes": 45,
+          "historical_fixture_sha256": "2b43e3a11b02f24f4910023e571c5dbb94cad1412c1af653429b565f564da76d",
+          "method": "fresh QA archive, all entries match preserved CP45 observer, classes match final registry or interaction control",
+          "preserved_observer_sha256": "b9c2de70371cc81e1aaeb708f114633748e16e8b087c0b5e8a97c929dc862e2f",
+          "qa_sha256": "10ce2cb68d610dea172f913e7d9c72772d8569b3776dc7101885dd6d66509c38"
+        },
+        "pack_differences": 0,
+        "packs": 4
+      }
+    },
+    "post_auth_headless_sessions": 60,
+    "public_boots": 12
+  },
+  "evidence_scope": "The archived checkpoint and the filtered source were rebuilt independently. The per-build test counts are not additive. Historical integration outcomes concern archived builds. See RELEASE-NOTES.md for limitations.",
+  "nested_libraries": {
+    "fabric": {
+      "META-INF/jars/adventure-api-4.24.0.jar": "4e347609934443bbe47dae41e025c789e616e4239d05a12f42b0fa66807f6a74",
+      "META-INF/jars/adventure-key-4.24.0.jar": "d182942bc18366f010f6b90f812e19f24a2596560362060fcb25b4196fc005fd",
+      "META-INF/jars/adventure-text-serializer-commons-4.24.0.jar": "411d50febf0583a896cf088911de7827a73312b52eb46f488020691e9ff0e245",
+      "META-INF/jars/adventure-text-serializer-gson-4.24.0.jar": "afffd263513b736f1f219a9003751eec9246367c65f60fb9ee6e17b2c4b76fae",
+      "META-INF/jars/adventure-text-serializer-json-4.24.0.jar": "2e26d166f6f400eb5d246860ae765999d3600338319f4bf6e321c944641b1b7c",
+      "META-INF/jars/adventure-text-serializer-legacy-4.24.0.jar": "80feec43abb77f43d7423b67bf5e250b364c8e6bdae02d6d09cfb98088cfa399",
+      "META-INF/jars/annotations-24.0.1.jar": "a54faa125aad98ca571ebfe98525e9b1b46183cc2a5e81916195632e87814b2a",
+      "META-INF/jars/common-image-3.9.4.jar": "cfd4adf06c0f84f45af7e48f88b1bf060def4651bbc85947b72c25601c4ae0e0",
+      "META-INF/jars/common-io-3.9.4.jar": "271971ef29b7186a343ffe28ac084486faebc4a5a50d7128d645e4a5f0f52aed",
+      "META-INF/jars/common-lang-3.9.4.jar": "a92186c8ac44a7245f01e9e62726a0a14be5a6dc2f9588364151707fc18778ca",
+      "META-INF/jars/commons-io-2.11.0.jar": "65d78128e656354141c70443de71d7ca1ef9db41d66a8627ea3bb76d0a5ceb70",
+      "META-INF/jars/converter-3.5.3-SNAPSHOT.jar": "b4fa73e755c82f26614691414c25547271ee914f47965975c309aca4473bd315",
+      "META-INF/jars/creative-api-1.14.4.jar": "3bfc41f7b8c780935af36cb3c9de32c9985c67bd1ae851d15d89b6f6e0e42dcc",
+      "META-INF/jars/creative-serializer-minecraft-1.14.4.jar": "ea6374c2f2728da066d26583086736f77025876443e0eddd22f4d66f66da54a0",
+      "META-INF/jars/error_prone_annotations-2.38.0.jar": "7328afc7593e127c118d5e7e98c9871d5f793d771ff1ed897f47d402ffa3e743",
+      "META-INF/jars/examination-api-1.3.0.jar": "a059115a97e4df97fb6b2cba5ae0f649ffd87c50b902f4e45f759cd6c3dd7299",
+      "META-INF/jars/examination-string-1.3.0.jar": "95babeb1abfe5fbc4de2810f3d0404cc87330a5957f398d9c5a353bd41ee1335",
+      "META-INF/jars/imageio-core-3.9.4.jar": "a6231a7c3d5c1ea444b7da7af5ef2fc12ca8f3ecc401c62fb856e3ec96c05daa",
+      "META-INF/jars/imageio-tga-3.9.4.jar": "453fa07bae980c14a6026d3569767d179fd4b306a8feb6c9d2aa9640e7ee3351",
+      "META-INF/jars/option-1.1.0.jar": "99976904b05c69e06170b641b54664877da3ae71cc7d218332d9fbc154e1d272",
+      "META-INF/jars/pack-schema-api-3.5.3-SNAPSHOT.jar": "2cee96c5d0b55d7cbfe0c774614e51c74d4e1367b520c36eda8d22d3ba1a764a"
+    },
+    "neoforge": {
+      "META-INF/jars/examination-api-1.3.0.jar": "d2a7c092f1ed9429994261895a53d57d7198b77b6effa816bee5b2c4b416856c",
+      "META-INF/jars/examination-string-1.3.0.jar": "b06a19ee7e28a07dcd3f86f51c21c454264c6c148048f967807ad014c3d57058"
+    }
+  },
+  "public_binaries_reproduced_byte_for_byte": true,
+  "public_jars": {
+    "fabric": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+    "neoforge": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+  },
+  "source_files": 416,
+  "source_sha256": "3f6b4f397e829fcf7608c8d04b2d98c87e75944fb0575922d518f08aa8a05087"
+}
