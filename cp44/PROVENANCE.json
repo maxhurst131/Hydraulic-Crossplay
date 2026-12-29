@@ -1,0 +1,126 @@
+{
+  "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
+  "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
+  "byte_identical_to_archived_pair": true,
+  "checkpoint": 44,
+  "dependencies": {
+    "compile": {
+      "architectury-loom": "1.17-SNAPSHOT",
+      "architectury-plugin": "3.5-SNAPSHOT",
+      "auto-service": "1.1.1",
+      "configurate": "4.2.0-GeyserMC-20251111.004649-11",
+      "configurate-core": "4.2.0-GeyserMC-20251111.004649-12",
+      "examination": "1.3.0",
+      "fabric-api": "0.162.0+26.3",
+      "fabric-loader": "0.19.5",
+      "geyser": "2.12.2-SNAPSHOT",
+      "indra": "4.1.0",
+      "mixin": "0.8.7",
+      "mixinextras": "0.5.5",
+      "neoforge-version": "26.3.0.77",
+      "pack-converter": "3.5.3-SNAPSHOT",
+      "shadow": "9.6.1"
+    },
+    "dependency_manifest": "tools/dependencies.json",
+    "dependency_manifest_sha256": "38aaec9b98a71689f20f90cd7bdc77459bd17165579fd24953baf9ba2bae485c",
+    "gradle": "9.7.1",
+    "java_edition": "26.3",
+    "jdk": "Temurin 25.0.5.1+2",
+    "optional_mod_files": {},
+    "pinned_mod_files": {
+      "fabric": [
+        "waystones-fabric-26.3-26.3.0.4.jar",
+        "shogi-fabric-26.3-26.3.0.3.jar",
+        "balm-fabric-26.3-26.3.0.4.jar",
+        "fabric-api-0.169.0+26.3.jar",
+        "Geyser-fabric.jar",
+        "advancednetherite-fabric-2.4.4-26.3.jar",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar",
+        "cc-tweaked-26.3-fabric-1.122.0.jar"
+      ],
+      "neoforge": [
+        "waystones-neoforge-26.3-26.3.0.4.jar",
+        "shogi-neoforge-26.3-26.3.0.3.jar",
+        "balm-neoforge-26.3-26.3.0.4.jar",
+        "Geyser-neoforge.jar",
+        "advancednetherite-neoforge-2.4.4-26.3.jar",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar",
+        "appliedenergistics2-26.3.3-alpha.jar",
+        "guideme-26.3.7-alpha.jar",
+        "cc-tweaked-26.3-forge-1.122.0.jar",
+        "StorageDrawers-neoforge-26.3.0.2.jar"
+      ]
+    },
+    "protocols": [
+      2168,
+      2169,
+      2193,
+      2225,
+      2259
+    ],
+    "runtime": {
+      "fabric_api": "0.169.0+26.3",
+      "fabric_loader": "0.20.1",
+      "geyser": "2.12.2-b1333",
+      "neoforge": "26.3.0.119"
+    }
+  },
+  "jar_origin": "Preserved original checkpoint JARs",
+  "origin": "Preserved checkpoint source archive",
+  "original_rebuild_sha256": {
+    "fabric": "30b8d4372756dfc9d355d2424cb640a501823d27c0506cb2e90189eb076e7598",
+    "neoforge": "6cd4104b4358bce04476f1a8978102137bb006b578da53485a251e824e27da51"
+  },
+  "public_git": {
+    "commit": "55209f67f8c8c57979e1b315f304eb91f009c4c8",
+    "name": "cp44",
+    "tag_object": "ecfa8ed41fbbbe81da420c67be06e68e9f24bdca",
+    "tree": "bd162eb5ef40523ebc8d2b3988be7d56d8957613"
+  },
+  "public_repack": {
+    "fabric": {
+      "canvas_count": 7,
+      "identical_classes": 2587,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "3ac9e91b85d6159beb26605f43a94ed3818dd4f460f11e92431ade881cfe220d",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "identical_classes": 1873,
+      "nested_libraries": 2,
+      "omissions": [
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "64821e67c4d66cab79d69f75f70dc423e6d027de7d5b648fb7d767edbf8f5192",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "publication_status_at_packaging": "audited local candidate, check release_url for current status",
+  "release_type": "prerelease",
+  "release_url": "https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp44",
+  "source_distribution_sha256": "86adb3d482e12a7f78c70e667ebf47be1fe8621870343ca97e84aaa0aa77261d",
+  "source_sha256": "813e42c0009eb9cea83143ca3a3f2e41af1e6bdb9fb0d5040750a6e2e46e88ba",
+  "tag": "cp44",
+  "tests": {
+    "headless": "Both loader builds were reproduced byte-for-byte. Historical tests completed 20 boots and 100 headless sessions across both loaders and covered AE2, Waystones, Re-Avaritia, Advanced Netherite and ComputerCraft.",
+    "java_smoke": 371,
+    "junit": 77,
+    "limitation": "The verified Naturalist menu here has 63 Java slots. Use CP45 for the changed 53-slot layout in Naturalist 2.1.1.",
+    "python": {
+      "integration": 6,
+      "tools": 26
+    },
+    "retail_bedrock": "untested",
+    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
+    "suites": 21
+  },
+  "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
+  "upstream_repository": "https://github.com/GeyserMC/Hydraulic"
+}
