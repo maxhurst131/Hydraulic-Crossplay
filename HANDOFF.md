@@ -2,6 +2,12 @@
 
 > **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
 
+## Startup study in progress
+
+This revision adds [instructions for simultaneous one-CPU tests](integration/PAIRED-STARTUP.md), the [measurement tool](integration/paired_probe.py) and [eight aggregate JFR profiles](integration/evidence/cp46-profiles.json). The [initial same-binary comparison](integration/evidence/cp46-fabric-control.json) measures ordinary variation. The same CP45 JAR ran on two separate one-CPU servers. Geyser became ready at 188.677 and 186.699 seconds cold, 153.110 and 154.725 seconds warm. All four runs passed. The original 32 functional boots and archived test counts below remain unchanged. These controls are additional runs.
+
+The new checks pass on all 24 saved large-pack serial probe logs and in eight parser tests. There are now 54 Python tests. The public launcher still needs an independent live rerun. The pair comparisons and performance decision remain open. This is a diagnostic revision with the same Hydraulic code and the same two tested loader JARs. No CP46 release tag has been issued.
+
 ## Where to resume
 
 * Start with the 26.3 candidate branch `recovery/cp46-candidate`. Keep `cp45` available. This backup has no CP46 release tag. `PROVENANCE.json` beside the distribution identifies the exact Git commit and files.
