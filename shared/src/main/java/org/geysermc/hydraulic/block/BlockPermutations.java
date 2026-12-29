@@ -25,6 +25,9 @@ import java.util.function.Function;
  * properties. Partition those tables separately and rejoin equal selectors.
  */
 final class BlockPermutations {
+    // Match upstream 62c1836 after factoring. A large Java state space can still
+    // fit comfortably in a small Bedrock table (e.g. multipart cable models).
+    static final int MAX_PERMUTATIONS = 1024;
     // Geyser geometry and material objects use identity equality. Compare every
     // field in their Bedrock definitions, including optional fields and flags.
     record Geometry(String identifier, Map<String, String> bones, String culling, String layer) {
@@ -55,6 +58,25 @@ final class BlockPermutations {
         if (terms.size() != sizes.size() || rows.putIfAbsent(terms, components) != null) {
             throw new IllegalArgumentException("Invalid block state row " + terms);
         }
+    }
+
+    static boolean fits(int rows) {
+        return rows >= 0 && rows <= MAX_PERMUTATIONS;
+    }
+
+    void applyDefault(CustomBlockComponents.Builder base, List<String> selectors) {
+        var defaults = rows.get(selectors);
+        if (defaults != null) apply(base, defaults);
+    }
+
+    /** Copy the component kinds written by factor(), never the family's names or item keys. */
+    static void apply(CustomBlockComponents.Builder base, CustomBlockComponents values) {
+        if (values.geometry() != null) base.geometry(values.geometry());
+        values.materialInstances().forEach(base::materialInstance);
+        if (values.transformation() != null) base.transformation(values.transformation());
+        if (values.selectionBox() != null) base.selectionBox(values.selectionBox());
+        if (!values.collisionBoxes().isEmpty()) base.collisionBoxes(values.collisionBoxes());
+        if (values.lightEmission() != null) base.lightEmission(values.lightEmission());
     }
 
     /** All non-texture state fields emitted by BlockPackModule.components. */

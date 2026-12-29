@@ -48,9 +48,11 @@ public class ImageUtil {
         int visible = 0;
         int semiTransparent = 0;
         boolean transparent = false;
+        int[] row = new int[image.getWidth()];
         for (int y = 0; y < image.getHeight(); y++) {
-            for (int x = 0; x < image.getWidth(); x++) {
-                int alpha = image.getRGB(x, y) >>> 24;
+            image.getRGB(0, y, row.length, 1, row, 0, row.length);
+            for (int argb : row) {
+                int alpha = argb >>> 24;
                 if (alpha == 0) {
                     transparent = true;
                     continue;

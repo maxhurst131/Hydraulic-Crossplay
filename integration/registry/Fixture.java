@@ -84,7 +84,10 @@ public final class Fixture extends TestHost {
     }
 
     private static void begin(MinecraftServer server, boolean matrix) throws Exception {
-        if (nextCodec == 0 && Boolean.getBoolean("hydraulic.integration.itemRegistration")) ItemRegistrationChecks.run();
+        if (nextCodec == 0 && Boolean.getBoolean("hydraulic.integration.itemRegistration")) {
+            ItemRegistrationChecks.run();
+            PermutationChecks.run();
+        }
         level = server.overworld();
         boolean interactive = Boolean.getBoolean("hydraulic.integration.interactive");
         if (interactive) {

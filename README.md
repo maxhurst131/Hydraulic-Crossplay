@@ -1,20 +1,22 @@
-# Hydraulic Crossplay CP45
+# Hydraulic Crossplay CP46 · candidate
 
-Hydraulic runs alongside Geyser on a modded Java server. It reads mod registries and assets, builds the Bedrock resource packs the client downloads on connection and translates selected interactions back to Java.
+> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
 
-**Naturalist inventory variants** · Minecraft Java 26.3 · JDK 25 · Geyser 2.12.2 build 1333
+Hydraulic runs alongside Geyser on a modded Minecraft Java server. It reads registries and mod assets, generates resource packs for connecting Bedrock clients and translates selected interactions into Java server actions.
 
-Accepts the exact 63-slot Naturalist 2.0.7 and 53-slot 2.1.1 elephant inventories and rejects unfamiliar layouts. Also fixes inconsistent controls when ComputerCraft shuts down during refresh.
+**Java Edition 26.3** · JDK 25 · Geyser 2.12.2 build 1333 · Fabric and NeoForge
 
-| Start here | Contents |
+This candidate brings over block, texture, command and entity improvements from GeyserMC/Hydraulic. It retains the earlier inventory adapters, including the two Naturalist elephant layouts. Some menus still use forms. Automated post-authentication sessions cover five protocols. Real client appearance, controls, authentication and large-pack memory use on devices need playtesting.
+
+| Where to look | What you will find |
 | --- | --- |
-| [Prerelease](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) | One server JAR per loader and the audited source snapshot |
-| [Setup](START-HERE.md) | Loader and optional mod versions |
-| [Release notes](RELEASE-NOTES.md) | Historical results and known limits |
-| [Handoff](HANDOFF.md) | Build and test commands, packaging and provenance |
-| [Menu profiles](MENU-PROFILES.md) | Extending recognized Java inventory layouts |
-| [Integration tests](integration/README.md) | Disposable server setup and headless test scope |
-
-**Test boundary.** The inventory was exercised with the harness. The elephant has no dedicated custom actor here. Texture and sound advisories remain. Some one-CPU warm starts were slower than CP44. Real Bedrock visuals and input remain unverified.
+| [CP45 downloads](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) | Verified fallback |
+| [Earlier releases](HISTORY.md) | CP36–45 downloads, test coverage and known limitations |
+| [Setup](START-HERE.md) | Matching loader, Geyser and mod versions |
+| [Release notes](RELEASE-NOTES.md) | Changes and limits |
+| [Integration ledger](UPSTREAM.md) | Every upstream commit reviewed through e4a518f |
+| [Measurements](integration/evidence/results.md) | Cold and warm starts, inventory scope and remaining packet budget |
+| [Handoff](HANDOFF.md) | Code paths, build, tests, recovery and next steps |
+| [Menu profiles](MENU-PROFILES.md) | Binding the slots of recognized Java inventories |
 
 This independent experimental fork derives from [GeyserMC/Hydraulic at `1ebc510`](https://github.com/GeyserMC/Hydraulic/commit/1ebc51063c67067803ce0e876bcd1db4bcb98a6b). The source is under the original [MIT license](LICENSE). See [third-party notices](THIRD-PARTY-NOTICES.txt) for packaged libraries.

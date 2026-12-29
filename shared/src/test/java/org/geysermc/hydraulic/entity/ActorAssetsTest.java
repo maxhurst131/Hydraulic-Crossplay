@@ -30,6 +30,82 @@ final class ActorAssetsTest {
         return ActorGeometry.read(parse(input), "geometry.hydraulic.test");
     }
 
+    public record Numbered(byte getVariant) {}
+    public record NumberedInt(int getVariant) {}
+    public record Label(String getVariant) {}
+    public static final class Broken {
+        public int getVariant() { throw new IllegalStateException("no default"); }
+    }
+
+    private static void skin(Path root, String name, int width) throws IOException {
+        var file = root.resolve("textures/entity/" + name + ".png");
+        Files.createDirectories(file.getParent());
+        var image = new java.awt.image.BufferedImage(width, 16, java.awt.image.BufferedImage.TYPE_INT_ARGB);
+        assertTrue(javax.imageio.ImageIO.write(image, "png", file.toFile()));
+    }
+
+    private static ActorVariants series(Path root, String name) throws IOException {
+        var assets = new ActorAssets();
+        assets.scan(root);
+        var geometry = model(MODEL);
+        return assets.variants(name, assets.skin(name, null, geometry), geometry);
+    }
+
+    @Test void numericVariantLookupIsServerSourcedAndBounded(@TempDir Path root) throws IOException {
+        for (int i = 1; i <= 10; i++) skin(root, "beetle_skin" + i, 32);
+        for (String other : new String[]{"beetle_eyes", "beetle_skin4.glow", "other/beetle_skin3", "4_beetle"}) {
+            skin(root, other, 32);
+        }
+        var skins = series(root, "beetle");
+        assertEquals(10, skins.skins().size());
+        assertEquals("textures/entity/beetle_skin10.png", skins.skins().get(9).name());
+        assertEquals(2, skins.index(new Numbered((byte) 3)));
+        assertEquals(9, skins.index(new NumberedInt(10)));
+        for (Object bad : java.util.List.of(new NumberedInt(Integer.MIN_VALUE), new Numbered((byte) 11),
+                new Label("3"), new Object(), new Broken())) assertEquals(0, skins.index(bad));
+        assertEquals(0, skins.index(null));
+        assertEquals(-1, ActorVariants.single(skins.skins().getFirst()).index(new NumberedInt(1)));
+    }
+
+    @Test void ambiguousIncompatibleAndLargeSeriesRemainSingle(@TempDir Path root) throws IOException {
+        skin(root, "0_roach", 32);
+        skin(root, "2_roach", 32);
+        assertEquals(1, series(root, "roach").skins().size());
+        skin(root, "1_roach", 16);
+        assertEquals(1, series(root, "roach").skins().size());
+        skin(root, "1_roach", 32);
+        assertEquals(2, series(root, "roach").index(new NumberedInt(2)));
+        skin(root, "01_roach", 32);
+        assertEquals(1, series(root, "roach").skins().size());
+        for (int i = 0; i <= ActorVariants.MAX_SKINS; i++) skin(root, "ant" + i, 32);
+        assertEquals(1, series(root, "ant").skins().size());
+        skin(root, "beetle", 32);
+        skin(root, "beetle1", 32);
+        skin(root, "beetle2", 32);
+        assertEquals(1, series(root, "beetle").skins().size());
+    }
+
+    @Test void babyGeometryRequiresCompatibleBonesAndTexture(@TempDir Path root) throws IOException {
+        Files.createDirectories(root.resolve("geo"));
+        var path = root.resolve("geo/beetle_baby.geo.json");
+        var adult = model(MODEL);
+        Files.writeString(path, MODEL);
+        var assets = new ActorAssets();
+        assets.scan(root);
+        assertNotNull(assets.baby("beetle", "demo", adult, Set.of("leg")));
+        assertNull(assets.baby("beetle", "demo", adult, Set.of("claw")));
+        Files.writeString(path, MODEL.replace("32", "16"));
+        assertNull(assets.baby("beetle", "demo", adult, Set.of("leg")));
+        skin(root, "beetle_baby", 16);
+        assets.scan(root);
+        var baby = assets.baby("beetle", "demo", adult, Set.of("leg"));
+        assertNotNull(baby.texture());
+        assertEquals(16, baby.geometry().width());
+        Files.writeString(root.resolve("geo/baby_beetle.geo.json"), MODEL);
+        assets.scan(root);
+        assertNull(assets.baby("beetle", "demo", adult, Set.of()));
+    }
+
     @Test void onlySupportedFieldsAndFacesRemain() {
         var geometry = model(MODEL);
         assertEquals(Set.of("base", "leg"), geometry.bones());

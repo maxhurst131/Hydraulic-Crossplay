@@ -103,6 +103,10 @@ final class CableModel {
                 var parts = CustomBlockComponents.builder().collisionBoxes(boxes).selectionBox(CableShape.selection(boxes)).build();
                 variants.add(new CustomBlockPermutation(parts, CableShape.condition(shape, compact)));
             }
+            if (!BlockPermutations.fits(variants.size())) {
+                logger.warn("Skipping dynamic cable overlay with {} permutations", variants.size());
+                return;
+            }
             var data = block.components(base.build()).permutations(variants).build();
             event.register(data);
             CableViews.register(data);

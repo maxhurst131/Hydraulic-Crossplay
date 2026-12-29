@@ -7,9 +7,11 @@ import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.protocol.game.ClientboundLevelChunkWithLightPacket;
 import net.minecraft.world.level.ChunkPos;
 import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
 import net.minecraft.world.level.chunk.LevelChunk;
+import net.minecraft.world.level.material.Fluids;
 import org.cloudburstmc.protocol.bedrock.packet.LevelChunkPacket;
 import org.geysermc.geyser.translator.protocol.java.level.JavaLevelChunkWithLightTranslator;
 import org.geysermc.hydraulic.protocol.GeyserCodecs;
@@ -38,6 +40,10 @@ final class ChunkChecks {
             }
         }
         if (states.isEmpty()) return;
+        // Count the two independent sources so tests cannot silently stop exercising either.
+        long flagOnly = states.stream().filter(s -> flagged(s) && s.getFluidState().isEmpty()).count();
+        long fluidOnly = states.stream().filter(s -> !flagged(s) && waterlogged(s)).count();
+        log("Water overlays · " + session.protocolVersion() + " · flag only " + flagOnly + " · fluid only " + fluidOnly);
         int count = 0, wet = 0;
         // Include a singleton and a local palette in addition to the densely
         // populated sections. Prefer a waterlogged singleton when available.
@@ -70,6 +76,13 @@ final class ChunkChecks {
     }
 
     private static boolean waterlogged(BlockState state) {
+        if (state.getBlock() instanceof LiquidBlock) return false;
+        // A source block in the fluid layer is water even on mods with a custom state property.
+        if (state.getFluidState().getType() == Fluids.WATER) return true;
+        return flagged(state) && state.getFluidState().isEmpty();
+    }
+
+    private static boolean flagged(BlockState state) {
         return state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED);
     }
 

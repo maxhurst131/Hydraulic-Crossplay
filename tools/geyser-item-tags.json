@@ -1,0 +1,61 @@
+{
+  "26.3": {
+    "build": "2.12.2-b1333",
+    "commit": "52e8a8ae5e476e8bd41b16c7b961c8e005c774ea",
+    "sha256": {
+      "fabric": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+      "neoforge": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd"
+    },
+    "tables": {
+      "26_30": {
+        "sha256": "21180ced8cd83fddb841b986b5fa71dc4c7cf4cb8a0f609477e32966f0f27158",
+        "groups": 76,
+        "entries": 1140
+      }
+    },
+    "protocol_map": {
+      "2168": "26_30",
+      "2169": "26_30",
+      "2193": "26_30",
+      "2225": "26_30",
+      "2259": "26_30"
+    }
+  },
+  "26.4": {
+    "build": "2.13.0-b1359",
+    "commit": "1e292fe20d4a38bf5230cb49df1ebfa85af50a12",
+    "sha256": {
+      "fabric": "4aae5e6144c041304f61278b2707bedce689a567e729fba1b3b3f298048d2b60",
+      "neoforge": "b54708d5e25d385d65d3e59662a1ea12b16a7bb7f46346e3519244817067ef98"
+    },
+    "tables": {
+      "26_40": {
+        "sha256": "730de1027d59d0f659809299bdcdfeda4db27d290fd897c1aef2c28e17f423e5",
+        "groups": 77,
+        "entries": 1140
+      },
+      "26_50": {
+        "sha256": "bfeb1a84598113fb61ebb48c0fec67a8b901580e074992cc581c62d6d54ecd1c",
+        "groups": 77,
+        "entries": 1196
+      },
+      "26_60": {
+        "sha256": "bfeb1a84598113fb61ebb48c0fec67a8b901580e074992cc581c62d6d54ecd1c",
+        "groups": 77,
+        "entries": 1196
+      },
+      "26_70": {
+        "sha256": "43d6fd96e940e5c9ee8785b81a2adee9d8cdaac97e7d1d76c00310ac28a32d2a",
+        "groups": 79,
+        "entries": 1207
+      }
+    },
+    "protocol_map": {
+      "2168": "26_40",
+      "2169": "26_40",
+      "2193": "26_50",
+      "2225": "26_60",
+      "2259": "26_70"
+    }
+  }
+}

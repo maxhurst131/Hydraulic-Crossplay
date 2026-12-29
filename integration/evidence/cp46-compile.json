@@ -1,0 +1,114 @@
+{
+  "geyser_compile_snapshot": "2.12.2-b1351",
+  "geyser_test_runtime": "2.12.2-b1333",
+  "modules": [
+    {
+      "artifact": "api",
+      "file": "api-2.12.2-SNAPSHOT.jar",
+      "group": "org.geysermc.geyser",
+      "sha256": "5505f7628f5e811a390e69037c9dd1a74c32702a095f8cd92c1b8becd4d415ac",
+      "version": "2.12.2-SNAPSHOT"
+    },
+    {
+      "artifact": "common",
+      "file": "common-2.12.2-SNAPSHOT.jar",
+      "group": "org.geysermc.geyser",
+      "sha256": "bf65c409fe0b1c555ca18234aabc85d6887a25139bb3d3cce8d88c9d131cb46b",
+      "version": "2.12.2-SNAPSHOT"
+    },
+    {
+      "artifact": "core",
+      "build": "1351",
+      "commit": "58c6313e8fab39991e7463d28e5182e7f98a64c4",
+      "file": "core-2.12.2-SNAPSHOT.jar",
+      "group": "org.geysermc.geyser",
+      "sha256": "1e06cc08950ced8dfcef0eb4fca9b49af08a858daf02de1d5765cbc02b30b6d1",
+      "version": "2.12.2-SNAPSHOT"
+    },
+    {
+      "artifact": "fabric",
+      "file": "fabric-2.12.2-SNAPSHOT.jar",
+      "group": "org.geysermc.geyser",
+      "sha256": "82789bbc2c3fa5827a160813a965ca13868b596eaad11e073d299e2b01beca6f",
+      "version": "2.12.2-SNAPSHOT"
+    },
+    {
+      "artifact": "mod",
+      "file": "mod-2.12.2-SNAPSHOT-dev.jar",
+      "group": "org.geysermc.geyser",
+      "sha256": "dcf8b31b89ef1f6e51c4c2e69da4ec7dbfcf8fe71d9de09e2d20c84b6817fe24",
+      "version": "2.12.2-SNAPSHOT"
+    },
+    {
+      "artifact": "neoforge",
+      "file": "neoforge-2.12.2-SNAPSHOT.jar",
+      "group": "org.geysermc.geyser",
+      "sha256": "b8252bead511930e0e1382a4d49da26fba051edc058d224cbdb63c1a669af99a",
+      "version": "2.12.2-SNAPSHOT"
+    },
+    {
+      "artifact": "converter",
+      "file": "converter-3.5.3-SNAPSHOT.jar",
+      "group": "org.geysermc.pack",
+      "sha256": "55bdf56f264ffd71bf62a11869a311a0f6326544693628ceda69d7703deeb2f3",
+      "version": "3.5.3-SNAPSHOT"
+    },
+    {
+      "artifact": "pack-schema-api",
+      "file": "pack-schema-api-3.5.3-SNAPSHOT.jar",
+      "group": "org.geysermc.pack",
+      "sha256": "06e49855a4de994e16f7c3517b522b0f60b82528f0a0aee98fe0bd1ccd5fb650",
+      "version": "3.5.3-SNAPSHOT"
+    },
+    {
+      "artifact": "bedrock-codec",
+      "file": "bedrock-codec-3.0.0.Beta15-20261129.211426-8.jar",
+      "group": "org.cloudburstmc.protocol",
+      "sha256": "860b80b35ff42917d3a2ff518d07f2de2ece23c71a85782d6b4a9caadbdb4604",
+      "version": "3.0.0.Beta15-20261129.211426-8"
+    },
+    {
+      "artifact": "bedrock-connection",
+      "file": "bedrock-connection-3.0.0.Beta15-20261129.211426-8.jar",
+      "group": "org.cloudburstmc.protocol",
+      "sha256": "e5db1e84874d8f4ab5ec1a5c012298e8890c7584227be721d1175a0134084bed",
+      "version": "3.0.0.Beta15-20261129.211426-8"
+    },
+    {
+      "artifact": "common",
+      "file": "common-3.0.0.Beta15-20261129.211426-8.jar",
+      "group": "org.cloudburstmc.protocol",
+      "sha256": "57a568bae5c70611185d895737185660711234b5e481dcfd9f922a05044ed82f",
+      "version": "3.0.0.Beta15-20261129.211426-8"
+    },
+    {
+      "artifact": "protocol",
+      "file": "protocol-26.3-4.jar",
+      "group": "org.geysermc.mcprotocollib",
+      "sha256": "aac3344ae89b14d1dca961ff462532c4b75a7da42a4c73c470535e7c17a97874",
+      "version": "26.3-4"
+    },
+    {
+      "artifact": "text-serializer-nbt",
+      "file": "text-serializer-nbt-0.2.1.jar",
+      "group": "org.geysermc.mcprotocollib",
+      "sha256": "0f0c1fcb3587ab767408fe642fcace12ef321b278ebcab2d685aeb553f282c64",
+      "version": "0.2.1"
+    },
+    {
+      "artifact": "architectury-plugin.gradle.plugin",
+      "file": "architectury-plugin.gradle.plugin-3.5-SNAPSHOT.jar",
+      "group": "architectury-plugin",
+      "sha256": "ef8e3ffd02ab78b9a35503ebe3b8a92ff7a0ec47ad191a1f9d28409ba7bcc978",
+      "version": "3.5-SNAPSHOT"
+    },
+    {
+      "artifact": "architectury-loom",
+      "file": "architectury-loom-1.17.495.jar",
+      "group": "dev.architectury",
+      "sha256": "81da6cb90ee4943556e6b0ac0416ab523e231d763ec018b3c00d309d4b076b16",
+      "version": "1.17.495"
+    }
+  ],
+  "scope": "Selected modules in the clean offline compile cache. This inventory is not a transitive dependency lock. The runtime test JARs are listed separately."
+}

@@ -12,6 +12,15 @@ import java.util.List;
 import static org.junit.jupiter.api.Assertions.*;
 
 class BlockPermutationsTest {
+    @Test
+    void capIsAppliedToFinalBedrockRows() {
+        assertTrue(BlockPermutations.fits(0));
+        assertTrue(BlockPermutations.fits(728));
+        assertTrue(BlockPermutations.fits(1024));
+        assertFalse(BlockPermutations.fits(1025));
+        assertFalse(BlockPermutations.fits(Integer.MAX_VALUE));
+    }
+
     // Deliberately collide so only equality, never just a hash, can authorize a merge.
     private static CustomBlockComponents fields() {
         return (CustomBlockComponents) Proxy.newProxyInstance(CustomBlockComponents.class.getClassLoader(),

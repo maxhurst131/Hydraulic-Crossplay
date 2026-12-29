@@ -318,11 +318,22 @@ final class ComputerChecks {
             waiting = 0;
             return false;
         }
+        // The fixture's player is never inserted into the world player list. Real players
+        // run this tick in their inventory, keeping an equipped CC computer registered.
+        if (device.hand != null) {
+            var stack = player.getItemInHand(device.hand);
+            check(stack.getItem() == item("computercraft:" + device.name).getItem(), "pocket identity");
+            check(bridge() != null && player.containerMenu.stillValid(player), "pocket menu validity");
+            var slot = device.hand == InteractionHand.MAIN_HAND
+                    ? net.minecraft.world.entity.EquipmentSlot.MAINHAND : net.minecraft.world.entity.EquipmentSlot.OFFHAND;
+            stack.inventoryTick(level, player, slot);
+        }
         tickMenu();
         check(bridge() != null, "computer menu stayed open · " + device + " · " + stage);
         if (++waiting > 320) throw new AssertionError("CC timed out in " + device + " · " + stage + " · " + form);
         if (form == null || waiting % 4 != 0) return false;
         click("Refresh");
+        check(form != null, "refresh reply · " + device + " · " + stage + " · " + waiting);
         String text = json().get("content").getAsString();
         boolean powered = button("Power options") >= 0;
         check((button("Turn on") >= 0) != powered, "one computer power state per refresh");

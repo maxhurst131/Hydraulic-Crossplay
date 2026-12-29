@@ -11,7 +11,7 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent
 
 
-def compile_fixture(loader, server, registry=False):
+def compile_fixture(loader, server, registry=False, probe=False):
     libraries = server / "libraries"
     mods = server / "mods"
     if not libraries.is_dir() or not mods.is_dir():
@@ -38,17 +38,21 @@ def compile_fixture(loader, server, registry=False):
                     jars.append(nested)
         jars.extend(sorted(libraries.rglob("*.jar")))
         env = dict(os.environ, QA_REGISTRY="1" if registry else "0", QA_AE2="1" if ae2 else "0", QA_CLASSPATH=os.pathsep.join(map(str, dict.fromkeys(jars))))
+        env["QA_PROBE"] = "1" if probe else "0"
         subprocess.run(["bash", "build.sh", loader], cwd=ROOT, env=env, check=True)
-    print(ROOT / "build" / (f"registry-{loader}" if registry else loader) / "hydraulic-qa.jar")
+    mode = "probe-" if probe else "registry-" if registry else ""
+    print(ROOT / "build" / (mode + loader) / "hydraulic-qa.jar")
 
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("loader", choices=["fabric", "neoforge"])
     parser.add_argument("server", type=Path)
-    parser.add_argument("--registry", action="store_true", help="Use the mod-independent registry and wire tests")
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument("--registry", action="store_true", help="Use the mod-independent registry and wire tests")
+    modes.add_argument("--probe", action="store_true", help="Compare six startup frames independently of Hydraulic APIs")
     args = parser.parse_args()
     try:
-        compile_fixture(args.loader, args.server.resolve(), args.registry)
+        compile_fixture(args.loader, args.server.resolve(), args.registry, args.probe)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"QA build failed · {error}\n")

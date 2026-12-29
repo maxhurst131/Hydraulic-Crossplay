@@ -1,0 +1,432 @@
+{
+  "accounting": "Per-phase execution samples and whole-process GC pause time. Inclusive columns can overlap. Never add samples to wall times. The independent profile run is not part of the primary matched times.",
+  "loader": "fabric",
+  "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+  "runs": {
+    "candidate": {
+      "boots": {
+        "cold": {
+          "breakdown": {
+            "actors": 10,
+            "commands": 0,
+            "convert": 730,
+            "culling": 0,
+            "customItems": 44,
+            "decodeBlocks": 638,
+            "dedup": 190,
+            "definitions": 357,
+            "flipbook": 1,
+            "icon": 164,
+            "index": 0,
+            "interactable": 0,
+            "items": 94,
+            "materialLookup": 17,
+            "models": 85,
+            "registries": 1135,
+            "rest": 270,
+            "setup": 1426,
+            "transforms": 195,
+            "variants": 5,
+            "water": 1,
+            "wholeProcessGcPauseNs": 33433285507
+          },
+          "components": {
+            "components": 0,
+            "custom_items": 0,
+            "definition": 169,
+            "early_components": 116,
+            "early_families": 194,
+            "families": 0,
+            "lookup399": 165,
+            "overrides": 168,
+            "palette": 638,
+            "plans": 357,
+            "prepare": 1426,
+            "registry": 1135,
+            "report_sizes": 66
+          },
+          "cost": {
+            "cpu_system_s": 26.552,
+            "cpu_throttled_s": 0.0,
+            "cpu_user_s": 278.606,
+            "wall_s": 311.563
+          },
+          "launch": {
+            "assertions": 1175,
+            "conversion_wait_ms": 0,
+            "cpus": 1,
+            "done_s": 307.779,
+            "existing_server_diagnostics": {},
+            "first_tick_s": 287.59,
+            "geyser_ready_s": 287.229,
+            "java_ready_s": 228.926,
+            "java_to_first_tick_s": 58.664,
+            "max_reported_lag_ms": 58114,
+            "overload_warnings": 1,
+            "pack_set_digest": "da7570b6166d45b0f0cfa34dba16116b915b0c68ed1c61e89f18d3d108299152",
+            "prepare_definitions_ms": 12681,
+            "prepared_definitions": 743,
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 0,
+            "six_frame_bytes": {
+              "2168": 9596558,
+              "2169": 9596558,
+              "2193": 9676927,
+              "2225": 9677046,
+              "2259": 9696581
+            },
+            "smallest_margin_bytes": 789179,
+            "startgame_payload_bytes": {
+              "2168": 6165663,
+              "2169": 6165663,
+              "2193": 6238522,
+              "2225": 6238523,
+              "2259": 6254147
+            },
+            "status": "passed"
+          },
+          "preparation": {
+            "blocks": 304,
+            "conversion": 730,
+            "geometry_id": 17,
+            "icons": 162,
+            "model": 103,
+            "plans": 357,
+            "prepare": 1426,
+            "preprocess": 609,
+            "registry": 1135,
+            "variant": 38
+          },
+          "samples": {
+            "blockPalette": 638,
+            "customItems": 0,
+            "prepare": 1426,
+            "registry": 1135,
+            "vanillaCall": 214,
+            "vanillaCopy": 0,
+            "vanillaZipRead": 214,
+            "worker": 730
+          }
+        },
+        "warm": {
+          "breakdown": {
+            "actors": 4,
+            "commands": 0,
+            "convert": 0,
+            "culling": 0,
+            "customItems": 47,
+            "decodeBlocks": 725,
+            "dedup": 227,
+            "definitions": 394,
+            "flipbook": 0,
+            "icon": 193,
+            "index": 3,
+            "interactable": 1,
+            "items": 80,
+            "materialLookup": 13,
+            "models": 54,
+            "registries": 1066,
+            "rest": 194,
+            "setup": 1191,
+            "transforms": 236,
+            "variants": 4,
+            "water": 1,
+            "wholeProcessGcPauseNs": 27757880839
+          },
+          "components": {
+            "components": 0,
+            "custom_items": 5,
+            "definition": 73,
+            "early_components": 109,
+            "early_families": 237,
+            "families": 0,
+            "lookup399": 144,
+            "overrides": 72,
+            "palette": 725,
+            "plans": 394,
+            "prepare": 1191,
+            "registry": 1066,
+            "report_sizes": 38
+          },
+          "cost": {
+            "cpu_system_s": 20.235,
+            "cpu_throttled_s": 0.0,
+            "cpu_user_s": 228.624,
+            "wall_s": 256.876
+          },
+          "launch": {
+            "assertions": 1175,
+            "cpus": 1,
+            "done_s": 253.013,
+            "existing_server_diagnostics": {},
+            "first_tick_s": 234.563,
+            "geyser_ready_s": 234.169,
+            "java_ready_s": 184.281,
+            "java_to_first_tick_s": 50.282,
+            "max_reported_lag_ms": 49891,
+            "overload_warnings": 1,
+            "pack_set_digest": "da7570b6166d45b0f0cfa34dba16116b915b0c68ed1c61e89f18d3d108299152",
+            "prepare_definitions_ms": 14536,
+            "prepared_definitions": 743,
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 28,
+            "six_frame_bytes": {
+              "2168": 9596558,
+              "2169": 9596558,
+              "2193": 9676927,
+              "2225": 9677046,
+              "2259": 9696581
+            },
+            "smallest_margin_bytes": 789179,
+            "startgame_payload_bytes": {
+              "2168": 6165663,
+              "2169": 6165663,
+              "2193": 6238522,
+              "2225": 6238523,
+              "2259": 6254147
+            },
+            "status": "passed"
+          },
+          "preparation": {
+            "blocks": 226,
+            "conversion": 0,
+            "geometry_id": 19,
+            "icons": 192,
+            "model": 97,
+            "plans": 394,
+            "prepare": 1191,
+            "preprocess": 594,
+            "registry": 1066,
+            "variant": 44
+          },
+          "samples": {
+            "blockPalette": 725,
+            "customItems": 5,
+            "prepare": 1191,
+            "registry": 1066,
+            "vanillaCall": 0,
+            "vanillaCopy": 0,
+            "vanillaZipRead": 0,
+            "worker": 0
+          }
+        }
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+    },
+    "cp45": {
+      "boots": {
+        "cold": {
+          "breakdown": {
+            "actors": 7,
+            "commands": 0,
+            "convert": 728,
+            "culling": 0,
+            "customItems": 36,
+            "decodeBlocks": 517,
+            "dedup": 161,
+            "definitions": 299,
+            "flipbook": 0,
+            "icon": 139,
+            "index": 0,
+            "interactable": 0,
+            "items": 66,
+            "materialLookup": 13,
+            "models": 88,
+            "registries": 921,
+            "rest": 267,
+            "setup": 1184,
+            "transforms": 163,
+            "variants": 6,
+            "water": 0,
+            "wholeProcessGcPauseNs": 32668185969
+          },
+          "components": {
+            "components": 0,
+            "custom_items": 2,
+            "definition": 128,
+            "early_components": 100,
+            "early_families": 171,
+            "families": 0,
+            "lookup399": 124,
+            "overrides": 128,
+            "palette": 517,
+            "plans": 299,
+            "prepare": 1184,
+            "registry": 921,
+            "report_sizes": 47
+          },
+          "cost": {
+            "cpu_system_s": 23.763,
+            "cpu_throttled_s": 0.0,
+            "cpu_user_s": 243.638,
+            "wall_s": 272.836
+          },
+          "launch": {
+            "assertions": 1175,
+            "conversion_wait_ms": 0,
+            "cpus": 1,
+            "done_s": 268.838,
+            "existing_server_diagnostics": {},
+            "first_tick_s": 247.764,
+            "geyser_ready_s": 247.517,
+            "java_ready_s": 199.97,
+            "java_to_first_tick_s": 47.794,
+            "max_reported_lag_ms": 47148,
+            "overload_warnings": 1,
+            "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+            "prepare_definitions_ms": 10807,
+            "prepared_definitions": 743,
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 0,
+            "six_frame_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            },
+            "smallest_margin_bytes": 795101,
+            "startgame_payload_bytes": {
+              "2168": 6165591,
+              "2169": 6165591,
+              "2193": 6238450,
+              "2225": 6238451,
+              "2259": 6254075
+            },
+            "status": "passed"
+          },
+          "preparation": {
+            "blocks": 235,
+            "conversion": 728,
+            "geometry_id": 19,
+            "icons": 139,
+            "model": 67,
+            "plans": 299,
+            "prepare": 1184,
+            "preprocess": 519,
+            "registry": 921,
+            "variant": 23
+          },
+          "samples": {
+            "blockPalette": 517,
+            "customItems": 2,
+            "prepare": 1184,
+            "registry": 921,
+            "vanillaCall": 235,
+            "vanillaCopy": 0,
+            "vanillaZipRead": 235,
+            "worker": 728
+          }
+        },
+        "warm": {
+          "breakdown": {
+            "actors": 4,
+            "commands": 0,
+            "convert": 0,
+            "culling": 0,
+            "customItems": 22,
+            "decodeBlocks": 628,
+            "dedup": 155,
+            "definitions": 312,
+            "flipbook": 0,
+            "icon": 128,
+            "index": 0,
+            "interactable": 0,
+            "items": 53,
+            "materialLookup": 10,
+            "models": 55,
+            "registries": 995,
+            "rest": 207,
+            "setup": 1056,
+            "transforms": 136,
+            "variants": 4,
+            "water": 0,
+            "wholeProcessGcPauseNs": 24333743765
+          },
+          "components": {
+            "components": 0,
+            "custom_items": 0,
+            "definition": 103,
+            "early_components": 102,
+            "early_families": 165,
+            "families": 0,
+            "lookup399": 132,
+            "overrides": 101,
+            "palette": 628,
+            "plans": 312,
+            "prepare": 1056,
+            "registry": 995,
+            "report_sizes": 25
+          },
+          "cost": {
+            "cpu_system_s": 18.504,
+            "cpu_throttled_s": 0.0,
+            "cpu_user_s": 209.337,
+            "wall_s": 237.453
+          },
+          "launch": {
+            "assertions": 1175,
+            "cpus": 1,
+            "done_s": 233.256,
+            "existing_server_diagnostics": {},
+            "first_tick_s": 213.803,
+            "geyser_ready_s": 213.572,
+            "java_ready_s": 169.268,
+            "java_to_first_tick_s": 44.535,
+            "max_reported_lag_ms": 44181,
+            "overload_warnings": 1,
+            "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+            "prepare_definitions_ms": 10976,
+            "prepared_definitions": 743,
+            "registered_blocks": 750,
+            "registered_items": 4372,
+            "reused_packs": 28,
+            "six_frame_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            },
+            "smallest_margin_bytes": 795101,
+            "startgame_payload_bytes": {
+              "2168": 6165591,
+              "2169": 6165591,
+              "2193": 6238450,
+              "2225": 6238451,
+              "2259": 6254075
+            },
+            "status": "passed"
+          },
+          "preparation": {
+            "blocks": 280,
+            "conversion": 0,
+            "geometry_id": 9,
+            "icons": 128,
+            "model": 107,
+            "plans": 312,
+            "prepare": 1056,
+            "preprocess": 516,
+            "registry": 995,
+            "variant": 54
+          },
+          "samples": {
+            "blockPalette": 628,
+            "customItems": 0,
+            "prepare": 1056,
+            "registry": 995,
+            "vanillaCall": 0,
+            "vanillaCopy": 0,
+            "vanillaZipRead": 0,
+            "worker": 0
+          }
+        }
+      },
+      "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+    }
+  },
+  "settings": "JDK 25 profile, stack depth 112, max file 180M, one reported processor, no concurrent lab"
+}

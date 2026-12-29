@@ -20,6 +20,18 @@ import java.util.Map;
 import static org.junit.jupiter.api.Assertions.*;
 
 final class ItemIconRendererTest {
+    @Test
+    void overlayKeepsFaintColorAndComposesStraightAlpha() {
+        assertEquals(0x013581fa, ItemIconRenderer.over(0x013581fa, 0));
+        assertEquals(0x7f112233, ItemIconRenderer.over(0x00000000, 0x7f112233));
+        assertEquals(0xff80007f, ItemIconRenderer.over(0x80ff0000, 0xff0000ff));
+        assertEquals(0xc0aa0055, ItemIconRenderer.over(0x80ff0000, 0x800000ff));
+        var layer = new BufferedImage(1, 1, BufferedImage.TYPE_INT_ARGB);
+        layer.setRGB(0, 0, 0x013581fa);
+        var icon = ItemIconRenderer.overlay(List.of(layer));
+        assertEquals(0x013581fa, icon.getRGB(15, 15));
+    }
+
     private static final Key RED = Key.key("alpha:block/red");
     private static final Key BLUE = Key.key("beta:item/blue");
     private static final Key MODEL = Key.key("test:object");

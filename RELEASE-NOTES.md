@@ -1,30 +1,24 @@
-# Hydraulic Crossplay CP45 · Naturalist inventory variants
+# CP46 · Block safety and entity variants · candidate
 
-Experimental server-side build for Minecraft Java 26.3, JDK 25 and Geyser 2.12.2 build 1333. This is an independent fork of [GeyserMC/Hydraulic](https://github.com/GeyserMC/Hydraulic).
+> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
 
-Accepts the exact 63-slot Naturalist 2.0.7 and 53-slot 2.1.1 elephant inventories and rejects unfamiliar layouts. Also fixes inconsistent controls when ComputerCraft shuts down during refresh.
+Minecraft Java 26.3 · Java 25 · Geyser 2.12.2 build 1333 · Fabric Loader 0.20.1 with Fabric API 0.169.0+26.3 or NeoForge 26.3.0.119. Choose one loader. This snapshot is experimental.
 
-## Choose one JAR
+## What's new
 
-| Deployment | File |
-| --- | --- |
-| Fabric Loader 0.20.1, Fabric API 0.169.0+26.3 and Geyser-Fabric | `Hydraulic-45-fabric.jar` |
-| NeoForge 26.3.0.119 and Geyser-NeoForge | `Hydraulic-45-neoforge.jar` |
-
-Use a fresh test server, keep ordinary authentication and back up any existing installation. Do not load the integration fixture on a play server. The source attachment contains the build instructions, dependency manifest, tests and credits.
+* Bound the generated block permutations. Split oversized families, factor repeated states and use default visuals for a single remaining overflow. Preserve Java state keys. Correct water overlays, glass and leaves culling, per-frame animation timing and alpha blending for icons.
+* Resolve numeric skin variants on supported server entities at spawn. Add guarded baby-model and texture handling. Present unknown modded command arguments as strings to Bedrock while Java keeps the real parser and permissions.
+* Detect block interactions from class files for the optional Geyser interaction hint. Build 1333 lacks that setter. Detection has unit coverage and the hint remains inactive on this line.
+* Verify the Geyser JAR and bundled item-tag resource hashes. Keep 26.4 build 1359 on its own line. See [the integration ledger](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/recovery/cp46-candidate/UPSTREAM.md) for all 32 upstream decisions.
 
 ## Verification
 
-Both loader binaries reproduced byte-for-byte from the archived source. The offline rebuild passed 82 JUnit tests in 21 suites, 371 Java smoke checks and 39 Python tests. The comparison used the two original checkpoint binaries as references.
+Both loaders built. 99 Java unit tests, 371 additional checks and 46 Python tests passed. 32 functional boots passed with 160 scripted post-authentication sessions across protocols 2168, 2169, 2193, 2225 and 2259. This covers both elephant layouts, ComputerCraft cable and printer inputs, Advanced Netherite, Waystones, Re-Avaritia and NeoForge AE2 storage and crafting. The 28- and 32-pack runs passed cold and warm on one CPU. The largest startup batch left 690,119 bytes under the existing limit. Both are larger than CP45.
 
-The archived original completed 46 boots and 230 headless sessions. Those include cold and warm 28-, 30- and 32-pack runs and 20 extra boots rotating the main interaction protocol on both loaders. The largest measured 2.1.1 batch was 9,790,931 bytes, leaving 694,829 bytes.
+## Limits
 
-## Known limitations
+* No retail Bedrock client has validated visuals, input or end-to-end authentication. Some modded screens still use forms. Native smithing pickup was tested with a prepared Geyser mirror. Table opening was checked separately. The new UI engine and Tinkers are outside this build.
+* The first matched large Fabric cold and warm samples were slower than CP45. Timing varied with load. Check the [comparison tables](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/recovery/cp46-candidate/integration/evidence/results.md) before changing packs. The stock 26.3 control failed the first small-fixture NBT decode on both loaders.
+* Existing texture and sound advisories remain. Naturalist has an unrelated fishing loot data error on NeoForge. Check glass, leaves, animation, spawn eggs, baby actors and menu inputs on a device. A server numeric variant alone cannot reproduce arbitrary client renderer code.
 
-* The inventory was exercised with the harness. The elephant has no dedicated custom actor here. Texture and sound advisories remain. Some one-CPU warm starts were slower than CP44.
-* Recorded sessions use in-process Bedrock protocol peers after authentication. Retail rendering, account login, touch, controller input and mouse behavior remain unverified.
-* General compatibility with arbitrary modpacks is unproven. Custom entities may use stand-ins. Menus can be unavailable, limited or implemented with legacy forms.
-* The attached public JARs are distribution repacks. Every class, including nested classes, matches its archived build. They include third-party notices and omit design and contributor metadata. Seven optional converter fallback sheets use transparent canvases. Vanilla particle overrides relying on a prefilled sheet may have missing fallback pixels. Original and public hashes differ.
-* Historic server counts refer to the archived build. Reproducing the same binary requires the same resolved snapshot dependencies. Check the public files with `SHA256SUMS.txt`.
-
-The MIT license and upstream GeyserMC attribution are retained. Minecraft, Geyser, mod installations, their generated packs and test worlds are supplied separately by the operator.
+Independent fork of GeyserMC/Hydraulic under its original MIT license. See the included license and third-party notices. Install only the matching Hydraulic JAR and the required third-party downloads from their respective projects.

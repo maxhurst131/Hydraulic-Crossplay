@@ -69,7 +69,7 @@ final class TerrainBindings {
                 pack.addExtraFile(image.data().toByteArray(), value.path() + ".png");
                 pack.addBlockTexture(value.id(), value.path());
                 AnimationMeta animation = image.hasMetadata() ? image.meta().meta(AnimationMeta.class) : null;
-                if (animation != null) pack.addFlipbookTexture(value.id(), value.path(), animation.frameTime());
+                if (animation != null) FlipbookTiming.write(pack, value.id(), value.path(), animation);
             } catch (IOException e) {
                 throw new java.io.UncheckedIOException("Unable to write " + image.key(), e);
             }

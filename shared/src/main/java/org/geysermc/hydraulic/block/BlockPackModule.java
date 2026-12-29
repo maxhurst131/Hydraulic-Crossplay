@@ -1,11 +1,11 @@
 package org.geysermc.hydraulic.block;
 
 import com.google.auto.service.AutoService;
-import com.google.gson.JsonObject;
 import net.kyori.adventure.key.Key;
 import net.minecraft.commands.arguments.blocks.BlockStateParser;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.DefaultedRegistry;
+import net.minecraft.core.Direction;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.level.block.Block;
@@ -13,6 +13,7 @@ import net.minecraft.world.level.block.LeavesBlock;
 import net.minecraft.world.level.block.LiquidBlock;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.state.properties.BlockStateProperties;
+import net.minecraft.world.level.material.Fluids;
 import net.minecraft.world.phys.AABB;
 import net.minecraft.world.phys.shapes.VoxelShape;
 import org.geysermc.geyser.api.block.custom.CustomBlockData;
@@ -59,6 +60,7 @@ import java.util.List;
 import java.util.Map;
 import java.util.Set;
 import java.util.function.Consumer;
+import java.util.function.Function;
 
 @AutoService(PackModule.class)
 public class BlockPackModule extends PackModule<BlockPackModule> {
@@ -73,10 +75,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
     private final Set<String> emptyModels = new HashSet<>();
     private final Set<String> bakedModels = new HashSet<>();
     private final Map<String, String> renderMethods = new HashMap<>();
-    // Culling rule identifier -> culling rules
-    private final Map<String, CullingRule> cullingRules = new HashMap<>();
-    // Geometry -> culling rule identifier
-    private final Map<Key, String> geometryCulling = new HashMap<>();
+    private final CullingRules cullingRules = new CullingRules();
     private final TerrainBindings bindings = new TerrainBindings();
     private final CableModel cables = new CableModel();
     private final WaystoneRunes runes = new WaystoneRunes();
@@ -118,6 +117,8 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
         // This also covers dependencies where the parent model comes from another mod.
         Map<Key, Model> stitchedModels = new HashMap<>();
         var packLog = new PackLogListener(context.logger());
+        Function<Model, Model> stitch = model -> stitchedModels.computeIfAbsent(model.key(),
+                ignored -> new ModelStitcher(context.modelProvider(), model, packLog).stitch());
 
         // Check for empty models and pick each block's render method
         List<Block> blocks = context.registryValues(BuiltInRegistries.BLOCK);
@@ -150,8 +151,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
                 Key key = model.key();
                 stateModels.put(state, model);
 
-                Model stitchedModel = stitchedModels.computeIfAbsent(key,
-                        ignored -> new ModelStitcher(context.modelProvider(), model, packLog).stitch());
+                Model stitchedModel = stitch.apply(model);
                 if (stitchedModel == null) {
                     resolved.remove(state);
                     continue;
@@ -175,7 +175,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
                     storage.materials().addMaterial(key.toString(), material);
                 }
 
-                this.textureVariations.collect(context, state, definition, storage.materials(), atlasTextures);
+                this.textureVariations.collect(context, state, definition, storage.materials(), atlasTextures, stitch);
 
                 // Skip unit cube models
                 if (isUnitCube(model.parent())) {
@@ -223,20 +223,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
 
             boolean leaves = block instanceof LeavesBlock;
             for (Map.Entry<Key, Key> entry : geometryCullingKeys.entrySet()) {
-                String cullingId = CullingRules.identifier(entry.getValue());
-
-                // Already in the Hydraulic pack
-                boolean vanillaLeaves = leaves && entry.getValue().equals(CullingRules.VANILLA_LEAVES);
-                if (!vanillaLeaves && !cullingRules.containsKey(cullingId)) {
-                    JsonObject rules = CullingRules.create(cullingId, cullingModels.get(entry.getValue()), leaves);
-                    if (rules == null) {
-                        continue;
-                    }
-
-                    cullingRules.put(cullingId, new CullingRule(context.mod().id(), rules));
-                }
-
-                geometryCulling.put(entry.getKey(), cullingId);
+                cullingRules.register(context.mod().id(), entry.getKey(), entry.getValue(), cullingModels.get(entry.getValue()), leaves);
             }
         }
     }
@@ -303,19 +290,13 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
                 if (texture.hasMetadata()) {
                     AnimationMeta animationMeta = texture.meta().meta(AnimationMeta.class);
                     if (animationMeta != null) {
-                        bedrockPack.addFlipbookTexture(id, outputLoc, animationMeta.frameTime());
+                        FlipbookTiming.write(bedrockPack, id, outputLoc, animationMeta);
                     }
                 }
             }
         }
 
-        for (Map.Entry<String, CullingRule> entry : cullingRules.entrySet()) {
-            if (!entry.getValue().modId().equals(context.mod().id())) {
-                continue;
-            }
-
-            bedrockPack.addExtraFile(entry.getValue().rules(), CullingRules.path(entry.getKey()));
-        }
+        cullingRules.addTo(context.mod().id(), bedrockPack);
 
         // Blocks with weighted variants that only differ in textures pick one per position
         this.textureVariations.addTo(context.mod().id(), bedrockPack);
@@ -419,16 +400,29 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
                     .selectionBox(baseSelectionBox)
                     .collisionBoxes(baseCollisionBox);
 
+            InteractableBlocks.apply(componentsBuilder, block);
             members.add(new BlockFamilies.Member(block, blockLocation, layout, personal, componentsBuilder, packed));
         }
 
         var groups = context.families().group(members);
+        int definitions = 0;
         for (var group : groups) {
-            emit.accept(new Definition(BlockFamilies.compile(group), group.stream().map(Target::new).toList()));
+            definitions += emitFamily(context, group, emit);
         }
-        if (groups.size() < blocks.size()) {
-            context.logger().info("Packed {} {} blocks into {} Bedrock definitions", blocks.size(), context.mod().id(), groups.size());
+        if (definitions < blocks.size()) {
+            context.logger().info("Packed {} {} blocks into {} Bedrock definitions", blocks.size(), context.mod().id(), definitions);
         }
+    }
+
+    private static int emitFamily(PackContext<BlockPackModule> context, List<BlockFamilies.Member> group, Consumer<Definition> emit) {
+        var data = BlockFamilies.compile(group, context.logger());
+        if (data != null) {
+            emit.accept(new Definition(data, group.stream().map(Target::new).toList()));
+            return 1;
+        }
+        int split = group.size() / 2;
+        return emitFamily(context, group.subList(0, split), emit)
+                + emitFamily(context, group.subList(split, group.size()), emit);
     }
 
     private void register(PackEventContext<GeyserDefineCustomBlocksEvent, BlockPackModule> context, Definition definition) {
@@ -443,6 +437,15 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
         for (int i = 0; i < group.size(); i++) {
             registerStates(context, group.get(i), data, group.size() > 1 ? i : -1);
         }
+    }
+
+    private static boolean waterOverlay(BlockState state) {
+        if (state.getBlock() instanceof LiquidBlock) return false;
+        var fluid = state.getFluidState();
+        if (!fluid.isEmpty()) return fluid.is(Fluids.WATER);
+        // Some modded containers (e.g. the Infinity Chest) implement SimpleWaterloggedBlock
+        // but inherit the empty fluid getter. Preserve their explicit state in layer two.
+        return state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED);
     }
 
     private void registerStates(PackEventContext<GeyserDefineCustomBlocksEvent, BlockPackModule> context,
@@ -475,7 +478,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
                     .javaId(Block.getId(state))
                     .blockHardness(block.defaultDestroyTime()) // TODO: Check
                     .canBreakWithHand(!state.requiresCorrectToolForDrops())
-                    .waterlogged(state.hasProperty(BlockStateProperties.WATERLOGGED) && state.getValue(BlockStateProperties.WATERLOGGED))
+                    .waterlogged(waterOverlay(state))
                     .stateGroupId(blockId)
                     .pistonBehavior(pistonBehavior.name());
 
@@ -527,6 +530,7 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
             // Fluids have no block model, so use the shared geometry for the fluid height
             componentsBuilder.geometry(GeometryComponent.builder()
                     .identifier(GeoUtil.fluidGeometry(state.getValue(LiquidBlock.LEVEL)))
+                    .culling(CullingRules.FLUID)
                     .build());
         } else if (!isUnitCube(model.parent())) {
             String geoName = context.generated().geometryId(context.mod().id(), geometryKey);
@@ -539,10 +543,14 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
                 geoName = GeoUtil.EMPTY_GEOMETRY;
             }
 
-            var geometry = GeometryComponent.builder().identifier(geoName).culling(geometryCulling.get(geometryKey));
+            var geometry = GeometryComponent.builder().identifier(geoName).culling(cullingRules.culling(geometryKey));
             var plan = multipartPlans.get(blockLocation);
             if (plan != null && plan.shared() == definition) geometry.boneVisibility(plan.visibility());
             componentsBuilder.geometry(geometry.build());
+        } else if (hidesSameBlock(state)) {
+            componentsBuilder.geometry(GeometryComponent.builder()
+                    .identifier(GeoUtil.CUBE_GEOMETRY).culling(CullingRules.CUBE)
+                    .build());
         } else {
             componentsBuilder.geometry(GeometryComponent.builder()
                     .identifier("minecraft:geometry.full_block")
@@ -749,6 +757,18 @@ public class BlockPackModule extends PackModule<BlockPackModule> {
         ModelTexture value = textures.get(key);
         if (value != null && value.reference() != null) {
             markTinted(textures, value.reference(), tinted);
+        }
+    }
+
+    private static boolean hidesSameBlock(BlockState state) {
+        try {
+            for (var direction : Direction.values()) {
+                if (!state.skipRendering(state, direction)) return false;
+            }
+            return true;
+        } catch (RuntimeException | LinkageError clientOnly) {
+            // Some mod render hooks require client classes on a dedicated server.
+            return false;
         }
     }
 

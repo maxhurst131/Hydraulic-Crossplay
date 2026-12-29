@@ -1,0 +1,12 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "qa.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": [
+    "ServerHook"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}

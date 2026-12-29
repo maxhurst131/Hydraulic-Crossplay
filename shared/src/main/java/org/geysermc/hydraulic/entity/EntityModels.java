@@ -17,6 +17,8 @@ import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.Collection;
+import java.util.ArrayList;
+import java.util.HashSet;
 import java.util.HashMap;
 import java.util.List;
 import java.util.Map;
@@ -31,10 +33,11 @@ public final class EntityModels {
     private final CompatibilityReport report;
     private volatile Map<Identifier, CustomEntityDefinition> registered = Map.of();
 
-    private record Model(String owner, String token, String source, ActorAssets.Skin skin, ActorGeometry geometry,
-                         Map<String, JsonObject> animations, float scale) {
+    private record Model(String owner, String token, String source, ActorVariants variants, ActorGeometry geometry,
+                         ActorAssets.Baby baby, Map<String, JsonObject> animations, float scale) {
         String identifier() { return "hydraulic:actor_" + token; }
         String key() { return "hydraulic.actor_" + token; }
+        ActorAssets.Skin skin() { return variants.skins().getFirst(); }
     }
 
     public EntityModels(Collection<ModInfo> mods, Path options, CompatibilityReport report) {
@@ -77,7 +80,13 @@ public final class EntityModels {
                 var animations = resources.clips(option(optionsForType, "animationGroup", name), geometry);
                 float scale = optionsForType.has("scale") ? (float) ActorGeometry.number(optionsForType.get("scale")) : 1;
                 ActorGeometry.require(scale >= 0.05 && scale <= 16);
-                models.put(id, new Model(owners.get(id.getNamespace()), token, source, skin, geometry, animations, scale));
+                // Explicit asset selections always win, including over inferred baby assets.
+                boolean infer = !optionsForType.has("model") && !optionsForType.has("texture");
+                var variants = infer ? resources.variants(name, skin, geometry) : ActorVariants.single(skin);
+                var animated = new HashSet<String>();
+                animations.values().forEach(clip -> animated.addAll(clip.getAsJsonObject("bones").keySet()));
+                var baby = infer ? resources.baby(name, "hydraulic.actor_" + token, geometry, animated) : null;
+                models.put(id, new Model(owners.get(id.getNamespace()), token, source, variants, geometry, baby, animations, scale));
             } catch (IOException | RuntimeException error) {
                 LOG.warn("Using a proxy for {} after rejecting entity resources ({})", id, error.toString());
             }
@@ -128,6 +137,11 @@ public final class EntityModels {
         return models.get(id).scale();
     }
 
+    public int variant(Identifier id, net.minecraft.world.entity.Entity entity) {
+        if (!registered.containsKey(id)) return -1;
+        return models.get(id).variants().index(entity);
+    }
+
     // Map.of iteration order varies by JVM. Order generated object fields while
     // preserving the original timeline of each prevalidated animation.
     private static Object stable(Object content) {
@@ -153,8 +167,40 @@ public final class EntityModels {
             var description = new TreeMap<String, Object>();
             description.put("identifier", model.identifier());
             description.put("materials", Map.of("default", "entity_alphatest"));
-            description.put("textures", Map.of("default", texture));
-            description.put("geometry", Map.of("default", "geometry." + model.key()));
+            var textures = new TreeMap<String, String>();
+            var geometry = new TreeMap<String, String>();
+            var bindings = new TreeMap<String, Object>();
+            var array = new ArrayList<String>();
+            var skins = model.variants().skins();
+            for (int i = 0; i < skins.size(); i++) {
+                String alias = i == 0 ? "default" : "v" + i;
+                String file = i == 0 ? texture : texture + "_" + alias;
+                pack.addExtraFile(skins.get(i).data(), file + ".png");
+                textures.put(alias, file);
+                array.add("Texture." + alias);
+            }
+            String choice = "Texture.default";
+            if (array.size() > 1) {
+                bindings.put("arrays", Map.of("textures", Map.of("Array.variants", array)));
+                choice = "Array.variants[math.clamp(query.variant, 0, " + (array.size() - 1) + ")]";
+            }
+            geometry.put("default", "geometry." + model.key());
+            String shape = "Geometry.default";
+            if (model.baby() != null) {
+                geometry.put("baby", "geometry." + model.key() + "_baby");
+                shape = "query.is_baby ? Geometry.baby : Geometry.default";
+                json(pack, "models/entity/" + path + "_baby.geo.json", model.baby().geometry().model());
+                if (model.baby().texture() != null) {
+                    textures.put("baby", texture + "_baby");
+                    pack.addExtraFile(model.baby().texture().data(), texture + "_baby.png");
+                    choice = "query.is_baby ? Texture.baby : " + choice;
+                }
+            }
+            description.put("textures", textures);
+            description.put("geometry", geometry);
+            bindings.put("geometry", shape);
+            bindings.put("textures", List.of(choice));
+            bindings.put("materials", List.of(Map.of("*", "Material.default")));
             description.put("render_controllers", List.of(controller));
             if (!model.animations().isEmpty()) {
                 var aliases = new TreeMap<String, String>();
@@ -172,9 +218,7 @@ public final class EntityModels {
                     "minecraft:client_entity", Map.of("description", description)));
             json(pack, "models/entity/" + path + ".geo.json", model.geometry().model());
             json(pack, "render_controllers/" + path + ".json", Map.of("format_version", "1.8.0",
-                    "render_controllers", Map.of(controller, Map.of("geometry", "Geometry.default",
-                            "textures", List.of("Texture.default"), "materials", List.of(Map.of("*", "Material.default"))))));
-            pack.addExtraFile(model.skin().data(), texture + ".png");
+                    "render_controllers", Map.of(controller, bindings)));
         }
     }
 }

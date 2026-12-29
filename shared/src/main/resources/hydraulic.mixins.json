@@ -5,6 +5,7 @@
   "plugin": "org.geysermc.hydraulic.mixin.OptionalMenuPlugin",
   "compatibilityLevel": "JAVA_25",
   "mixins": [
+    "minecraft.CommandsMixin",
     "entity.SynchedDataAccessor",
     "entity.EntityAccessor",
     "entity.AttributePacketAccessor",

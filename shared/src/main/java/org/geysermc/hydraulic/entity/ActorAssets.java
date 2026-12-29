@@ -31,6 +31,7 @@ final class ActorAssets {
     private final Map<String, List<Track>> tracks = new HashMap<>();
     private record Track(String key, JsonObject data) {}
     record Skin(String name, byte[] data) {}
+    record Baby(ActorGeometry geometry, Skin texture) {}
 
     void scan(Path namespace) throws IOException {
         for (String folder : FOLDERS) {
@@ -119,6 +120,72 @@ final class ActorAssets {
             }
         }
         return null;
+    }
+
+    // Restrict discovery to one family in a single directory. Emissive layers,
+    // dotted suffixes, sparse IDs and combinations of prefixes are ambiguous.
+    private static String number(String name, String path, int rank) {
+        String file = path.substring(path.lastIndexOf('/') + 1, path.length() - 4);
+        if (file.contains(".")) return null;
+        String simplified = simplify(file);
+        return switch (rank) {
+            case 2 -> simplified.substring(name.length()).replaceFirst("^(skin|variant|texture)", "");
+            case 3 -> simplified.substring(0, simplified.length() - name.length());
+            default -> null;
+        };
+    }
+
+    ActorVariants variants(String entity, Skin selected, ActorGeometry geometry) {
+        var single = ActorVariants.single(selected);
+        String name = simplify(entity);
+        int type = rank(name, selected.name());
+        if (type != 2 && type != 3) return single;
+        String directory = selected.name().substring(0, selected.name().lastIndexOf('/') + 1);
+        String initial = number(name, selected.name(), type);
+        if (initial == null) return single;
+        String template = type == 2 ? base(selected.name()).replaceFirst("[0-9]{" + initial.length() + "}$", "") : name;
+        var candidates = new TreeMap<Integer, String>();
+        for (String path : textures.keySet()) {
+            if (!path.startsWith(directory) || path.lastIndexOf('/') != directory.length() - 1 || rank(name, path) != type) continue;
+            String digits = number(name, path, type);
+            if (digits == null || !base(path).equals(type == 2 ? template + digits : digits + template)) continue;
+            if (candidates.put(Integer.parseInt(digits), path) != null || candidates.size() > ActorVariants.MAX_SKINS) return single;
+        }
+        if (candidates.size() < 2 || candidates.firstKey() > 1
+                || candidates.lastKey() - candidates.firstKey() + 1 != candidates.size()) return single;
+        var siblings = new ArrayList<Skin>();
+        int remaining = MAX_PNG;
+        try {
+            for (String path : candidates.values()) {
+                if (Files.size(textures.get(path)) > remaining) return single;
+                var skin = path.equals(selected.name()) ? selected : skin(entity, path, geometry);
+                if (skin == null || skin.data().length > remaining) return single;
+                remaining -= skin.data().length;
+                siblings.add(skin);
+            }
+        } catch (IOException | RuntimeException invalid) {
+            return single;
+        }
+        return new ActorVariants(candidates.firstKey(), siblings);
+    }
+
+    Baby baby(String entity, String key, ActorGeometry adult, Set<String> animatedBones) {
+        try {
+            Baby result = null;
+            for (String baby : List.of("baby_" + entity, entity + "_baby")) {
+                String path = model(baby, null);
+                if (path == null) continue;
+                if (result != null) return null;
+                ActorGeometry geometry = geometry(path, key + "_baby");
+                if (!geometry.bones().containsAll(animatedBones)) return null;
+                Skin skin = skin(baby, null, geometry);
+                if (skin == null && adult.width() * geometry.height() != geometry.width() * adult.height()) return null;
+                result = new Baby(geometry, skin);
+            }
+            return result;
+        } catch (IOException | RuntimeException invalid) {
+            return null;
+        }
     }
 
     void indexAnimations() {

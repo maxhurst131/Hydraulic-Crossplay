@@ -1,0 +1,3385 @@
+{
+  "build": {
+    "junit": 99,
+    "junit_suites": {
+      "org.geysermc.hydraulic.block.BedrockBoxesTest": 3,
+      "org.geysermc.hydraulic.block.BlockPermutationsTest": 5,
+      "org.geysermc.hydraulic.block.CableShapeTest": 3,
+      "org.geysermc.hydraulic.block.CompositeModelsTest": 4,
+      "org.geysermc.hydraulic.block.CullingRulesTest": 2,
+      "org.geysermc.hydraulic.block.FlipbookTimingTest": 4,
+      "org.geysermc.hydraulic.block.FluidTexturesTest": 2,
+      "org.geysermc.hydraulic.block.InteractableBlocksTest": 3,
+      "org.geysermc.hydraulic.block.PaletteHashTest": 4,
+      "org.geysermc.hydraulic.block.PermutationTableTest": 6,
+      "org.geysermc.hydraulic.config.ConfigLoaderTest": 2,
+      "org.geysermc.hydraulic.entity.ActorAssetsTest": 9,
+      "org.geysermc.hydraulic.item.FluidIconsTest": 2,
+      "org.geysermc.hydraulic.item.ItemIconRendererTest": 4,
+      "org.geysermc.hydraulic.item.ItemRegistrationIndexTest": 5,
+      "org.geysermc.hydraulic.menu.MenuLayoutTest": 4,
+      "org.geysermc.hydraulic.menu.MenuProfilesTest": 8,
+      "org.geysermc.hydraulic.menu.TerminalPageTest": 3,
+      "org.geysermc.hydraulic.mixin.converter.LanguageExportMixinTest": 3,
+      "org.geysermc.hydraulic.pack.GeneratedModelsTest": 2,
+      "org.geysermc.hydraulic.pack.ModResourceJsonTest": 5,
+      "org.geysermc.hydraulic.pack.StartupBarrierTest": 4,
+      "org.geysermc.hydraulic.pack.StartupDefinitionsTest": 5,
+      "org.geysermc.hydraulic.protocol.CommandTreeViewTest": 3,
+      "org.geysermc.hydraulic.util.VanillaTexturesTest": 4
+    },
+    "python": {
+      "integration": 6,
+      "tools": 40
+    },
+    "smoke": {
+      "codec": 305,
+      "icons": 12,
+      "pack_cache": 54
+    }
+  },
+  "checkpoint": 46,
+  "checkpoint_status": "candidate-pending-startup-investigation",
+  "controls": "One logical CPU per matched comparison. Same loader, dependency file hashes, QA probe, ports, heap and protocol order within each pair. Other CPU lanes were active, one sample per condition.",
+  "fixture_verification": true,
+  "fixtures": {
+    "core-fabric-2168": {
+      "boots": {
+        "cold": {
+          "assertions": 38158,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2168,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 62.902,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 53.03,
+          "geyser_ready_s": 52.929,
+          "java_ready_s": 45.34,
+          "java_to_first_tick_s": 7.69,
+          "max_reported_lag_ms": 7428,
+          "overload_warnings": 1,
+          "pack_set_digest": "442459515cf85e4826030af33db5d272df60fe8acd38575814ab242ac46e3656",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 4,
+            "conversion_ms": 4455,
+            "elapsed_ms": 19210,
+            "event_ms": 63,
+            "prepare_ms": 8263,
+            "registered": 4,
+            "registration_ms": 2,
+            "registry_ms": 6120,
+            "vanilla_ms": 4652,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 2536588,
+          "transfer_chunks_per_peer": 13
+        },
+        "warm": {
+          "assertions": 37623,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2168,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 55.619,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 43.779,
+          "geyser_ready_s": 43.603,
+          "java_ready_s": 35.08,
+          "java_to_first_tick_s": 8.699,
+          "max_reported_lag_ms": 8562,
+          "overload_warnings": 1,
+          "pack_set_digest": "442459515cf85e4826030af33db5d272df60fe8acd38575814ab242ac46e3656",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 11953,
+            "event_ms": 139,
+            "prepare_ms": 4264,
+            "registered": 4,
+            "registration_ms": 7,
+            "registry_ms": 5881,
+            "vanilla_ms": 3,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cf",
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "packs": 4,
+      "primary": 2168,
+      "qa_sha256": "d97a7cd1cd2ae91260340042e84382eec5c5407c5dc772ace298c6ad56225589"
+    },
+    "core-fabric-2169": {
+      "boots": {
+        "cold": {
+          "assertions": 38158,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2169,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 58.347,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 47.719,
+          "geyser_ready_s": 47.634,
+          "java_ready_s": 40.723,
+          "java_to_first_tick_s": 6.996,
+          "max_reported_lag_ms": 6757,
+          "overload_warnings": 1,
+          "pack_set_digest": "442459515cf85e4826030af33db5d272df60fe8acd38575814ab242ac46e3656",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 4,
+            "conversion_ms": 4536,
+            "elapsed_ms": 18644,
+            "event_ms": 65,
+            "prepare_ms": 8653,
+            "registered": 4,
+            "registration_ms": 2,
+            "registry_ms": 5509,
+            "vanilla_ms": 4164,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 2536588,
+          "transfer_chunks_per_peer": 13
+        },
+        "warm": {
+          "assertions": 37623,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2169,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 47.686,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 39.322,
+          "geyser_ready_s": 39.235,
+          "java_ready_s": 30.18,
+          "java_to_first_tick_s": 9.142,
+          "max_reported_lag_ms": 9038,
+          "overload_warnings": 1,
+          "pack_set_digest": "442459515cf85e4826030af33db5d272df60fe8acd38575814ab242ac46e3656",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 13346,
+            "event_ms": 91,
+            "prepare_ms": 4301,
+            "registered": 4,
+            "registration_ms": 7,
+            "registry_ms": 6442,
+            "vanilla_ms": 3,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cf",
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "packs": 4,
+      "primary": 2169,
+      "qa_sha256": "29e0f8bc2147f2d9cb8514c156bffdc4ad5b400e51b1ad0b4e149b2b56743891"
+    },
+    "core-fabric-2193": {
+      "boots": {
+        "cold": {
+          "assertions": 38158,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2193,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 60.083,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 49.11,
+          "geyser_ready_s": 48.773,
+          "java_ready_s": 39.216,
+          "java_to_first_tick_s": 9.894,
+          "max_reported_lag_ms": 9451,
+          "overload_warnings": 1,
+          "pack_set_digest": "2f58804f74e4ad31e02bb6c85bd874b348c028b945917945222491fcd3187133",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 4,
+            "conversion_ms": 4032,
+            "elapsed_ms": 19519,
+            "event_ms": 73,
+            "prepare_ms": 7962,
+            "registered": 4,
+            "registration_ms": 2,
+            "registry_ms": 8121,
+            "vanilla_ms": 4373,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 2536560,
+          "transfer_chunks_per_peer": 13
+        },
+        "warm": {
+          "assertions": 37623,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2193,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 69.359,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 56.854,
+          "geyser_ready_s": 56.296,
+          "java_ready_s": 43.577,
+          "java_to_first_tick_s": 13.277,
+          "max_reported_lag_ms": 12910,
+          "overload_warnings": 1,
+          "pack_set_digest": "2f58804f74e4ad31e02bb6c85bd874b348c028b945917945222491fcd3187133",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 17066,
+            "event_ms": 505,
+            "prepare_ms": 4479,
+            "registered": 4,
+            "registration_ms": 4,
+            "registry_ms": 9976,
+            "vanilla_ms": 7,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cf",
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "packs": 4,
+      "primary": 2193,
+      "qa_sha256": "feb0ac5cd1e8178f332bcd48170c7b357f56b8d1e9c549bbfaef8e48dee220c5"
+    },
+    "core-fabric-2225": {
+      "boots": {
+        "cold": {
+          "assertions": 38158,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2225,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 72.442,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 57.317,
+          "geyser_ready_s": 56.969,
+          "java_ready_s": 46.555,
+          "java_to_first_tick_s": 10.762,
+          "max_reported_lag_ms": 10177,
+          "overload_warnings": 1,
+          "pack_set_digest": "2f58804f74e4ad31e02bb6c85bd874b348c028b945917945222491fcd3187133",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 4,
+            "conversion_ms": 4853,
+            "elapsed_ms": 21028,
+            "event_ms": 82,
+            "prepare_ms": 7811,
+            "registered": 4,
+            "registration_ms": 3,
+            "registry_ms": 8730,
+            "vanilla_ms": 4492,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 2536560,
+          "transfer_chunks_per_peer": 13
+        },
+        "warm": {
+          "assertions": 37623,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2225,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 67.698,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 57.311,
+          "geyser_ready_s": 57.05,
+          "java_ready_s": 45.433,
+          "java_to_first_tick_s": 11.878,
+          "max_reported_lag_ms": 11607,
+          "overload_warnings": 1,
+          "pack_set_digest": "2f58804f74e4ad31e02bb6c85bd874b348c028b945917945222491fcd3187133",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 15261,
+            "event_ms": 82,
+            "prepare_ms": 4137,
+            "registered": 4,
+            "registration_ms": 8,
+            "registry_ms": 9735,
+            "vanilla_ms": 4,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cf",
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "packs": 4,
+      "primary": 2225,
+      "qa_sha256": "da4100215741df50033549d11c007ad151bd2022c4f84b396f8bb4db6f999962"
+    },
+    "core-fabric-2259": {
+      "boots": {
+        "cold": {
+          "assertions": 38158,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2259,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 81.478,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 68.883,
+          "geyser_ready_s": 68.782,
+          "java_ready_s": 58.219,
+          "java_to_first_tick_s": 10.664,
+          "max_reported_lag_ms": 10376,
+          "overload_warnings": 1,
+          "pack_set_digest": "b675f43526d9b5f8a1e29141a419d401d12ae31ddd2ed7235d35c83248e15fab",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 4,
+            "conversion_ms": 5864,
+            "elapsed_ms": 22164,
+            "event_ms": 119,
+            "prepare_ms": 10097,
+            "registered": 4,
+            "registration_ms": 4,
+            "registry_ms": 8843,
+            "vanilla_ms": 6245,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 2536592,
+          "transfer_chunks_per_peer": 13
+        },
+        "warm": {
+          "assertions": 37623,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2259,
+            "verified_milestones": 8
+          },
+          "cpus": 2,
+          "done_s": 71.347,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 60.084,
+          "geyser_ready_s": 59.986,
+          "java_ready_s": 51.745,
+          "java_to_first_tick_s": 8.339,
+          "max_reported_lag_ms": 8199,
+          "overload_warnings": 1,
+          "pack_set_digest": "b675f43526d9b5f8a1e29141a419d401d12ae31ddd2ed7235d35c83248e15fab",
+          "six_frame_bytes": {
+            "2168": 756449,
+            "2169": 756449,
+            "2193": 836840,
+            "2225": 836959,
+            "2259": 856503
+          },
+          "smallest_margin_bytes": 9629257,
+          "startgame_payload_bytes": {
+            "2168": 433217,
+            "2169": 433217,
+            "2193": 506077,
+            "2225": 506078,
+            "2259": 521702
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 14280,
+            "event_ms": 60,
+            "prepare_ms": 5901,
+            "registered": 4,
+            "registration_ms": 2,
+            "registry_ms": 6228,
+            "vanilla_ms": 32,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cf",
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "packs": 4,
+      "primary": 2259,
+      "qa_sha256": "13c50e33a64c3afa22a5a83809ddd94eccef9212ba4ad782718e34850810a54c"
+    },
+    "core-neoforge-2168": {
+      "boots": {
+        "cold": {
+          "assertions": 61392,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2168,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 89.294,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 57.339,
+          "geyser_ready_s": 57.253,
+          "java_ready_s": 39.963,
+          "java_to_first_tick_s": 17.376,
+          "max_reported_lag_ms": 9135,
+          "overload_warnings": 1,
+          "pack_set_digest": "ea51e8f1a877689645a905582358a59f8a3cb1f3bd4000046d9d49283eeb2f89",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 11,
+            "conversion_ms": 11831,
+            "elapsed_ms": 16239,
+            "event_ms": 189,
+            "prepare_ms": 3294,
+            "registered": 11,
+            "registration_ms": 11,
+            "registry_ms": 12036,
+            "vanilla_ms": 1,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 4086234,
+          "transfer_chunks_per_peer": 25
+        },
+        "warm": {
+          "assertions": 60287,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2168,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 71.214,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 40.439,
+          "geyser_ready_s": 40.364,
+          "java_ready_s": 27.897,
+          "java_to_first_tick_s": 12.542,
+          "max_reported_lag_ms": 8931,
+          "overload_warnings": 1,
+          "pack_set_digest": "ea51e8f1a877689645a905582358a59f8a3cb1f3bd4000046d9d49283eeb2f89",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 11062,
+            "event_ms": 134,
+            "prepare_ms": 3228,
+            "registered": 11,
+            "registration_ms": 5,
+            "registry_ms": 6980,
+            "vanilla_ms": 1,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cn",
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+        "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+        "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+        "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+        "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+      },
+      "packs": 11,
+      "primary": 2168,
+      "qa_sha256": "40168c7e185c02c0b6b5af8a6fad93da98f2bb328552ee3adb5dfdc3cea98ef5"
+    },
+    "core-neoforge-2169": {
+      "boots": {
+        "cold": {
+          "assertions": 61392,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2169,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 89.925,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 55.548,
+          "geyser_ready_s": 55.464,
+          "java_ready_s": 39.043,
+          "java_to_first_tick_s": 16.505,
+          "max_reported_lag_ms": 11113,
+          "overload_warnings": 1,
+          "pack_set_digest": "7fcd3453eb4c7cacfdc313e5c532de2158492ecf2cb59d946fe0bf990c100ad0",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 11,
+            "conversion_ms": 10512,
+            "elapsed_ms": 15507,
+            "event_ms": 160,
+            "prepare_ms": 2908,
+            "registered": 11,
+            "registration_ms": 5,
+            "registry_ms": 11867,
+            "vanilla_ms": 1,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 4086265,
+          "transfer_chunks_per_peer": 25
+        },
+        "warm": {
+          "assertions": 60287,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2169,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 79.445,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 46.758,
+          "geyser_ready_s": 46.61,
+          "java_ready_s": 33.108,
+          "java_to_first_tick_s": 13.65,
+          "max_reported_lag_ms": 10873,
+          "overload_warnings": 1,
+          "pack_set_digest": "7fcd3453eb4c7cacfdc313e5c532de2158492ecf2cb59d946fe0bf990c100ad0",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 12440,
+            "event_ms": 165,
+            "prepare_ms": 4819,
+            "registered": 11,
+            "registration_ms": 9,
+            "registry_ms": 6937,
+            "vanilla_ms": 7,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cn",
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+        "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+        "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+        "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+        "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+      },
+      "packs": 11,
+      "primary": 2169,
+      "qa_sha256": "4dbf7bd051fa8e357ffb32793c05cd226b1b2e92cdb101684ef6cbb049b88c93"
+    },
+    "core-neoforge-2193": {
+      "boots": {
+        "cold": {
+          "assertions": 61392,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2193,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 117.715,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 83.723,
+          "geyser_ready_s": 83.586,
+          "java_ready_s": 57.893,
+          "java_to_first_tick_s": 25.83,
+          "max_reported_lag_ms": 10870,
+          "overload_warnings": 1,
+          "pack_set_digest": "b65dcc13f13bbfbf2f0790a167c7d2d72202a5944df2eb26a610a626d98fcbfa",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 11,
+            "conversion_ms": 16504,
+            "elapsed_ms": 24288,
+            "event_ms": 2153,
+            "prepare_ms": 7529,
+            "registered": 11,
+            "registration_ms": 11,
+            "registry_ms": 13852,
+            "vanilla_ms": 3,
+            "wait_ms": 1863
+          },
+          "transfer_bytes_per_peer": 4086232,
+          "transfer_chunks_per_peer": 25
+        },
+        "warm": {
+          "assertions": 60287,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2193,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 78.709,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 48.355,
+          "geyser_ready_s": 48.267,
+          "java_ready_s": 33.808,
+          "java_to_first_tick_s": 14.547,
+          "max_reported_lag_ms": 8356,
+          "overload_warnings": 1,
+          "pack_set_digest": "b65dcc13f13bbfbf2f0790a167c7d2d72202a5944df2eb26a610a626d98fcbfa",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 13086,
+            "event_ms": 233,
+            "prepare_ms": 4459,
+            "registered": 11,
+            "registration_ms": 7,
+            "registry_ms": 7746,
+            "vanilla_ms": 16,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cn",
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+        "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+        "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+        "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+        "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+      },
+      "packs": 11,
+      "primary": 2193,
+      "qa_sha256": "b59a221038e60d23d06f5944bfbd3874174772b03feb86a672416812a6023201"
+    },
+    "core-neoforge-2225": {
+      "boots": {
+        "cold": {
+          "assertions": 61392,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2225,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 124.792,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 91.148,
+          "geyser_ready_s": 90.878,
+          "java_ready_s": 63.643,
+          "java_to_first_tick_s": 27.505,
+          "max_reported_lag_ms": 10690,
+          "overload_warnings": 1,
+          "pack_set_digest": "e1dce10f624b2ce7d14443fb4276461461f8c0d39d0bff031555f80bcff98a7b",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 11,
+            "conversion_ms": 14598,
+            "elapsed_ms": 25822,
+            "event_ms": 203,
+            "prepare_ms": 10593,
+            "registered": 11,
+            "registration_ms": 8,
+            "registry_ms": 14387,
+            "vanilla_ms": 6,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 4086266,
+          "transfer_chunks_per_peer": 25
+        },
+        "warm": {
+          "assertions": 60287,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2225,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 98.065,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 58.622,
+          "geyser_ready_s": 58.375,
+          "java_ready_s": 44.493,
+          "java_to_first_tick_s": 14.129,
+          "max_reported_lag_ms": 17482,
+          "overload_warnings": 1,
+          "pack_set_digest": "e1dce10f624b2ce7d14443fb4276461461f8c0d39d0bff031555f80bcff98a7b",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 12737,
+            "event_ms": 866,
+            "prepare_ms": 3059,
+            "registered": 11,
+            "registration_ms": 30,
+            "registry_ms": 8164,
+            "vanilla_ms": 1,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cn",
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+        "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+        "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+        "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+        "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+      },
+      "packs": 11,
+      "primary": 2225,
+      "qa_sha256": "8ad28d0302eed05c5296ea9759320c9636af9305df7bc94b96c1c66c7bca11fa"
+    },
+    "core-neoforge-2259": {
+      "boots": {
+        "cold": {
+          "assertions": 61392,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2259,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 108.809,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 73.222,
+          "geyser_ready_s": 73.048,
+          "java_ready_s": 51.974,
+          "java_to_first_tick_s": 21.248,
+          "max_reported_lag_ms": 12424,
+          "overload_warnings": 1,
+          "pack_set_digest": "2c5c47d81bf521cae3eb1be31322fae0c443d889b3704620841a948d1b62f4df",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 11,
+            "conversion_ms": 14452,
+            "elapsed_ms": 18972,
+            "event_ms": 635,
+            "prepare_ms": 3665,
+            "registered": 11,
+            "registration_ms": 10,
+            "registry_ms": 13845,
+            "vanilla_ms": 2,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 4086233,
+          "transfer_chunks_per_peer": 25
+        },
+        "warm": {
+          "assertions": 60287,
+          "checks": {
+            "advanced_netherite_upgrades_per_protocol": 40,
+            "pack_audit_advisories": 0,
+            "pack_audit_errors": 0,
+            "primary_sequence": 2259,
+            "verified_milestones": 12
+          },
+          "cpus": 2,
+          "done_s": 101.835,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 64.843,
+          "geyser_ready_s": 64.601,
+          "java_ready_s": 42.966,
+          "java_to_first_tick_s": 21.877,
+          "max_reported_lag_ms": 15132,
+          "overload_warnings": 1,
+          "pack_set_digest": "2c5c47d81bf521cae3eb1be31322fae0c443d889b3704620841a948d1b62f4df",
+          "six_frame_bytes": {
+            "2168": 2342669,
+            "2169": 2342669,
+            "2193": 2423035,
+            "2225": 2423154,
+            "2259": 2442686
+          },
+          "smallest_margin_bytes": 8043074,
+          "startgame_payload_bytes": {
+            "2168": 1785354,
+            "2169": 1785354,
+            "2193": 1858213,
+            "2225": 1858214,
+            "2259": 1873838
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 19674,
+            "event_ms": 440,
+            "prepare_ms": 6848,
+            "registered": 11,
+            "registration_ms": 13,
+            "registry_ms": 11390,
+            "vanilla_ms": 2,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "cn",
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+        "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+        "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+        "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+        "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+      },
+      "packs": 11,
+      "primary": 2259,
+      "qa_sha256": "eee1e55165a7058ed8f202405e4611c4932b1ae7f6fc0a46133b1211fa871d75"
+    },
+    "lf": {
+      "boots": {
+        "cold": {
+          "assertions": 13023360,
+          "checks": {
+            "cells_per_protocol": 119925,
+            "flag_only_states": 5,
+            "fluid_only_states": 9,
+            "naturalist_storage_slots": 15,
+            "numbered_actor_spawns": 10,
+            "states_per_protocol": 111733,
+            "water_cells_per_protocol": 28617
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 162.433,
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+            "java_to_first_tick_s": 30.364,
+            "six_frame_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            }
+          },
+          "cpus": 1,
+          "done_s": 332.78,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 169.322,
+          "geyser_ready_s": 169.114,
+          "java_ready_s": 130.425,
+          "java_to_first_tick_s": 38.897,
+          "max_reported_lag_ms": 38616,
+          "overload_warnings": 6,
+          "pack_set_digest": "da7570b6166d45b0f0cfa34dba16116b915b0c68ed1c61e89f18d3d108299152",
+          "six_frame_bytes": {
+            "2168": 9596558,
+            "2169": 9596558,
+            "2193": 9676927,
+            "2225": 9677046,
+            "2259": 9696581
+          },
+          "smallest_margin_bytes": 789179,
+          "startgame_payload_bytes": {
+            "2168": 6165663,
+            "2169": 6165663,
+            "2193": 6238522,
+            "2225": 6238523,
+            "2259": 6254147
+          },
+          "timing": {
+            "attempted": 28,
+            "conversion_ms": 26803,
+            "elapsed_ms": 108227,
+            "event_ms": 1020,
+            "prepare_ms": 68163,
+            "registered": 28,
+            "registration_ms": 38,
+            "registry_ms": 34295,
+            "vanilla_ms": 5921,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 36856088,
+          "transfer_chunks_per_peer": 157
+        },
+        "warm": {
+          "assertions": 13017979,
+          "checks": {
+            "cells_per_protocol": 119925,
+            "flag_only_states": 5,
+            "fluid_only_states": 9,
+            "naturalist_storage_slots": 15,
+            "numbered_actor_spawns": 10,
+            "states_per_protocol": 111733,
+            "water_cells_per_protocol": 28617
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 133.453,
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+            "java_to_first_tick_s": 35.104,
+            "six_frame_bytes": {
+              "2168": 9590636,
+              "2169": 9590636,
+              "2193": 9671005,
+              "2225": 9671124,
+              "2259": 9690659
+            }
+          },
+          "cpus": 1,
+          "done_s": 318.705,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 146.676,
+          "geyser_ready_s": 146.469,
+          "java_ready_s": 110.418,
+          "java_to_first_tick_s": 36.258,
+          "max_reported_lag_ms": 36047,
+          "overload_warnings": 6,
+          "pack_set_digest": "da7570b6166d45b0f0cfa34dba16116b915b0c68ed1c61e89f18d3d108299152",
+          "six_frame_bytes": {
+            "2168": 9596558,
+            "2169": 9596558,
+            "2193": 9676927,
+            "2225": 9677046,
+            "2259": 9696581
+          },
+          "smallest_margin_bytes": 789179,
+          "startgame_payload_bytes": {
+            "2168": 6165663,
+            "2169": 6165663,
+            "2193": 6238522,
+            "2225": 6238523,
+            "2259": 6254147
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 74246,
+            "event_ms": 1577,
+            "prepare_ms": 37742,
+            "registered": 28,
+            "registration_ms": 197,
+            "registry_ms": 31353,
+            "vanilla_ms": 4,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "lf",
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "ExplorersCompass-26.3-2.5.2-fabric.jar": "0524c71d3da36a249d8cf01745e2c60ebb5b7005515879f9efde9a329b9287cb",
+        "ExtendedDrawers-5.2.0+mc.26.3.jar": "dd21430c23a35befcd97aad929ba884337d36504c7710a779723039c8a16feb7",
+        "FarmersDelight-26.3-3.6.31+refabricated.jar": "afceb0a2199409edc71eb34da59bbb39650e9e8e3b66cbb7f0288de0cf03f62b",
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "NaturesCompass-26.3-2.5.1-fabric.jar": "ea2ec4407489fea9662759c1693ca911ed3f6cdf7b558102e6ecbe77d4c97618",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "cc-tweaked-26.3-fabric-1.122.0.jar": "bc4ffd94f056985f21098a74a2b1a9841250562671464b9d74e8bf242ba2025f",
+        "cloth-config-fabric-26.3.172.jar": "2e992b7e2311c4c652b64798924f24e021b4207314bc80e3e7a6ee99a0143529",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "geckolib-fabric-26.3-5.5.7.jar": "0e397991dae6e1aee9a342f80b740fe4fef6d161dc8abe694c6a555317163f82",
+        "graveyard-FABRIC-4.0.0+mc26.3.jar": "9da9acf4745db3c7ff326190b35cc31a3d947a856a442962c2f376d963f3ee3f",
+        "immersive_armors-1.8.3+26.3-fabric.jar": "e625dec83867eeda15031784f12757c244cc7655ded4ebe81e712c22d36621a1",
+        "just-hammers-fabric-26.3.0.1.jar": "83f1c1f02d902331c1f0d0f0840f4b814c9f116e452dc5fc57674d186e32b4fc",
+        "mcw-bridges-3.1.2-mc26.3fabric.jar": "10b3b5a40f47fbd367c7860e53d361d0e67877654508fb5ef42950518dbbc050",
+        "mcw-doors-1.1.5-mc26.3fabric.jar": "b3c64f8edf800171dbc69004dc395c90eb3bf2ebef15ebbea1cb7852c2ddadfb",
+        "mcw-fences-1.2.1-mc26.3fabric.jar": "a27fb14e30b8c5ce3fc224a010dc8dabbac4804bfc888ad5ca32682a8d371dcb",
+        "mcw-furniture-3.4.2-mc26.3fabric.jar": "cf5cd30cb19976260803427b6ff47a8dfbf770bab2fd15863bdf29a3fc1a36af",
+        "mcw-lights-1.1.5-mc26.3fabric.jar": "88f0413c708a8c747c6acf95513b85d3ab597ce8bcfefce2f0fd7a8a07532766",
+        "mcw-paths-1.1.1-mc26.3fabric.jar": "372260f9a3a9b83d8348d297e61e46d80739d2cb6f8d5e175194e7e66cb4bc8f",
+        "mcw-roofs-2.3.3-mc26.3fabric.jar": "03c6ebcad1e7bd61329b82274096e96fd3c5dfa2e8b6e4d14d35f38742a153b0",
+        "mcw-trapdoors-1.1.5-mc26.3fabric.jar": "5aabe2b75023e641cd802ac833a3438b4530934fb3e6e4211171fbf350440263",
+        "mcw-windows-2.4.3-mc26.3fabric.jar": "84e11f8259c42a0819071963c0aab280daf8d96fec5cf8c032cd4fb7ea97a8ac",
+        "nanite-library-fabric-26.3.0.6.jar": "0e90bf08ecb6fa1fded3bcaa24723221839deeb7c360f286f7cf6614ce3cb0b1",
+        "naturalist-2.1.1-fabric-26.3.jar": "4c0a6d1633dd5ab3c76393049091aca727796f70ceffdb491b552d0612ff145c",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "simplehats-fabric-26.3-0.4.1.jar": "2a7be097200f3b606275644bd8469a4e865e018f81f972e7e966488ccde4dcb3",
+        "toms_storage_fabric-26.3-2.12.2.jar": "033856496ce7e683f26d57de4e0bd1a63907f389b9f366774e6d8f0feaef1db8",
+        "variantcraftingtables-8.1.jar": "7572ed8f7e42f5f83d940217c370a744dcb137110efa7b511b5ccb5a9caa6e1f",
+        "villagertradingplus-fabric-mc26.3-1.1.0.jar": "db8a6659fbf47aae34d5142b7342eb79fa98559db66126315fdbc0e52920647d",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "pack_audit": {
+        "advisories": 16,
+        "errors": 0
+      },
+      "packs": 28,
+      "primary": null,
+      "qa_sha256": "9204f92f9a092530ef9680cd677b5300f482723e572b0cc5b50bea54b035b2e3",
+      "replay_geometry": {
+        "candidateGeometries": 2133,
+        "originalGeometries": 2133,
+        "protocols": {
+          "2168": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 111733
+          },
+          "2169": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 111733
+          },
+          "2193": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 111733
+          },
+          "2225": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 111733
+          },
+          "2259": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 111733
+          }
+        }
+      }
+    },
+    "ln": {
+      "boots": {
+        "cold": {
+          "assertions": 12881991,
+          "checks": {
+            "ae2_cable_shapes": 729,
+            "cells_per_protocol": 114765,
+            "flag_only_states": 0,
+            "fluid_only_states": 0,
+            "naturalist_storage_slots": 15,
+            "states_per_protocol": 106573,
+            "water_cells_per_protocol": 24428
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 175.086,
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+            "java_to_first_tick_s": 33.093,
+            "six_frame_bytes": {
+              "2168": 9690906,
+              "2169": 9690906,
+              "2193": 9771274,
+              "2225": 9771393,
+              "2259": 9790931
+            }
+          },
+          "cpus": 1,
+          "done_s": 391.276,
+          "existing_server_diagnostics": {
+            "naturalist_loot_modifier": 1,
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 201.109,
+          "geyser_ready_s": 199.67,
+          "java_ready_s": 166.418,
+          "java_to_first_tick_s": 34.691,
+          "max_reported_lag_ms": 34091,
+          "overload_warnings": 6,
+          "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+          "six_frame_bytes": {
+            "2168": 9695616,
+            "2169": 9695616,
+            "2193": 9775984,
+            "2225": 9776103,
+            "2259": 9795641
+          },
+          "smallest_margin_bytes": 690119,
+          "startgame_payload_bytes": {
+            "2168": 6361887,
+            "2169": 6361887,
+            "2193": 6434746,
+            "2225": 6434747,
+            "2259": 6450371
+          },
+          "timing": {
+            "attempted": 32,
+            "conversion_ms": 31550,
+            "elapsed_ms": 106292,
+            "event_ms": 2148,
+            "prepare_ms": 72436,
+            "registered": 32,
+            "registration_ms": 713,
+            "registry_ms": 27965,
+            "vanilla_ms": 6,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 26881411,
+          "transfer_chunks_per_peer": 123
+        },
+        "warm": {
+          "assertions": 12875761,
+          "checks": {
+            "ae2_cable_shapes": 729,
+            "cells_per_protocol": 114765,
+            "flag_only_states": 0,
+            "fluid_only_states": 0,
+            "naturalist_storage_slots": 15,
+            "states_per_protocol": 106573,
+            "water_cells_per_protocol": 24428
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 145.339,
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+            "java_to_first_tick_s": 29.297,
+            "six_frame_bytes": {
+              "2168": 9690906,
+              "2169": 9690906,
+              "2193": 9771274,
+              "2225": 9771393,
+              "2259": 9790931
+            }
+          },
+          "cpus": 1,
+          "done_s": 407.376,
+          "existing_server_diagnostics": {
+            "naturalist_loot_modifier": 1,
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 204.082,
+          "geyser_ready_s": 202.426,
+          "java_ready_s": 165.514,
+          "java_to_first_tick_s": 38.568,
+          "max_reported_lag_ms": 48179,
+          "overload_warnings": 5,
+          "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+          "six_frame_bytes": {
+            "2168": 9695616,
+            "2169": 9695616,
+            "2193": 9775984,
+            "2225": 9776103,
+            "2259": 9795641
+          },
+          "smallest_margin_bytes": 690119,
+          "startgame_payload_bytes": {
+            "2168": 6361887,
+            "2169": 6361887,
+            "2193": 6434746,
+            "2225": 6434747,
+            "2259": 6450371
+          },
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 87818,
+            "event_ms": 2473,
+            "prepare_ms": 51431,
+            "registered": 32,
+            "registration_ms": 1260,
+            "registry_ms": 31312,
+            "vanilla_ms": 5,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "ln",
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "ExplorersCompass-26.3-3.3.2-neoforge.jar": "b2174affeaa64f4c923157a3217785d7947556c45c8ac30e7f1cf8ef51ba7059",
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "NaturesCompass-26.3-3.3.1-neoforge.jar": "1cc349a87e6dce2e370817a295274aad2b9fbf8ec6dba34f24bd587665aae3d5",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+        "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+        "cc-tweaked-26.3-forge-1.122.0.jar": "325b229cef596d31df447456bf0715e2599d0e41ef0aa78cbfdca78d038f0e0e",
+        "cloth-config-neoforge-26.3.172.jar": "fe2b7b9d2ba13657f324cff564397f10c06c8c78303d7cd7f082e8cd58334cc9",
+        "geckolib-neoforge-26.3-5.5.7.jar": "0ec0677c0e2f24fd5925aabe999dd2af2393662a26b16b00f688cf38838b08e3",
+        "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+        "immersive_armors-1.8.3+26.3-neoforge.jar": "8dd38cc13ae4278150dd2063aea714d543b72af44cd4f9cce6a5773134098b8b",
+        "just-hammers-neoforge-26.3.0.1.jar": "775af2807c40372873a3b44dcedcbb7356a36e22462ce147ef781f3f8011a1ee",
+        "mcw-bridges-3.1.2-mc26.3neoforge.jar": "fd3e278e3d45b9af55e9c1816fc6256b750d453468bfcd2ee3bf270a8b940749",
+        "mcw-doors-1.1.5-mc26.3neoforge.jar": "0ceb84d6dddfada6a32be7a754d6f10c5d5f22776a44e5a4ab47268ca06c264e",
+        "mcw-fences-1.2.1-mc26.3neoforge.jar": "23e94693d0d3cfa6feada58013706cfbe0d275652a9c564b68360618e1dcdf7b",
+        "mcw-furniture-3.4.2-mc26.3neoforge.jar": "bce031ec39b9148054f1f0cb457ff1b4a9c1d4920b1d4f0327bc21be81d152e2",
+        "mcw-lights-1.1.5-mc26.3neoforge.jar": "8abea1b811296991166011c19fb61d085a96c3619846cce73990ee9145c8f870",
+        "mcw-paths-1.1.1-mc26.3neoforge.jar": "b35760d4019ecc0bc3a9329a570cd8a65b86ce7c5a8371c3a6fa2486ac873d45",
+        "mcw-roofs-2.3.3-mc26.3neoforge.jar": "4795e0f0265719751996f7ec5bfeba5a506138e825875929cc91863cd650c5de",
+        "mcw-trapdoors-1.1.5-mc26.3neoforge.jar": "1195e9643ec1df8cef91d35c1f81b2034f003ddc39f9729acce4a59590c64971",
+        "mcw-windows-2.4.3-mc26.3neoforge.jar": "8410a35045a358170d7a11c859e50e1402b8ee41d0523f1c1e21daa8f352f922",
+        "nanite-library-neoforge-26.3.0.6.jar": "66bb7e4afc5b3a0c0730d89a9274634f19fc68897be3982d3fc3157fea32681c",
+        "naturalist-2.1.1-neoforge-26.3.jar": "788b37300c68755c782e9127b112c0eefc7fedf7dda6019632b73cc634fc1eb9",
+        "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+        "simplehats-neoforge-26.3-0.4.1.jar": "cf2b810448a5c3eac700e188d4ed498ae181c528e35e44533c1e868dece36122",
+        "toms_storage-26.3-2.12.4.jar": "235201a63fa3d88d8bb445b169631d01b4397a6d5fc0dc444af3a497efebb038",
+        "villagertradingplus-neoforge-mc26.3-1.1.0.jar": "b5d5b62fe7db54daa0487e32f75dda50228a4f1868830da39ab29f6d4201d3d9",
+        "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+      },
+      "pack_audit": {
+        "advisories": 4,
+        "errors": 0
+      },
+      "packs": 32,
+      "primary": null,
+      "qa_sha256": "f75adb956e053580e8e29c7bb3ab7711141b155960001bf2808b8c48b8f04722",
+      "replay_geometry": {
+        "candidateGeometries": 1950,
+        "originalGeometries": 1950,
+        "protocols": {
+          "2168": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 106573
+          },
+          "2169": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 106573
+          },
+          "2193": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 106573
+          },
+          "2225": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 106573
+          },
+          "2259": {
+            "aliased": 0,
+            "changed": 0,
+            "examples": [],
+            "extra": 0,
+            "missing": 0,
+            "overlays": 800,
+            "states": 106573
+          }
+        }
+      }
+    },
+    "naturalist207": {
+      "boots": {
+        "cold": {
+          "assertions": 352980,
+          "checks": {
+            "naturalist_storage_slots": 25
+          },
+          "cpus": 4,
+          "done_s": 63.635,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 53.624,
+          "geyser_ready_s": 53.456,
+          "java_ready_s": 39.111,
+          "java_to_first_tick_s": 14.513,
+          "max_reported_lag_ms": 3249,
+          "overload_warnings": 1,
+          "pack_set_digest": "cc668dd6b345a7874fef8eba6adc77922324d01e112f96a663c08757b459f412",
+          "six_frame_bytes": {
+            "2168": 834825,
+            "2169": 834825,
+            "2193": 915254,
+            "2225": 915376,
+            "2259": 934949
+          },
+          "smallest_margin_bytes": 9550811
+        },
+        "warm": {
+          "assertions": 351665,
+          "checks": {
+            "naturalist_storage_slots": 25
+          },
+          "cpus": 4,
+          "done_s": 61.887,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 51.162,
+          "geyser_ready_s": 51.096,
+          "java_ready_s": 37.073,
+          "java_to_first_tick_s": 14.089,
+          "max_reported_lag_ms": 3145,
+          "overload_warnings": 1,
+          "pack_set_digest": "cc668dd6b345a7874fef8eba6adc77922324d01e112f96a663c08757b459f412",
+          "six_frame_bytes": {
+            "2168": 834825,
+            "2169": 834825,
+            "2193": 915254,
+            "2225": 915376,
+            "2259": 934949
+          },
+          "smallest_margin_bytes": 9550811
+        }
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "naturalist-2.0.7-neoforge-26.3.jar": "f85d8823002483a9d2822d2fd9f3cb880809d4c2eabf1cf19e24d6a14e2874e9"
+      },
+      "pack_audit": {
+        "advisories": 0,
+        "errors": 0
+      },
+      "packs": 3,
+      "qa_sha256": "0c87867fde58fb8fd3f525ae8e928678d3820034d95132c5e566d17c68fa51fc"
+    },
+    "sf": {
+      "boots": {
+        "cold": {
+          "assertions": 678040,
+          "checks": {
+            "cc_printer_inputs": 5,
+            "native_smithing_taken": 5,
+            "permutation_fixture_java_states": 1296,
+            "reconnects": 5,
+            "vanilla_chest_reopens": 5,
+            "wired_modem": 5
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 73.104,
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+            "java_to_first_tick_s": 12.482,
+            "six_frame_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            }
+          },
+          "cpus": 1,
+          "done_s": 171.612,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 98.065,
+          "geyser_ready_s": 97.837,
+          "java_ready_s": 78.259,
+          "java_to_first_tick_s": 19.806,
+          "max_reported_lag_ms": 19363,
+          "overload_warnings": 4,
+          "pack_set_digest": "d9bebbae69fcdd204fd8c3c8d69a90fde368cd800be1ee8dfa1ad0dfab5deb8b",
+          "six_frame_bytes": {
+            "2168": 1258108,
+            "2169": 1258108,
+            "2193": 1338470,
+            "2225": 1338589,
+            "2259": 1358116
+          },
+          "smallest_margin_bytes": 9127644,
+          "timing": {
+            "attempted": 3,
+            "conversion_ms": 3902,
+            "elapsed_ms": 36095,
+            "event_ms": 266,
+            "prepare_ms": 16615,
+            "registered": 3,
+            "registration_ms": 1,
+            "registry_ms": 14397,
+            "vanilla_ms": 7897,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 1669390,
+          "transfer_chunks_per_peer": 9
+        },
+        "warm": {
+          "assertions": 678550,
+          "checks": {
+            "cc_printer_inputs": 5,
+            "native_smithing_taken": 5,
+            "permutation_fixture_java_states": 1296,
+            "reconnects": 5,
+            "vanilla_chest_reopens": 5,
+            "wired_modem": 5
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 62.547,
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+            "java_to_first_tick_s": 13.178,
+            "six_frame_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            }
+          },
+          "cpus": 1,
+          "done_s": 181.019,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 107.167,
+          "geyser_ready_s": 106.999,
+          "java_ready_s": 82.011,
+          "java_to_first_tick_s": 25.156,
+          "max_reported_lag_ms": 24935,
+          "overload_warnings": 4,
+          "pack_set_digest": "d9bebbae69fcdd204fd8c3c8d69a90fde368cd800be1ee8dfa1ad0dfab5deb8b",
+          "six_frame_bytes": {
+            "2168": 1258108,
+            "2169": 1258108,
+            "2193": 1338470,
+            "2225": 1338589,
+            "2259": 1358116
+          },
+          "smallest_margin_bytes": 9127644,
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 31478,
+            "event_ms": 376,
+            "prepare_ms": 6131,
+            "registered": 3,
+            "registration_ms": 38,
+            "registry_ms": 20732,
+            "vanilla_ms": 96,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "sf",
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "cc-tweaked-26.3-fabric-1.122.0.jar": "bc4ffd94f056985f21098a74a2b1a9841250562671464b9d74e8bf242ba2025f",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b"
+      },
+      "pack_audit": {
+        "advisories": 0,
+        "errors": 0
+      },
+      "packs": 3,
+      "primary": null,
+      "qa_sha256": "f98a5ef86b42bd60835d58769a93a43b70b244c69334d462b2a5533be5541170"
+    },
+    "smithing-optout-fabric": {
+      "boots": {
+        "cold": {
+          "assertions": 677193,
+          "checks": {
+            "no_smithing_form": 5,
+            "separate_synthetic_native_upgrade": 5
+          },
+          "cpus": 1,
+          "done_s": 160.304,
+          "existing_server_diagnostics": {},
+          "first_tick_s": 94.192,
+          "geyser_ready_s": 93.905,
+          "java_ready_s": 74.869,
+          "java_to_first_tick_s": 19.323,
+          "max_reported_lag_ms": 18713,
+          "overload_warnings": 4,
+          "pack_set_digest": "0d0440c64a7ae3208bdef4dac37885e3d2265588444fdf842cd4a0d2df8de0f6",
+          "six_frame_bytes": {
+            "2168": 1258108,
+            "2169": 1258108,
+            "2193": 1338470,
+            "2225": 1338589,
+            "2259": 1358116
+          },
+          "smallest_margin_bytes": 9127644
+        }
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "mods": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "cc-tweaked-26.3-fabric-1.122.0.jar": "bc4ffd94f056985f21098a74a2b1a9841250562671464b9d74e8bf242ba2025f",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b"
+      },
+      "pack_audit": {
+        "advisories": 0,
+        "errors": 0
+      },
+      "packs": 3,
+      "qa_sha256": "8840238d3a0ae1c05307762cb8bf69ef0a1a46910c4675ec71600adf17b2154a"
+    },
+    "smithing-optout-neoforge": {
+      "boots": {
+        "cold": {
+          "assertions": 676631,
+          "checks": {
+            "no_smithing_form": 5,
+            "separate_synthetic_native_upgrade": 5
+          },
+          "cpus": 1,
+          "done_s": 163.206,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 95.289,
+          "geyser_ready_s": 94.226,
+          "java_ready_s": 73.411,
+          "java_to_first_tick_s": 21.878,
+          "max_reported_lag_ms": 8937,
+          "overload_warnings": 3,
+          "pack_set_digest": "b9b1f11843028dca54ba423155edf7aec1a3e525bef776e6332de18be259a32a",
+          "six_frame_bytes": {
+            "2168": 1258108,
+            "2169": 1258108,
+            "2193": 1338470,
+            "2225": 1338589,
+            "2259": 1358116
+          },
+          "smallest_margin_bytes": 9127644
+        }
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "cc-tweaked-26.3-forge-1.122.0.jar": "325b229cef596d31df447456bf0715e2599d0e41ef0aa78cbfdca78d038f0e0e"
+      },
+      "pack_audit": {
+        "advisories": 0,
+        "errors": 0
+      },
+      "packs": 4,
+      "qa_sha256": "424d160bb7e4d53efc4d53f43e0117558a244875bed748a9360a6ce623379439"
+    },
+    "sn": {
+      "boots": {
+        "cold": {
+          "assertions": 678570,
+          "checks": {
+            "cc_printer_inputs": 5,
+            "native_smithing_taken": 5,
+            "permutation_fixture_java_states": 1296,
+            "reconnects": 5,
+            "vanilla_chest_reopens": 5,
+            "wired_modem": 5
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 64.952,
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+            "java_to_first_tick_s": 12.777,
+            "six_frame_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            }
+          },
+          "cpus": 1,
+          "done_s": 197.99,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 124.245,
+          "geyser_ready_s": 123.482,
+          "java_ready_s": 100.785,
+          "java_to_first_tick_s": 23.46,
+          "max_reported_lag_ms": 6912,
+          "overload_warnings": 4,
+          "pack_set_digest": "b9b1f11843028dca54ba423155edf7aec1a3e525bef776e6332de18be259a32a",
+          "six_frame_bytes": {
+            "2168": 1258108,
+            "2169": 1258108,
+            "2193": 1338470,
+            "2225": 1338589,
+            "2259": 1358116
+          },
+          "smallest_margin_bytes": 9127644,
+          "timing": {
+            "attempted": 4,
+            "conversion_ms": 7135,
+            "elapsed_ms": 35285,
+            "event_ms": 215,
+            "prepare_ms": 12159,
+            "registered": 4,
+            "registration_ms": 17,
+            "registry_ms": 19303,
+            "vanilla_ms": 3,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 1749077,
+          "transfer_chunks_per_peer": 10
+        },
+        "warm": {
+          "assertions": 677406,
+          "checks": {
+            "cc_printer_inputs": 5,
+            "native_smithing_taken": 5,
+            "permutation_fixture_java_states": 1296,
+            "reconnects": 5,
+            "vanilla_chest_reopens": 5,
+            "wired_modem": 5
+          },
+          "cp45_public_reference": {
+            "geyser_ready_s": 56.494,
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+            "java_to_first_tick_s": 12.808,
+            "six_frame_bytes": {
+              "2168": 1258108,
+              "2169": 1258108,
+              "2193": 1338470,
+              "2225": 1338589,
+              "2259": 1358116
+            }
+          },
+          "cpus": 1,
+          "done_s": 186.692,
+          "existing_server_diagnostics": {
+            "neoforge_debug_appender": 1
+          },
+          "first_tick_s": 109.325,
+          "geyser_ready_s": 108.556,
+          "java_ready_s": 88.181,
+          "java_to_first_tick_s": 21.144,
+          "max_reported_lag_ms": 12471,
+          "overload_warnings": 3,
+          "pack_set_digest": "b9b1f11843028dca54ba423155edf7aec1a3e525bef776e6332de18be259a32a",
+          "six_frame_bytes": {
+            "2168": 1258108,
+            "2169": 1258108,
+            "2193": 1338470,
+            "2225": 1338589,
+            "2259": 1358116
+          },
+          "smallest_margin_bytes": 9127644,
+          "timing": {
+            "attempted": 0,
+            "conversion_ms": 0,
+            "elapsed_ms": 26703,
+            "event_ms": 233,
+            "prepare_ms": 6830,
+            "registered": 4,
+            "registration_ms": 31,
+            "registry_ms": 16748,
+            "vanilla_ms": 1,
+            "wait_ms": 0
+          },
+          "transfer_bytes_per_peer": 0,
+          "transfer_chunks_per_peer": 0
+        }
+      },
+      "fixture": "sn",
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "mods": {
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "cc-tweaked-26.3-forge-1.122.0.jar": "325b229cef596d31df447456bf0715e2599d0e41ef0aa78cbfdca78d038f0e0e"
+      },
+      "pack_audit": {
+        "advisories": 0,
+        "errors": 0
+      },
+      "packs": 4,
+      "primary": null,
+      "qa_sha256": "1f29ff3e4b1d85f737482c7c6a2350e46d0132bce88210a70a7bd8a098a4d113"
+    }
+  },
+  "isolated_repeat": {
+    "fabric": {
+      "builds": {
+        "candidate": {
+          "boots": {
+            "cold": {
+              "assertions": 1175,
+              "conversion_wait_ms": 0,
+              "cpus": 1,
+              "done_s": 274.251,
+              "existing_server_diagnostics": {},
+              "first_tick_s": 256.031,
+              "geyser_ready_s": 255.77,
+              "java_ready_s": 203.147,
+              "java_to_first_tick_s": 52.884,
+              "max_reported_lag_ms": 52473,
+              "overload_warnings": 1,
+              "pack_set_digest": "43dddcbf0df2db2311daca1fa28294886a29a5c9f3155a0cc922d0b6bdef5084",
+              "prepare_definitions_ms": 13850,
+              "prepared_definitions": 743,
+              "process_cost": {
+                "cpu_system_s": 21.884,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 248.965,
+                "wall_s": 278.02
+              },
+              "registered_blocks": 750,
+              "registered_items": 4372,
+              "reused_packs": 0,
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              },
+              "smallest_margin_bytes": 789179,
+              "startgame_payload_bytes": {
+                "2168": 6165663,
+                "2169": 6165663,
+                "2193": 6238522,
+                "2225": 6238523,
+                "2259": 6254147
+              },
+              "status": "passed"
+            },
+            "warm": {
+              "assertions": 1175,
+              "cpus": 1,
+              "done_s": 235.524,
+              "existing_server_diagnostics": {},
+              "first_tick_s": 211.86,
+              "geyser_ready_s": 211.594,
+              "java_ready_s": 166.05,
+              "java_to_first_tick_s": 45.81,
+              "max_reported_lag_ms": 45513,
+              "overload_warnings": 1,
+              "pack_set_digest": "43dddcbf0df2db2311daca1fa28294886a29a5c9f3155a0cc922d0b6bdef5084",
+              "prepare_definitions_ms": 13852,
+              "prepared_definitions": 743,
+              "process_cost": {
+                "cpu_system_s": 18.358,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 211.758,
+                "wall_s": 239.435
+              },
+              "registered_blocks": 750,
+              "registered_items": 4372,
+              "reused_packs": 28,
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              },
+              "smallest_margin_bytes": 789179,
+              "startgame_payload_bytes": {
+                "2168": 6165663,
+                "2169": 6165663,
+                "2193": 6238522,
+                "2225": 6238523,
+                "2259": 6254147
+              },
+              "status": "passed"
+            }
+          },
+          "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+        },
+        "cp45": {
+          "boots": {
+            "cold": {
+              "assertions": 1175,
+              "conversion_wait_ms": 0,
+              "cpus": 1,
+              "done_s": 237.407,
+              "existing_server_diagnostics": {},
+              "first_tick_s": 219.786,
+              "geyser_ready_s": 219.04,
+              "java_ready_s": 186.821,
+              "java_to_first_tick_s": 32.965,
+              "max_reported_lag_ms": 32258,
+              "overload_warnings": 1,
+              "pack_set_digest": "d927d9e34b324f6cf8fa288aa5cad735d0e9651f57490be73933fee411b1da05",
+              "prepare_definitions_ms": 13333,
+              "prepared_definitions": 743,
+              "process_cost": {
+                "cpu_system_s": 19.895,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 213.878,
+                "wall_s": 241.079
+              },
+              "registered_blocks": 750,
+              "registered_items": 4372,
+              "reused_packs": 0,
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              },
+              "smallest_margin_bytes": 795101,
+              "startgame_payload_bytes": {
+                "2168": 6165591,
+                "2169": 6165591,
+                "2193": 6238450,
+                "2225": 6238451,
+                "2259": 6254075
+              },
+              "status": "passed"
+            },
+            "warm": {
+              "assertions": 1175,
+              "cpus": 1,
+              "done_s": 200.083,
+              "existing_server_diagnostics": {},
+              "first_tick_s": 179.104,
+              "geyser_ready_s": 178.942,
+              "java_ready_s": 140.443,
+              "java_to_first_tick_s": 38.661,
+              "max_reported_lag_ms": 38480,
+              "overload_warnings": 1,
+              "pack_set_digest": "d927d9e34b324f6cf8fa288aa5cad735d0e9651f57490be73933fee411b1da05",
+              "prepare_definitions_ms": 11891,
+              "prepared_definitions": 743,
+              "process_cost": {
+                "cpu_system_s": 16.481,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 178.989,
+                "wall_s": 204.087
+              },
+              "registered_blocks": 750,
+              "registered_items": 4372,
+              "reused_packs": 28,
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              },
+              "smallest_margin_bytes": 795101,
+              "startgame_payload_bytes": {
+                "2168": 6165591,
+                "2169": 6165591,
+                "2193": 6238450,
+                "2225": 6238451,
+                "2259": 6254075
+              },
+              "status": "passed"
+            }
+          },
+          "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+        }
+      },
+      "dependencies": {
+        "ExplorersCompass-26.3-2.5.2-fabric.jar": "0524c71d3da36a249d8cf01745e2c60ebb5b7005515879f9efde9a329b9287cb",
+        "ExtendedDrawers-5.2.0+mc.26.3.jar": "dd21430c23a35befcd97aad929ba884337d36504c7710a779723039c8a16feb7",
+        "FarmersDelight-26.3-3.6.31+refabricated.jar": "afceb0a2199409edc71eb34da59bbb39650e9e8e3b66cbb7f0288de0cf03f62b",
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "NaturesCompass-26.3-2.5.1-fabric.jar": "ea2ec4407489fea9662759c1693ca911ed3f6cdf7b558102e6ecbe77d4c97618",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "cc-tweaked-26.3-fabric-1.122.0.jar": "bc4ffd94f056985f21098a74a2b1a9841250562671464b9d74e8bf242ba2025f",
+        "cloth-config-fabric-26.3.172.jar": "2e992b7e2311c4c652b64798924f24e021b4207314bc80e3e7a6ee99a0143529",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "geckolib-fabric-26.3-5.5.7.jar": "0e397991dae6e1aee9a342f80b740fe4fef6d161dc8abe694c6a555317163f82",
+        "graveyard-FABRIC-4.0.0+mc26.3.jar": "9da9acf4745db3c7ff326190b35cc31a3d947a856a442962c2f376d963f3ee3f",
+        "immersive_armors-1.8.3+26.3-fabric.jar": "e625dec83867eeda15031784f12757c244cc7655ded4ebe81e712c22d36621a1",
+        "just-hammers-fabric-26.3.0.1.jar": "83f1c1f02d902331c1f0d0f0840f4b814c9f116e452dc5fc57674d186e32b4fc",
+        "mcw-bridges-3.1.2-mc26.3fabric.jar": "10b3b5a40f47fbd367c7860e53d361d0e67877654508fb5ef42950518dbbc050",
+        "mcw-doors-1.1.5-mc26.3fabric.jar": "b3c64f8edf800171dbc69004dc395c90eb3bf2ebef15ebbea1cb7852c2ddadfb",
+        "mcw-fences-1.2.1-mc26.3fabric.jar": "a27fb14e30b8c5ce3fc224a010dc8dabbac4804bfc888ad5ca32682a8d371dcb",
+        "mcw-furniture-3.4.2-mc26.3fabric.jar": "cf5cd30cb19976260803427b6ff47a8dfbf770bab2fd15863bdf29a3fc1a36af",
+        "mcw-lights-1.1.5-mc26.3fabric.jar": "88f0413c708a8c747c6acf95513b85d3ab597ce8bcfefce2f0fd7a8a07532766",
+        "mcw-paths-1.1.1-mc26.3fabric.jar": "372260f9a3a9b83d8348d297e61e46d80739d2cb6f8d5e175194e7e66cb4bc8f",
+        "mcw-roofs-2.3.3-mc26.3fabric.jar": "03c6ebcad1e7bd61329b82274096e96fd3c5dfa2e8b6e4d14d35f38742a153b0",
+        "mcw-trapdoors-1.1.5-mc26.3fabric.jar": "5aabe2b75023e641cd802ac833a3438b4530934fb3e6e4211171fbf350440263",
+        "mcw-windows-2.4.3-mc26.3fabric.jar": "84e11f8259c42a0819071963c0aab280daf8d96fec5cf8c032cd4fb7ea97a8ac",
+        "nanite-library-fabric-26.3.0.6.jar": "0e90bf08ecb6fa1fded3bcaa24723221839deeb7c360f286f7cf6614ce3cb0b1",
+        "naturalist-2.1.1-fabric-26.3.jar": "4c0a6d1633dd5ab3c76393049091aca727796f70ceffdb491b552d0612ff145c",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "simplehats-fabric-26.3-0.4.1.jar": "2a7be097200f3b606275644bd8469a4e865e018f81f972e7e966488ccde4dcb3",
+        "toms_storage_fabric-26.3-2.12.2.jar": "033856496ce7e683f26d57de4e0bd1a63907f389b9f366774e6d8f0feaef1db8",
+        "variantcraftingtables-8.1.jar": "7572ed8f7e42f5f83d940217c370a744dcb137110efa7b511b5ccb5a9caa6e1f",
+        "villagertradingplus-fabric-mc26.3-1.1.0.jar": "db8a6659fbf47aae34d5142b7342eb79fa98559db66126315fdbc0e52920647d",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0"
+    },
+    "neoforge": {
+      "builds": {
+        "candidate": {
+          "boots": {
+            "cold": {
+              "assertions": 1120,
+              "conversion_wait_ms": 0,
+              "cpus": 1,
+              "done_s": 269.936,
+              "existing_server_diagnostics": {
+                "naturalist_loot_modifier": 1,
+                "neoforge_debug_appender": 1
+              },
+              "first_tick_s": 253.504,
+              "geyser_ready_s": 252.124,
+              "java_ready_s": 208.443,
+              "java_to_first_tick_s": 45.061,
+              "max_reported_lag_ms": 4695,
+              "overload_warnings": 1,
+              "pack_set_digest": "c601cf0c3b41dde71d97949b5ffa1e784ec46fd2fddc05feb356f2f56c6c83bf",
+              "prepare_definitions_ms": 13157,
+              "prepared_definitions": 633,
+              "process_cost": {
+                "cpu_system_s": 22.27,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 241.732,
+                "wall_s": 273.78
+              },
+              "registered_blocks": 641,
+              "registered_items": 4294,
+              "reused_packs": 0,
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              },
+              "smallest_margin_bytes": 690119,
+              "startgame_payload_bytes": {
+                "2168": 6361887,
+                "2169": 6361887,
+                "2193": 6434746,
+                "2225": 6434747,
+                "2259": 6450371
+              },
+              "status": "passed"
+            },
+            "warm": {
+              "assertions": 1120,
+              "cpus": 1,
+              "done_s": 221.906,
+              "existing_server_diagnostics": {
+                "naturalist_loot_modifier": 1,
+                "neoforge_debug_appender": 1
+              },
+              "first_tick_s": 202.859,
+              "geyser_ready_s": 200.921,
+              "java_ready_s": 163.449,
+              "java_to_first_tick_s": 39.41,
+              "max_reported_lag_ms": 5919,
+              "overload_warnings": 1,
+              "pack_set_digest": "c601cf0c3b41dde71d97949b5ffa1e784ec46fd2fddc05feb356f2f56c6c83bf",
+              "prepare_definitions_ms": 12386,
+              "prepared_definitions": 633,
+              "process_cost": {
+                "cpu_system_s": 17.311,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 198.92,
+                "wall_s": 225.496
+              },
+              "registered_blocks": 641,
+              "registered_items": 4294,
+              "reused_packs": 32,
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              },
+              "smallest_margin_bytes": 690119,
+              "startgame_payload_bytes": {
+                "2168": 6361887,
+                "2169": 6361887,
+                "2193": 6434746,
+                "2225": 6434747,
+                "2259": 6450371
+              },
+              "status": "passed"
+            }
+          },
+          "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+        },
+        "cp45": {
+          "boots": {
+            "cold": {
+              "assertions": 1120,
+              "conversion_wait_ms": 0,
+              "cpus": 1,
+              "done_s": 232.108,
+              "existing_server_diagnostics": {
+                "naturalist_loot_modifier": 1,
+                "neoforge_debug_appender": 1
+              },
+              "first_tick_s": 214.293,
+              "geyser_ready_s": 212.349,
+              "java_ready_s": 177.536,
+              "java_to_first_tick_s": 36.757,
+              "max_reported_lag_ms": 5719,
+              "overload_warnings": 1,
+              "pack_set_digest": "267c7449f37da1a5ef6c2e57f2f17556691b2cd1b319636b1e7fe1da396dad60",
+              "prepare_definitions_ms": 9100,
+              "prepared_definitions": 633,
+              "process_cost": {
+                "cpu_system_s": 17.878,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 209.554,
+                "wall_s": 235.779
+              },
+              "registered_blocks": 641,
+              "registered_items": 4294,
+              "reused_packs": 0,
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              },
+              "smallest_margin_bytes": 694829,
+              "startgame_payload_bytes": {
+                "2168": 6361779,
+                "2169": 6361779,
+                "2193": 6434638,
+                "2225": 6434639,
+                "2259": 6450263
+              },
+              "status": "passed"
+            },
+            "warm": {
+              "assertions": 1120,
+              "cpus": 1,
+              "done_s": 215.68,
+              "existing_server_diagnostics": {
+                "naturalist_loot_modifier": 1,
+                "neoforge_debug_appender": 1
+              },
+              "first_tick_s": 201.195,
+              "geyser_ready_s": 198.928,
+              "java_ready_s": 159.396,
+              "java_to_first_tick_s": 41.799,
+              "max_reported_lag_ms": 3806,
+              "overload_warnings": 1,
+              "pack_set_digest": "267c7449f37da1a5ef6c2e57f2f17556691b2cd1b319636b1e7fe1da396dad60",
+              "prepare_definitions_ms": 10875,
+              "prepared_definitions": 633,
+              "process_cost": {
+                "cpu_system_s": 16.902,
+                "cpu_throttled_s": 0.0,
+                "cpu_user_s": 192.017,
+                "wall_s": 219.391
+              },
+              "registered_blocks": 641,
+              "registered_items": 4294,
+              "reused_packs": 32,
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              },
+              "smallest_margin_bytes": 694829,
+              "startgame_payload_bytes": {
+                "2168": 6361779,
+                "2169": 6361779,
+                "2193": 6434638,
+                "2225": 6434639,
+                "2259": 6450263
+              },
+              "status": "passed"
+            }
+          },
+          "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+        }
+      },
+      "dependencies": {
+        "ExplorersCompass-26.3-3.3.2-neoforge.jar": "b2174affeaa64f4c923157a3217785d7947556c45c8ac30e7f1cf8ef51ba7059",
+        "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "NaturesCompass-26.3-3.3.1-neoforge.jar": "1cc349a87e6dce2e370817a295274aad2b9fbf8ec6dba34f24bd587665aae3d5",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+        "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+        "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+        "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+        "cc-tweaked-26.3-forge-1.122.0.jar": "325b229cef596d31df447456bf0715e2599d0e41ef0aa78cbfdca78d038f0e0e",
+        "cloth-config-neoforge-26.3.172.jar": "fe2b7b9d2ba13657f324cff564397f10c06c8c78303d7cd7f082e8cd58334cc9",
+        "geckolib-neoforge-26.3-5.5.7.jar": "0ec0677c0e2f24fd5925aabe999dd2af2393662a26b16b00f688cf38838b08e3",
+        "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+        "immersive_armors-1.8.3+26.3-neoforge.jar": "8dd38cc13ae4278150dd2063aea714d543b72af44cd4f9cce6a5773134098b8b",
+        "just-hammers-neoforge-26.3.0.1.jar": "775af2807c40372873a3b44dcedcbb7356a36e22462ce147ef781f3f8011a1ee",
+        "mcw-bridges-3.1.2-mc26.3neoforge.jar": "fd3e278e3d45b9af55e9c1816fc6256b750d453468bfcd2ee3bf270a8b940749",
+        "mcw-doors-1.1.5-mc26.3neoforge.jar": "0ceb84d6dddfada6a32be7a754d6f10c5d5f22776a44e5a4ab47268ca06c264e",
+        "mcw-fences-1.2.1-mc26.3neoforge.jar": "23e94693d0d3cfa6feada58013706cfbe0d275652a9c564b68360618e1dcdf7b",
+        "mcw-furniture-3.4.2-mc26.3neoforge.jar": "bce031ec39b9148054f1f0cb457ff1b4a9c1d4920b1d4f0327bc21be81d152e2",
+        "mcw-lights-1.1.5-mc26.3neoforge.jar": "8abea1b811296991166011c19fb61d085a96c3619846cce73990ee9145c8f870",
+        "mcw-paths-1.1.1-mc26.3neoforge.jar": "b35760d4019ecc0bc3a9329a570cd8a65b86ce7c5a8371c3a6fa2486ac873d45",
+        "mcw-roofs-2.3.3-mc26.3neoforge.jar": "4795e0f0265719751996f7ec5bfeba5a506138e825875929cc91863cd650c5de",
+        "mcw-trapdoors-1.1.5-mc26.3neoforge.jar": "1195e9643ec1df8cef91d35c1f81b2034f003ddc39f9729acce4a59590c64971",
+        "mcw-windows-2.4.3-mc26.3neoforge.jar": "8410a35045a358170d7a11c859e50e1402b8ee41d0523f1c1e21daa8f352f922",
+        "nanite-library-neoforge-26.3.0.6.jar": "66bb7e4afc5b3a0c0730d89a9274634f19fc68897be3982d3fc3157fea32681c",
+        "naturalist-2.1.1-neoforge-26.3.jar": "788b37300c68755c782e9127b112c0eefc7fedf7dda6019632b73cc634fc1eb9",
+        "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+        "simplehats-neoforge-26.3-0.4.1.jar": "cf2b810448a5c3eac700e188d4ed498ae181c528e35e44533c1e868dece36122",
+        "toms_storage-26.3-2.12.4.jar": "235201a63fa3d88d8bb445b169631d01b4397a6d5fc0dc444af3a497efebb038",
+        "villagertradingplus-neoforge-mc26.3-1.1.0.jar": "b5d5b62fe7db54daa0487e32f75dda50228a4f1868830da39ab29f6d4201d3d9",
+        "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+      },
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059"
+    }
+  },
+  "java_edition": "26.3",
+  "limits": {
+    "six_frame_budget": 10485760,
+    "watchdog_ms": 60000
+  },
+  "neo32_delta": {
+    "2168": {
+      "affected_states": 9,
+      "changed_definitions": [
+        "ae2:quartz_glass",
+        "ae2:quartz_vibrant_glass",
+        "mcwwindows:one_way_glass",
+        "naturalist:azure_froglass",
+        "naturalist:crimson_froglass",
+        "naturalist:verdant_froglass"
+      ],
+      "definitions": 641,
+      "extra_states": 0,
+      "missing_states": 0,
+      "other_changes": 0,
+      "permutations": 12151,
+      "states": 106573
+    },
+    "2169": {
+      "affected_states": 9,
+      "changed_definitions": [
+        "ae2:quartz_glass",
+        "ae2:quartz_vibrant_glass",
+        "mcwwindows:one_way_glass",
+        "naturalist:azure_froglass",
+        "naturalist:crimson_froglass",
+        "naturalist:verdant_froglass"
+      ],
+      "definitions": 641,
+      "extra_states": 0,
+      "missing_states": 0,
+      "other_changes": 0,
+      "permutations": 12151,
+      "states": 106573
+    },
+    "2193": {
+      "affected_states": 9,
+      "changed_definitions": [
+        "ae2:quartz_glass",
+        "ae2:quartz_vibrant_glass",
+        "mcwwindows:one_way_glass",
+        "naturalist:azure_froglass",
+        "naturalist:crimson_froglass",
+        "naturalist:verdant_froglass"
+      ],
+      "definitions": 739,
+      "extra_states": 0,
+      "missing_states": 0,
+      "other_changes": 0,
+      "permutations": 12158,
+      "states": 106573
+    },
+    "2225": {
+      "affected_states": 9,
+      "changed_definitions": [
+        "ae2:quartz_glass",
+        "ae2:quartz_vibrant_glass",
+        "mcwwindows:one_way_glass",
+        "naturalist:azure_froglass",
+        "naturalist:crimson_froglass",
+        "naturalist:verdant_froglass"
+      ],
+      "definitions": 739,
+      "extra_states": 0,
+      "missing_states": 0,
+      "other_changes": 0,
+      "permutations": 12158,
+      "states": 106573
+    },
+    "2259": {
+      "affected_states": 9,
+      "changed_definitions": [
+        "ae2:quartz_glass",
+        "ae2:quartz_vibrant_glass",
+        "mcwwindows:one_way_glass",
+        "naturalist:azure_froglass",
+        "naturalist:crimson_froglass",
+        "naturalist:verdant_froglass"
+      ],
+      "definitions": 766,
+      "extra_states": 0,
+      "missing_states": 0,
+      "other_changes": 0,
+      "permutations": 12158,
+      "states": 106573
+    }
+  },
+  "pack_review": {
+    "lf": {
+      "advisories": [
+        "Check vanilla Bedrock texture iron_chain on mcwlights:chain_wall_lantern",
+        "Check vanilla Bedrock texture missingno on mcwdoors:garage_gray_door",
+        "Check vanilla Bedrock texture red_sandstone_bottom on mcwwindows:quartz_window2",
+        "Check vanilla Bedrock texture red_sandstone_top on mcwfences:deepslate_brick_grass_topped_wall",
+        "No sound asset supplied for registered event mcwdoors:garage",
+        "No sound asset supplied for registered event mcwdoors:shoji",
+        "No sound asset supplied for registered event mcwfurnitures:cabinet_close",
+        "No sound asset supplied for registered event mcwfurnitures:cabinet_open",
+        "No sound asset supplied for registered event mcwfurnitures:drawer_close",
+        "No sound asset supplied for registered event mcwfurnitures:drawer_open",
+        "No sound asset supplied for registered event mcwwindows:bars_close",
+        "No sound asset supplied for registered event mcwwindows:bars_open",
+        "No sound asset supplied for registered event mcwwindows:blinds_close",
+        "No sound asset supplied for registered event mcwwindows:blinds_open",
+        "No sound asset supplied for registered event mcwwindows:window_close",
+        "No sound asset supplied for registered event mcwwindows:window_open"
+      ],
+      "errors": 0,
+      "example_differences": [],
+      "new_advisory_keys": 0,
+      "summary": "28 packs, 2145 geometries, 23 attachables, 5 wire captures, 12 actors, 20 loops, 84 vanilla texture keys verified, 0 errors, 16 advisories"
+    },
+    "ln": {
+      "advisories": [
+        "Check vanilla Bedrock texture iron_chain on mcwlights:chain_wall_lantern",
+        "Check vanilla Bedrock texture missingno on mcwdoors:garage_gray_door",
+        "Check vanilla Bedrock texture red_sandstone_bottom on mcwwindows:quartz_window2",
+        "Check vanilla Bedrock texture red_sandstone_top on mcwfences:deepslate_brick_grass_topped_wall"
+      ],
+      "errors": 0,
+      "example_differences": [],
+      "new_advisory_keys": 0,
+      "summary": "32 packs, 1950 geometries, 23 attachables, 5 wire captures, 0 actors, 0 loops, 71 vanilla texture keys verified, 0 errors, 4 advisories"
+    },
+    "sf": {
+      "advisories": [],
+      "errors": 0,
+      "example_differences": [],
+      "new_advisory_keys": 0,
+      "summary": "3 packs, 61 geometries, 16 attachables, 5 wire captures, 0 actors, 0 loops, 4 vanilla texture keys verified, 0 errors, 0 advisories"
+    },
+    "sn": {
+      "advisories": [],
+      "errors": 0,
+      "example_differences": [],
+      "new_advisory_keys": 0,
+      "summary": "4 packs, 61 geometries, 16 attachables, 5 wire captures, 0 actors, 0 loops, 4 vanilla texture keys verified, 0 errors, 0 advisories"
+    }
+  },
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "retail_bedrock": false,
+  "runtime": "Private loopback dedicated servers, simulated post-auth peers, real codecs. No retail client or player authentication tested.",
+  "startup_probes": {
+    "large": {
+      "fabric": {
+        "builds": {
+          "candidate": {
+            "boots": {
+              "cold": {
+                "assertions": 1175,
+                "conversion_wait_ms": 0,
+                "cpus": 1,
+                "done_s": 229.632,
+                "existing_server_diagnostics": {},
+                "first_tick_s": 210.803,
+                "geyser_ready_s": 210.514,
+                "java_ready_s": 171.758,
+                "java_to_first_tick_s": 39.045,
+                "max_reported_lag_ms": 38636,
+                "overload_warnings": 1,
+                "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+                "prepare_definitions_ms": 9855,
+                "prepared_definitions": 743,
+                "registered_blocks": 750,
+                "registered_items": 4372,
+                "reused_packs": 0,
+                "six_frame_bytes": {
+                  "2168": 9596558,
+                  "2169": 9596558,
+                  "2193": 9676927,
+                  "2225": 9677046,
+                  "2259": 9696581
+                },
+                "smallest_margin_bytes": 789179,
+                "startgame_payload_bytes": {
+                  "2168": 6165663,
+                  "2169": 6165663,
+                  "2193": 6238522,
+                  "2225": 6238523,
+                  "2259": 6254147
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 1175,
+                "cpus": 1,
+                "done_s": 213.375,
+                "existing_server_diagnostics": {},
+                "first_tick_s": 196.491,
+                "geyser_ready_s": 196.125,
+                "java_ready_s": 154.013,
+                "java_to_first_tick_s": 42.478,
+                "max_reported_lag_ms": 42146,
+                "overload_warnings": 1,
+                "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+                "prepare_definitions_ms": 10090,
+                "prepared_definitions": 743,
+                "registered_blocks": 750,
+                "registered_items": 4372,
+                "reused_packs": 28,
+                "six_frame_bytes": {
+                  "2168": 9596558,
+                  "2169": 9596558,
+                  "2193": 9676927,
+                  "2225": 9677046,
+                  "2259": 9696581
+                },
+                "smallest_margin_bytes": 789179,
+                "startgame_payload_bytes": {
+                  "2168": 6165663,
+                  "2169": 6165663,
+                  "2193": 6238522,
+                  "2225": 6238523,
+                  "2259": 6254147
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+          },
+          "cp45": {
+            "boots": {
+              "cold": {
+                "assertions": 1175,
+                "conversion_wait_ms": 0,
+                "cpus": 1,
+                "done_s": 215.877,
+                "existing_server_diagnostics": {},
+                "first_tick_s": 198.854,
+                "geyser_ready_s": 198.68,
+                "java_ready_s": 160.329,
+                "java_to_first_tick_s": 38.525,
+                "max_reported_lag_ms": 38117,
+                "overload_warnings": 1,
+                "pack_set_digest": "b7a24d26f99da463763cf0eaa640e5f098196bb1df1945d5f9a244eb3acede76",
+                "prepare_definitions_ms": 10453,
+                "prepared_definitions": 743,
+                "registered_blocks": 750,
+                "registered_items": 4372,
+                "reused_packs": 0,
+                "six_frame_bytes": {
+                  "2168": 9590636,
+                  "2169": 9590636,
+                  "2193": 9671005,
+                  "2225": 9671124,
+                  "2259": 9690659
+                },
+                "smallest_margin_bytes": 795101,
+                "startgame_payload_bytes": {
+                  "2168": 6165591,
+                  "2169": 6165591,
+                  "2193": 6238450,
+                  "2225": 6238451,
+                  "2259": 6254075
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 1175,
+                "cpus": 1,
+                "done_s": 201.239,
+                "existing_server_diagnostics": {},
+                "first_tick_s": 168.67,
+                "geyser_ready_s": 168.438,
+                "java_ready_s": 124.447,
+                "java_to_first_tick_s": 44.223,
+                "max_reported_lag_ms": 43362,
+                "overload_warnings": 1,
+                "pack_set_digest": "b7a24d26f99da463763cf0eaa640e5f098196bb1df1945d5f9a244eb3acede76",
+                "prepare_definitions_ms": 10077,
+                "prepared_definitions": 743,
+                "registered_blocks": 750,
+                "registered_items": 4372,
+                "reused_packs": 28,
+                "six_frame_bytes": {
+                  "2168": 9590636,
+                  "2169": 9590636,
+                  "2193": 9671005,
+                  "2225": 9671124,
+                  "2259": 9690659
+                },
+                "smallest_margin_bytes": 795101,
+                "startgame_payload_bytes": {
+                  "2168": 6165591,
+                  "2169": 6165591,
+                  "2193": 6238450,
+                  "2225": 6238451,
+                  "2259": 6254075
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+          }
+        },
+        "dependencies": {
+          "ExplorersCompass-26.3-2.5.2-fabric.jar": "0524c71d3da36a249d8cf01745e2c60ebb5b7005515879f9efde9a329b9287cb",
+          "ExtendedDrawers-5.2.0+mc.26.3.jar": "dd21430c23a35befcd97aad929ba884337d36504c7710a779723039c8a16feb7",
+          "FarmersDelight-26.3-3.6.31+refabricated.jar": "afceb0a2199409edc71eb34da59bbb39650e9e8e3b66cbb7f0288de0cf03f62b",
+          "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+          "NaturesCompass-26.3-2.5.1-fabric.jar": "ea2ec4407489fea9662759c1693ca911ed3f6cdf7b558102e6ecbe77d4c97618",
+          "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+          "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+          "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+          "cc-tweaked-26.3-fabric-1.122.0.jar": "bc4ffd94f056985f21098a74a2b1a9841250562671464b9d74e8bf242ba2025f",
+          "cloth-config-fabric-26.3.172.jar": "2e992b7e2311c4c652b64798924f24e021b4207314bc80e3e7a6ee99a0143529",
+          "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+          "geckolib-fabric-26.3-5.5.7.jar": "0e397991dae6e1aee9a342f80b740fe4fef6d161dc8abe694c6a555317163f82",
+          "graveyard-FABRIC-4.0.0+mc26.3.jar": "9da9acf4745db3c7ff326190b35cc31a3d947a856a442962c2f376d963f3ee3f",
+          "immersive_armors-1.8.3+26.3-fabric.jar": "e625dec83867eeda15031784f12757c244cc7655ded4ebe81e712c22d36621a1",
+          "just-hammers-fabric-26.3.0.1.jar": "83f1c1f02d902331c1f0d0f0840f4b814c9f116e452dc5fc57674d186e32b4fc",
+          "mcw-bridges-3.1.2-mc26.3fabric.jar": "10b3b5a40f47fbd367c7860e53d361d0e67877654508fb5ef42950518dbbc050",
+          "mcw-doors-1.1.5-mc26.3fabric.jar": "b3c64f8edf800171dbc69004dc395c90eb3bf2ebef15ebbea1cb7852c2ddadfb",
+          "mcw-fences-1.2.1-mc26.3fabric.jar": "a27fb14e30b8c5ce3fc224a010dc8dabbac4804bfc888ad5ca32682a8d371dcb",
+          "mcw-furniture-3.4.2-mc26.3fabric.jar": "cf5cd30cb19976260803427b6ff47a8dfbf770bab2fd15863bdf29a3fc1a36af",
+          "mcw-lights-1.1.5-mc26.3fabric.jar": "88f0413c708a8c747c6acf95513b85d3ab597ce8bcfefce2f0fd7a8a07532766",
+          "mcw-paths-1.1.1-mc26.3fabric.jar": "372260f9a3a9b83d8348d297e61e46d80739d2cb6f8d5e175194e7e66cb4bc8f",
+          "mcw-roofs-2.3.3-mc26.3fabric.jar": "03c6ebcad1e7bd61329b82274096e96fd3c5dfa2e8b6e4d14d35f38742a153b0",
+          "mcw-trapdoors-1.1.5-mc26.3fabric.jar": "5aabe2b75023e641cd802ac833a3438b4530934fb3e6e4211171fbf350440263",
+          "mcw-windows-2.4.3-mc26.3fabric.jar": "84e11f8259c42a0819071963c0aab280daf8d96fec5cf8c032cd4fb7ea97a8ac",
+          "nanite-library-fabric-26.3.0.6.jar": "0e90bf08ecb6fa1fded3bcaa24723221839deeb7c360f286f7cf6614ce3cb0b1",
+          "naturalist-2.1.1-fabric-26.3.jar": "4c0a6d1633dd5ab3c76393049091aca727796f70ceffdb491b552d0612ff145c",
+          "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+          "simplehats-fabric-26.3-0.4.1.jar": "2a7be097200f3b606275644bd8469a4e865e018f81f972e7e966488ccde4dcb3",
+          "toms_storage_fabric-26.3-2.12.2.jar": "033856496ce7e683f26d57de4e0bd1a63907f389b9f366774e6d8f0feaef1db8",
+          "variantcraftingtables-8.1.jar": "7572ed8f7e42f5f83d940217c370a744dcb137110efa7b511b5ccb5a9caa6e1f",
+          "villagertradingplus-fabric-mc26.3-1.1.0.jar": "db8a6659fbf47aae34d5142b7342eb79fa98559db66126315fdbc0e52920647d",
+          "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+        },
+        "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0"
+      },
+      "neoforge": {
+        "builds": {
+          "candidate": {
+            "boots": {
+              "cold": {
+                "assertions": 1120,
+                "conversion_wait_ms": 0,
+                "cpus": 1,
+                "done_s": 290.814,
+                "existing_server_diagnostics": {
+                  "naturalist_loot_modifier": 1,
+                  "neoforge_debug_appender": 1
+                },
+                "first_tick_s": 255.596,
+                "geyser_ready_s": 254.066,
+                "java_ready_s": 209.748,
+                "java_to_first_tick_s": 45.848,
+                "max_reported_lag_ms": 12375,
+                "overload_warnings": 1,
+                "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+                "prepare_definitions_ms": 10701,
+                "prepared_definitions": 633,
+                "registered_blocks": 641,
+                "registered_items": 4294,
+                "reused_packs": 0,
+                "six_frame_bytes": {
+                  "2168": 9695616,
+                  "2169": 9695616,
+                  "2193": 9775984,
+                  "2225": 9776103,
+                  "2259": 9795641
+                },
+                "smallest_margin_bytes": 690119,
+                "startgame_payload_bytes": {
+                  "2168": 6361887,
+                  "2169": 6361887,
+                  "2193": 6434746,
+                  "2225": 6434747,
+                  "2259": 6450371
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 1120,
+                "cpus": 1,
+                "done_s": 229.036,
+                "existing_server_diagnostics": {
+                  "naturalist_loot_modifier": 1,
+                  "neoforge_debug_appender": 1
+                },
+                "first_tick_s": 208.291,
+                "geyser_ready_s": 206.705,
+                "java_ready_s": 155.84,
+                "java_to_first_tick_s": 52.451,
+                "max_reported_lag_ms": 5617,
+                "overload_warnings": 1,
+                "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+                "prepare_definitions_ms": 11874,
+                "prepared_definitions": 633,
+                "registered_blocks": 641,
+                "registered_items": 4294,
+                "reused_packs": 32,
+                "six_frame_bytes": {
+                  "2168": 9695616,
+                  "2169": 9695616,
+                  "2193": 9775984,
+                  "2225": 9776103,
+                  "2259": 9795641
+                },
+                "smallest_margin_bytes": 690119,
+                "startgame_payload_bytes": {
+                  "2168": 6361887,
+                  "2169": 6361887,
+                  "2193": 6434746,
+                  "2225": 6434747,
+                  "2259": 6450371
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+          },
+          "cp45": {
+            "boots": {
+              "cold": {
+                "assertions": 1120,
+                "conversion_wait_ms": 0,
+                "cpus": 1,
+                "done_s": 278.252,
+                "existing_server_diagnostics": {
+                  "naturalist_loot_modifier": 1,
+                  "neoforge_debug_appender": 1
+                },
+                "first_tick_s": 262.933,
+                "geyser_ready_s": 261.439,
+                "java_ready_s": 226.978,
+                "java_to_first_tick_s": 35.955,
+                "max_reported_lag_ms": 5130,
+                "overload_warnings": 1,
+                "pack_set_digest": "986a17431d53127eb868a6079a0b3daf87235211807591e270a3754d5f267bd9",
+                "prepare_definitions_ms": 13431,
+                "prepared_definitions": 633,
+                "registered_blocks": 641,
+                "registered_items": 4294,
+                "reused_packs": 0,
+                "six_frame_bytes": {
+                  "2168": 9690906,
+                  "2169": 9690906,
+                  "2193": 9771274,
+                  "2225": 9771393,
+                  "2259": 9790931
+                },
+                "smallest_margin_bytes": 694829,
+                "startgame_payload_bytes": {
+                  "2168": 6361779,
+                  "2169": 6361779,
+                  "2193": 6434638,
+                  "2225": 6434639,
+                  "2259": 6450263
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 1120,
+                "cpus": 1,
+                "done_s": 201.576,
+                "existing_server_diagnostics": {
+                  "naturalist_loot_modifier": 1,
+                  "neoforge_debug_appender": 1
+                },
+                "first_tick_s": 185.905,
+                "geyser_ready_s": 183.856,
+                "java_ready_s": 146.065,
+                "java_to_first_tick_s": 39.84,
+                "max_reported_lag_ms": 5753,
+                "overload_warnings": 1,
+                "pack_set_digest": "986a17431d53127eb868a6079a0b3daf87235211807591e270a3754d5f267bd9",
+                "prepare_definitions_ms": 12558,
+                "prepared_definitions": 633,
+                "registered_blocks": 641,
+                "registered_items": 4294,
+                "reused_packs": 32,
+                "six_frame_bytes": {
+                  "2168": 9690906,
+                  "2169": 9690906,
+                  "2193": 9771274,
+                  "2225": 9771393,
+                  "2259": 9790931
+                },
+                "smallest_margin_bytes": 694829,
+                "startgame_payload_bytes": {
+                  "2168": 6361779,
+                  "2169": 6361779,
+                  "2193": 6434638,
+                  "2225": 6434639,
+                  "2259": 6450263
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+          }
+        },
+        "dependencies": {
+          "ExplorersCompass-26.3-3.3.2-neoforge.jar": "b2174affeaa64f4c923157a3217785d7947556c45c8ac30e7f1cf8ef51ba7059",
+          "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+          "NaturesCompass-26.3-3.3.1-neoforge.jar": "1cc349a87e6dce2e370817a295274aad2b9fbf8ec6dba34f24bd587665aae3d5",
+          "Re-Avaritia-neoforge-26.3-1.4.5.jar": "e9e067b3e37fdaad4536558e5e3233381ce26c3525320ff0edaa447a130bcdc2",
+          "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+          "appliedenergistics2-26.3.3-alpha.jar": "04979b77d65dbd957c59f21b0cc77a1998b7675f6c3fda04ca6638753654c672",
+          "balm-neoforge-26.3-26.3.0.4.jar": "25ddb7c650746380bd7f76eb6b04afe9e144d4d7c0f7e53756e2874c25daf5b0",
+          "cc-tweaked-26.3-forge-1.122.0.jar": "325b229cef596d31df447456bf0715e2599d0e41ef0aa78cbfdca78d038f0e0e",
+          "cloth-config-neoforge-26.3.172.jar": "fe2b7b9d2ba13657f324cff564397f10c06c8c78303d7cd7f082e8cd58334cc9",
+          "geckolib-neoforge-26.3-5.5.7.jar": "0ec0677c0e2f24fd5925aabe999dd2af2393662a26b16b00f688cf38838b08e3",
+          "guideme-26.3.7-alpha.jar": "e116421294e4d16489bb008f24cb04cf0dc2319461f64fe1773f1d7d53aaa802",
+          "immersive_armors-1.8.3+26.3-neoforge.jar": "8dd38cc13ae4278150dd2063aea714d543b72af44cd4f9cce6a5773134098b8b",
+          "just-hammers-neoforge-26.3.0.1.jar": "775af2807c40372873a3b44dcedcbb7356a36e22462ce147ef781f3f8011a1ee",
+          "mcw-bridges-3.1.2-mc26.3neoforge.jar": "fd3e278e3d45b9af55e9c1816fc6256b750d453468bfcd2ee3bf270a8b940749",
+          "mcw-doors-1.1.5-mc26.3neoforge.jar": "0ceb84d6dddfada6a32be7a754d6f10c5d5f22776a44e5a4ab47268ca06c264e",
+          "mcw-fences-1.2.1-mc26.3neoforge.jar": "23e94693d0d3cfa6feada58013706cfbe0d275652a9c564b68360618e1dcdf7b",
+          "mcw-furniture-3.4.2-mc26.3neoforge.jar": "bce031ec39b9148054f1f0cb457ff1b4a9c1d4920b1d4f0327bc21be81d152e2",
+          "mcw-lights-1.1.5-mc26.3neoforge.jar": "8abea1b811296991166011c19fb61d085a96c3619846cce73990ee9145c8f870",
+          "mcw-paths-1.1.1-mc26.3neoforge.jar": "b35760d4019ecc0bc3a9329a570cd8a65b86ce7c5a8371c3a6fa2486ac873d45",
+          "mcw-roofs-2.3.3-mc26.3neoforge.jar": "4795e0f0265719751996f7ec5bfeba5a506138e825875929cc91863cd650c5de",
+          "mcw-trapdoors-1.1.5-mc26.3neoforge.jar": "1195e9643ec1df8cef91d35c1f81b2034f003ddc39f9729acce4a59590c64971",
+          "mcw-windows-2.4.3-mc26.3neoforge.jar": "8410a35045a358170d7a11c859e50e1402b8ee41d0523f1c1e21daa8f352f922",
+          "nanite-library-neoforge-26.3.0.6.jar": "66bb7e4afc5b3a0c0730d89a9274634f19fc68897be3982d3fc3157fea32681c",
+          "naturalist-2.1.1-neoforge-26.3.jar": "788b37300c68755c782e9127b112c0eefc7fedf7dda6019632b73cc634fc1eb9",
+          "shogi-neoforge-26.3-26.3.0.3.jar": "840231483f126d9f4cd090486d5308ff621590390c1a188eab019a758c669dcf",
+          "simplehats-neoforge-26.3-0.4.1.jar": "cf2b810448a5c3eac700e188d4ed498ae181c528e35e44533c1e868dece36122",
+          "toms_storage-26.3-2.12.4.jar": "235201a63fa3d88d8bb445b169631d01b4397a6d5fc0dc444af3a497efebb038",
+          "villagertradingplus-neoforge-mc26.3-1.1.0.jar": "b5d5b62fe7db54daa0487e32f75dda50228a4f1868830da39ab29f6d4201d3d9",
+          "waystones-neoforge-26.3-26.3.0.4.jar": "a5df3262d4e0849c1df27ce407c6bccc7b4bd13f6dc1dc6e29d89422f15620ab"
+        },
+        "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059"
+      }
+    },
+    "small": {
+      "fabric": {
+        "builds": {
+          "candidate": {
+            "boots": {
+              "cold": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 90.414,
+                "first_tick_s": 84.045,
+                "geyser_ready_s": 83.893,
+                "java_ready_s": 65.533,
+                "java_to_first_tick_s": 18.512,
+                "pack_set_digest": "d9bebbae69fcdd204fd8c3c8d69a90fde368cd800be1ee8dfa1ad0dfab5deb8b",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 90.396,
+                "first_tick_s": 84.235,
+                "geyser_ready_s": 83.759,
+                "java_ready_s": 62.984,
+                "java_to_first_tick_s": 21.251,
+                "pack_set_digest": "d9bebbae69fcdd204fd8c3c8d69a90fde368cd800be1ee8dfa1ad0dfab5deb8b",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+          },
+          "cp45": {
+            "boots": {
+              "cold": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 110.439,
+                "first_tick_s": 103.657,
+                "geyser_ready_s": 103.412,
+                "java_ready_s": 83.386,
+                "java_to_first_tick_s": 20.271,
+                "pack_set_digest": "cad6c8ba94ff05601fa327f8b8d543efc9eeebb29431bf65abbd9eeafd279c77",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 88.835,
+                "first_tick_s": 81.35,
+                "geyser_ready_s": 81.188,
+                "java_ready_s": 62.958,
+                "java_to_first_tick_s": 18.392,
+                "pack_set_digest": "cad6c8ba94ff05601fa327f8b8d543efc9eeebb29431bf65abbd9eeafd279c77",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+          },
+          "stock": {
+            "boots": {
+              "cold": {
+                "cpus": 1,
+                "first_tick_s": 110.454,
+                "geyser_ready_s": 110.297,
+                "java_ready_s": 83.986,
+                "java_to_first_tick_s": 26.468,
+                "nbt_read_budget": 10485760,
+                "nbt_read_requested": 10485769,
+                "startgame_payload_bytes": 8636147,
+                "status": "rejected at 2168, later protocols and warm run skipped"
+              }
+            },
+            "hydraulic_sha256": "bab0335c05ad734482e085cc15d9fb96e4face988239fd00b50158ce266359ad"
+          }
+        },
+        "dependencies": {
+          "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+          "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+          "cc-tweaked-26.3-fabric-1.122.0.jar": "bc4ffd94f056985f21098a74a2b1a9841250562671464b9d74e8bf242ba2025f",
+          "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b"
+        },
+        "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0"
+      },
+      "neoforge": {
+        "builds": {
+          "candidate": {
+            "boots": {
+              "cold": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 90.48,
+                "first_tick_s": 84.686,
+                "geyser_ready_s": 83.571,
+                "java_ready_s": 62.69,
+                "java_to_first_tick_s": 21.996,
+                "pack_set_digest": "b9b1f11843028dca54ba423155edf7aec1a3e525bef776e6332de18be259a32a",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 91.661,
+                "first_tick_s": 85.029,
+                "geyser_ready_s": 84.366,
+                "java_ready_s": 64.053,
+                "java_to_first_tick_s": 20.976,
+                "pack_set_digest": "b9b1f11843028dca54ba423155edf7aec1a3e525bef776e6332de18be259a32a",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+          },
+          "cp45": {
+            "boots": {
+              "cold": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 104.376,
+                "first_tick_s": 96.696,
+                "geyser_ready_s": 95.766,
+                "java_ready_s": 74.714,
+                "java_to_first_tick_s": 21.982,
+                "pack_set_digest": "fa7251212c3e801026df90df043d58afac159d1939cc6e2e7a56d25e8a2fe8f7",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              },
+              "warm": {
+                "assertions": 710,
+                "cpus": 1,
+                "done_s": 93.438,
+                "first_tick_s": 85.455,
+                "geyser_ready_s": 84.756,
+                "java_ready_s": 65.732,
+                "java_to_first_tick_s": 19.723,
+                "pack_set_digest": "fa7251212c3e801026df90df043d58afac159d1939cc6e2e7a56d25e8a2fe8f7",
+                "six_frame_bytes": {
+                  "2168": 1258108,
+                  "2169": 1258108,
+                  "2193": 1338470,
+                  "2225": 1338589,
+                  "2259": 1358116
+                },
+                "smallest_margin_bytes": 9127644,
+                "startgame_payload_bytes": {
+                  "2168": 1018811,
+                  "2169": 1018811,
+                  "2193": 1091670,
+                  "2225": 1091671,
+                  "2259": 1107296
+                },
+                "status": "passed"
+              }
+            },
+            "hydraulic_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+          },
+          "stock": {
+            "boots": {
+              "cold": {
+                "cpus": 1,
+                "first_tick_s": 89.555,
+                "geyser_ready_s": 88.879,
+                "java_ready_s": 51.176,
+                "java_to_first_tick_s": 38.379,
+                "nbt_read_budget": 10485760,
+                "nbt_read_requested": 10485769,
+                "startgame_payload_bytes": 8636147,
+                "status": "rejected at 2168, later protocols and warm run skipped"
+              }
+            },
+            "hydraulic_sha256": "b2a4b66d01bf3c5f1b6b08702379c75d8a5c7453cea078678d7bc7fe1caada51"
+          }
+        },
+        "dependencies": {
+          "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+          "advancednetherite-neoforge-2.4.4-26.3.jar": "de86988497b57fe1352d43d21a0c803a7fc103a883580ebddd56712d441e5d87",
+          "cc-tweaked-26.3-forge-1.122.0.jar": "325b229cef596d31df447456bf0715e2599d0e41ef0aa78cbfdca78d038f0e0e"
+        },
+        "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059"
+      }
+    }
+  },
+  "stock_control": "902d155c4fa5a8fc9c6200e17d676a2bb0134f88, watchdog bypass mixin entry removed",
+  "summary": {
+    "functional_assertions": 57557426,
+    "functional_boots": 32,
+    "functional_primary_sessions": 160,
+    "isolated_repeat_assertions": 9180,
+    "isolated_repeat_boots": 8,
+    "isolated_repeat_sessions": 40,
+    "maximum_first_tick_gap_s": 38.897,
+    "minimum_batch_margin_bytes": 690119,
+    "startup_probe_passed_assertions": 14860,
+    "startup_probe_passed_boots": 16,
+    "startup_probe_passed_sessions": 80,
+    "stock_rejected_boots": 2
+  },
+  "verified": false
+}

@@ -6,12 +6,17 @@ cd "$(dirname "$0")"
 platform=${1:?Usage: build.sh fabric|neoforge}
 dest="build/$platform"
 if [[ ${QA_REGISTRY:-0} == 1 ]]; then dest="build/registry-$platform"; fi
+if [[ ${QA_PROBE:-0} == 1 ]]; then dest="build/probe-$platform"; fi
 out=$(mktemp -d)
 trap 'rm -rf "$out"' EXIT
 mkdir -p "$dest"
 cp resources/hydraulic-qa.mixins.json "$out/"
 sources=(src/qa/mixin/*.java)
-if [[ ${QA_REGISTRY:-0} == 1 ]]; then
+if [[ ${QA_PROBE:-0} == 1 ]]; then
+    cp probe/hydraulic-qa.mixins.json "$out/"
+    sources=(src/qa/mixin/ServerHook.java src/qa/StartupTiming.java)
+    bedrock=(probe/*.java bedrock/BatchChecks.java)
+elif [[ ${QA_REGISTRY:-0} == 1 ]]; then
     sources+=(registry/*.java src/qa/StartupTiming.java src/qa/SlotWire.java src/qa/TestHost.java)
     bedrock=(bedrock/BlockRoutes.java bedrock/ChunkChecks.java bedrock/BatchChecks.java bedrock/BridgeSession.java bedrock/PackChecks.java bedrock/PaletteChecks.java bedrock/TransferChecks.java bedrock/EntityChecks.java bedrock/EffectChecks.java)
     bedrock+=(bedrock/BedrockUse.java bedrock/WorkstationChecks.java bedrock/CraftingChecks.java bedrock/RecipeChecks.java)

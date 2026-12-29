@@ -76,6 +76,26 @@ class Audit:
             for key, controller in doc["render_controllers"].items():
                 put(self.actor_render, key, controller)
 
+    def actor_geometry(self, geo, skin_paths):
+        model = self.actor_models[geo]
+        desc = model["description"]
+        for path in skin_paths:
+            width, height = self.actor_skins[path]
+            if not (0 < width <= 8192 and 0 < height <= 8192
+                    and width * desc["texture_height"] == height * desc["texture_width"]):
+                raise ValueError("skin and geometry aspect ratio")
+        parents = {bone["name"]: bone.get("parent") for bone in model["bones"]}
+        if len(parents) != len(model["bones"]) or not any(b.get("cubes") for b in model["bones"]):
+            raise ValueError("duplicate bones or no cubes")
+        for name in parents:
+            seen = set()
+            while name is not None:
+                if name in seen or name not in parents or len(seen) >= 128:
+                    raise ValueError(f"invalid bone hierarchy at {name}")
+                seen.add(name)
+                name = parents[name]
+        return set(parents)
+
     def check_actors(self):
         models, clips, controllers, skins = set(), set(), set(), set()
         for ident, actor in self.actors.items():
@@ -84,33 +104,43 @@ class Audit:
                 if not re.fullmatch(r"hydraulic:actor_[0-9a-f]{32}", ident):
                     raise ValueError("invalid actor identifier")
                 geo = actor["geometry"]["default"]
-                texture = actor["textures"]["default"] + ".png"
+                texture = "textures/entity/" + ident.replace(":", "/")
                 renderer = "controller.render." + tag
                 models.add(geo)
                 controllers.add(renderer)
-                skins.add(texture)
                 if geo != "geometry." + tag or actor["render_controllers"] != [renderer]:
                     raise ValueError("incorrect geometry or render controller")
-                if self.actor_render[renderer] != {"geometry": "Geometry.default", "textures": ["Texture.default"],
-                                                    "materials": [{"*": "Material.default"}]}:
+                baby = "baby" in actor["geometry"]
+                baby_texture = "baby" in actor["textures"]
+                count = len(actor["textures"]) - int(baby_texture)
+                if not 1 <= count <= 16 or (baby_texture and not baby):
+                    raise ValueError("invalid actor variant count or baby skin")
+                aliases = ["default"] + [f"v{i}" for i in range(1, count)]
+                textures = {key: texture + ("" if key == "default" else "_" + key) for key in aliases}
+                paths = [path + ".png" for path in textures.values()]
+                shapes = {"default": geo}
+                skins.update(paths)
+                parents = self.actor_geometry(geo, paths)
+                bindings = {"geometry": "Geometry.default", "materials": [{"*": "Material.default"}]}
+                choice = "Texture.default"
+                if count > 1:
+                    bindings["arrays"] = {"textures": {"Array.variants": ["Texture." + alias for alias in aliases]}}
+                    choice = f"Array.variants[math.clamp(query.variant, 0, {count - 1})]"
+                if baby:
+                    shapes["baby"] = geo + "_baby"
+                    models.add(shapes["baby"])
+                    bindings["geometry"] = "query.is_baby ? Geometry.baby : Geometry.default"
+                    if baby_texture:
+                        textures["baby"] = texture + "_baby"
+                        choice = "query.is_baby ? Texture.baby : " + choice
+                        paths = [textures["baby"] + ".png"]
+                        skins.update(paths)
+                    parents &= self.actor_geometry(shapes["baby"], paths)
+                bindings["textures"] = [choice]
+                if actor["geometry"] != shapes or actor["textures"] != textures or self.actor_render[renderer] != bindings:
                     raise ValueError("render controller bindings")
                 if actor["materials"]["default"] != "entity_alphatest":
                     raise ValueError("missing actor material")
-                model = self.actor_models[geo]
-                width, height = self.actor_skins[texture]
-                desc = model["description"]
-                if width * desc["texture_height"] != height * desc["texture_width"]:
-                    raise ValueError("skin and geometry aspect ratio")
-                parents = {bone["name"]: bone.get("parent") for bone in model["bones"]}
-                if len(parents) != len(model["bones"]) or not any(b.get("cubes") for b in model["bones"]):
-                    raise ValueError("duplicate bones or no cubes")
-                for name in parents:
-                    seen = set()
-                    while name is not None:
-                        if name in seen or name not in parents or len(seen) >= 128:
-                            raise ValueError(f"invalid bone hierarchy at {name}")
-                        seen.add(name)
-                        name = parents[name]
                 aliases = actor.get("animations", {})
                 scripts = actor.get("scripts", {}).get("animate", [])
                 if len(scripts) != len(aliases) or any(len(node) != 1 for node in scripts):

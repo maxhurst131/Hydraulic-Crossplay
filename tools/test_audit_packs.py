@@ -41,6 +41,42 @@ class ActorAuditTests(unittest.TestCase):
         self.audit.check_actors()
         self.assertIn("idle", self.audit.errors[0])
 
+    def group(self):
+        actor = self.audit.actors[self.entity]
+        render = self.audit.actor_render[actor["render_controllers"][0]]
+        actor["geometry"]["baby"] = actor["geometry"]["default"] + "_baby"
+        self.audit.actor_models[actor["geometry"]["baby"]] = self.audit.actor_models[actor["geometry"]["default"]]
+        for alias in ("baby", "v1"):
+            actor["textures"][alias] = actor["textures"]["default"] + "_" + alias
+            self.audit.actor_skins[actor["textures"][alias] + ".png"] = (16, 16)
+        render["geometry"] = "query.is_baby ? Geometry.baby : Geometry.default"
+        render["arrays"] = {"textures": {"Array.variants": ["Texture.default", "Texture.v1"]}}
+        render["textures"] = ["query.is_baby ? Texture.baby : Array.variants[math.clamp(query.variant, 0, 1)]"]
+        return render
+
+    def test_numbered_skins_and_baby(self):
+        self.group()
+        self.audit.check_actors()
+        self.assertEqual([], self.audit.errors)
+
+    def test_reject_unknown_controller_expression(self):
+        self.group()["textures"] = ["Array.variants[query.foo]"]
+        self.audit.check_actors()
+        self.assertIn("controller bindings", self.audit.errors[0])
+
+    def test_reject_incompatible_secondary_skin(self):
+        self.group()
+        path = self.audit.actors[self.entity]["textures"]["v1"]
+        self.audit.actor_skins[path + ".png"] = (16, 32)
+        self.audit.check_actors()
+        self.assertIn("aspect ratio", self.audit.errors[0])
+
+    def test_reject_oversized_series(self):
+        self.group()
+        self.audit.actors[self.entity]["textures"].update({f"v{i}": "bad" for i in range(2, 17)})
+        self.audit.check_actors()
+        self.assertIn("variant count", self.audit.errors[0])
+
     def test_circular_model(self):
         self.bone["parent"] = "root"
         self.audit.check_actors()

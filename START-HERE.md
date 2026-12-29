@@ -1,10 +1,12 @@
-# Installing CP45
+# Installing CP46 · candidate
+
+> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
 
 This experimental server build targets Minecraft Java 26.3 with Java 25 and Geyser 2.12.2 build 1333. Review the [release notes](RELEASE-NOTES.md) first.
 
 1. Prepare an isolated, empty test server. Keep authentication and secure profiles enabled. Follow the Minecraft EULA and the licenses of all optional mods.
 2. Choose Fabric Loader 0.20.1 and Fabric API 0.169.0+26.3, or NeoForge 26.3.0.119. Install the matching Geyser mod and exactly one public Hydraulic JAR in `mods`.
-3. Check downloads against `SHA256SUMS.txt`. Use `Hydraulic-45-fabric.jar` for Fabric or `Hydraulic-45-neoforge.jar` for NeoForge.
+3. Check downloads against `SHA256SUMS.txt`. Use `Hydraulic-46-candidate-fabric.jar` for Fabric or `Hydraulic-46-candidate-neoforge.jar` for NeoForge.
 4. Use the same loader for each additional mod. The [dependency manifest](tools/dependencies.json) lists the optional test set including its digests. Keep the QA fixture off play servers.
 
 ## Optional staging with Python 3.10 or newer
@@ -12,14 +14,14 @@ This experimental server build targets Minecraft Java 26.3 with Java 25 and Geys
 Run from the project root. Set the JAR path for the matching loader. The examples write into new directories. Review the pinned sources before staging optional mods.
 
 ```sh
-python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-45-fabric.jar" --output basic-fabric
-python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-45-fabric.jar" --mods cc-tweaked --output cc-fabric
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-45-neoforge.jar" --mods cc-tweaked --output cc-neo
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-45-neoforge.jar" --mods naturalist@2.0.7 --output elephant-207
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-45-neoforge.jar" --mods naturalist@2.1.1 --output elephant-211
-python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-45-fabric.jar" --mods naturalist@2.1.1 --output elephant-fabric-211
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-45-neoforge.jar" --mods waystones advancednetherite avaritia --output machines-neo
-python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-45-neoforge.jar" --mods waystones advancednetherite avaritia ae2 storagedrawers cc-tweaked --output storage-neo
+python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-46-candidate-fabric.jar" --output basic-fabric
+python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-46-candidate-fabric.jar" --mods cc-tweaked --output cc-fabric
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-46-candidate-neoforge.jar" --mods cc-tweaked --output cc-neo
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-46-candidate-neoforge.jar" --mods naturalist@2.0.7 --output elephant-207
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-46-candidate-neoforge.jar" --mods naturalist@2.1.1 --output elephant-211
+python3 tools/stage.py --loader fabric --hydraulic "/path/to/Hydraulic-46-candidate-fabric.jar" --mods naturalist@2.1.1 --output elephant-fabric-211
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-46-candidate-neoforge.jar" --mods waystones advancednetherite avaritia --output machines-neo
+python3 tools/stage.py --loader neoforge --hydraulic "/path/to/Hydraulic-46-candidate-neoforge.jar" --mods waystones advancednetherite avaritia ae2 storagedrawers cc-tweaked --output storage-neo
 ```
 
 The default set is Waystones plus Advanced Netherite. Choose any listed combination for that loader with `--mods`. For a local dependency collection, add `--cache /path/to/jars --offline`. Copy the **staged** mods into a new matching server. The script does not install a launcher, accept an EULA, start a server or alter an existing destination.
@@ -36,6 +38,14 @@ python3 tools/avaritia_ae2_recipe.py Re-Avaritia-neoforge-26.3-1.4.5.jar hydraul
 
 This checks each original recipe's SHA-256 and preserves the pattern, tag membership, conditions, tier and output. It leaves the original mod untouched. Use one override per recipe. These changes apply to the whole server, including Java players. Retire the overrides on upgrade and check whether the upstream recipe has changed.
 
+## Check the Geyser build
+
+Use build 1333 on this branch. Build 1359 and its 26.4 item tags belong on the separate 26.4 line. Verify the download without running it. Substitute the matching loader and file for NeoForge.
+
+~~~sh
+python3 -B tools/check_item_tags.py --game 26.3 --loader fabric /path/to/Geyser-fabric.jar
+~~~
+
 ## First launch
 
 1. Start the matching server with Java 25. Hydraulic needs network access for vanilla asset preparation. If the client download stalls and you have the official unmodified 26.3 client JAR, pass `-Dhydraulic.clientJar=/path/to/26.3.jar` before `-jar` or in NeoForge's `user_jvm_args.txt`. The JAR must match the Mojang object ID. Remove this option before changing game versions.
@@ -45,7 +55,7 @@ This checks each original recipe's SHA-256 and preserves the pattern, tag member
 ## What to try
 
 - **Waystones** — Name a new stone and activate a second one. Search the list, check the quoted cost and confirm a trip. Try editing with an empty hand while crouching. Use personal settings for nicknames, hidden entries, custom order, groups and forgetting a destination. The `/hydraulic waystones` command uses the mod's configured inventory button and can be disabled by the server's Waystones settings. The mod's operator selection screen also supports viewing a different player's destinations when permitted.
-- **Advanced Netherite** — Use the normal smithing table with matching tier ingredients. Test the equipment in the hotbar, inventory and armour slots. Compare mining speeds with a Java player using the same tier, effects and server configuration.
+- **Advanced Netherite** — Use a smithing table with matching tier ingredients. CP46 still uses a server form by default when modded smithing recipes are present. The optional `-Dhydraulic.disableSmithingForms=true` control leaves opening the native screen to Geyser. Native transfer and pickup have headless coverage only. See [workstation limitations](WORKSTATIONS.md). Test the equipment in the hotbar, inventory and armour slots. Compare mining speeds with a Java player using the same tier, effects and server configuration.
 - **Re-Avaritia** — Try the crafting tables, row controls, extreme smithing and anvil, collector, compressor, compressed chest and Infinity Chest. Try storing and retrieving a fluid with the Infinity Bucket and setting a custom time with the Infinity Clock. Open a Tesseract, create a personal channel, store an item, then try the 3×3 crafting grid. Only ordinary stacks are eligible for storage in the Fabric Tesseract. Slot actions operate on the real Java menu. Use Refresh after a machine advances and Close to return a carried item.
 - **AE2** — Start with a charged portable item cell. Search stored stacks, deposit items, retrieve a stack and try the drive and inscriber. On a powered network with a drive and an item cell, use an ME terminal to deposit items and a crafting terminal to retrieve and craft. A network tool or controller shows network status. Try changing the I/O port settings or adding a range booster to a wireless access point. Link a wireless terminal in AE2 and try a transfer within range. Use a pattern encoding terminal to preview recipes, edit inputs and outputs and encode a blank pattern. Install the pattern in a provider on a network with a crafting CPU and assembler. Try requesting the crafted item, reviewing missing ingredients, choosing a CPU and inspecting, pausing or cancelling a job. The supported controls are a subset of AE2. Check device behaviour before using valuable items.
 

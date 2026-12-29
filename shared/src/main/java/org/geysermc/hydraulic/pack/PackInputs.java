@@ -22,7 +22,7 @@ import java.util.UUID;
  * mod can affect any output, even when the requesting mod has not changed its version.
  */
 final class PackInputs {
-    private static final String REVISION = "hydraulic-pack-v3";
+    private static final String REVISION = "hydraulic-pack-v5";
     private final String fingerprint;
 
     PackInputs(String gameVersion, Collection<ModInfo> allMods, Collection<String> ignored) throws IOException {

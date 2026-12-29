@@ -1,0 +1,54 @@
+{
+  "compile_inventory_sha256": "6f71f8a6401112175f312da9d9e651191e5195d680d2f7eec6c2b573f84c8bf7",
+  "geyser": {
+    "build": "2.12.2-b1333",
+    "commit": "52e8a8ae5e476e8bd41b16c7b961c8e005c774ea",
+    "protocol_map": {
+      "2168": "26_30",
+      "2169": "26_30",
+      "2193": "26_30",
+      "2225": "26_30",
+      "2259": "26_30"
+    },
+    "sha256": {
+      "fabric": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+      "neoforge": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd"
+    },
+    "tables": {
+      "26_30": {
+        "entries": 1140,
+        "groups": 76,
+        "sha256": "21180ced8cd83fddb841b986b5fa71dc4c7cf4cb8a0f609477e32966f0f27158"
+      }
+    }
+  },
+  "item_tags_sha256": "9f779587b807634b8cbf85635d99da1f53b02f8360c2f4f426f6edfa01bd74f6",
+  "mod_lock_sha256": "d1ed1d565cf35d65153b7d3004accbcb7bb3aa90288a100eea9f925e5f38d1e5",
+  "parent_commit": "42959074547e7cbe24541ce68025afd2eb549a25",
+  "public_repack": {
+    "fabric": {
+      "canvas_count": 7,
+      "changed_vs_cp45": 42,
+      "identical_classes": 2595,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml"
+      ],
+      "public_jar_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "raw_jar_sha256": "d2f17fcc83f6fccc435703c5c7ec2b8baf381fce2325244be9c95cb724b93702",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "changed_vs_cp45": 42,
+      "identical_classes": 1881,
+      "nested_libraries": 2,
+      "omissions": [],
+      "public_jar_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "raw_jar_sha256": "f2e4a6b048b8db03bdb9a4225f59819461693865956a3f8cb8ce7f6999f2082b",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "tag": null,
+  "verification_sha256": "443ecf5eb48f9ab5fa1a5f7ac6a517f70ce60c29834f64c1a7395393b8d3b7e8"
+}

@@ -1,6 +1,6 @@
 # Reproduce the two Naturalist menu layouts
 
-CP45 runs on Minecraft Java 26.3. Use a disposable, private Linux cloud installation with NeoForge 26.3.0.119 or Fabric Loader 0.20.1 and Fabric API 0.169.0+26.3. Both use Temurin 25.0.5.1+2 and Geyser 2.12.2-b1333. See [build instructions](../HANDOFF.md#build-and-test-versions), the [NeoForge pins](evidence/naturalist-versions.json), [Fabric pins](evidence/naturalist-fabric-versions.json) and isolated results. This workload simulates post-authentication peers in the server process. It does not need retail credentials.
+CP45 and CP46 run on Minecraft Java 26.3. For the CP46 Fabric 28-pack run add `-Dhydraulic.integration.checkVariants=true` to the JVM options. Omit that option on earlier builds. Use a disposable, private Linux cloud installation with NeoForge 26.3.0.119 or Fabric Loader 0.20.1 and Fabric API 0.169.0+26.3. Both use Temurin 25.0.5.1+2 and Geyser 2.12.2-b1333. See [build instructions](../HANDOFF.md#build-and-test-versions), the [NeoForge pins](evidence/naturalist-versions.json), [Fabric pins](evidence/naturalist-fabric-versions.json) and isolated results. This workload simulates post-authentication peers in the server process. It does not need retail credentials.
 
 | Naturalist | Java menu package below `com.crispytwig.naturalist` | Menu cells | Active storage with chest | Saddle and banner menu indices | Equipment backing indices |
 |---|---|---:|---:|---|---|

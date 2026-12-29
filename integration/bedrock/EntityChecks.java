@@ -106,6 +106,11 @@ final class EntityChecks {
                     continue;
                 }
                 check(actor != null, "spawnable registry entity " + id);
+                if (variantTarget(id.toString())) {
+                    actor.getClass().getMethod("setVariant", byte.class).invoke(actor, (byte) 3);
+                    check(Byte.valueOf((byte) 3).equals(actor.getClass().getMethod("getVariant").invoke(actor)),
+                            "server selected skin three " + id);
+                }
                 if (actor instanceof net.minecraft.world.entity.item.ItemEntity dropped) {
                     dropped.setItem(new net.minecraft.world.item.ItemStack(net.minecraft.world.item.Items.APPLE, 3));
                 }
@@ -133,6 +138,11 @@ final class EntityChecks {
         if (!registered.isEmpty()) log("Custom entity identifiers · " + spawned.size() + " spawns · " + registered.size() + " available");
         if (!proxies.isEmpty()) log("Entity wire · " + proxies.values().stream().mapToInt(Integer::intValue).sum()
                 + " actors · " + living + " living · " + proxies);
+    }
+
+    private static boolean variantTarget(String id) {
+        return Boolean.getBoolean("hydraulic.integration.checkVariants")
+                && (id.equals("graveyard:ghoul") || id.equals("graveyard:ghouling"));
     }
 
     private static String verify(Entity actor, Set<String> registered, Map<String, String> spawned) {
@@ -189,6 +199,12 @@ final class EntityChecks {
             String javaType = BuiltInRegistries.ENTITY_TYPE.getKey(actor.getType()).toString();
             String candidate = "hydraulic:actor_" + UUID.nameUUIDFromBytes(
                     javaType.getBytes(StandardCharsets.UTF_8)).toString().replace("-", "");
+            if (variantTarget(javaType)) {
+                var variant = client.getMetadata().get(EntityDataTypes.VARIANT);
+                check(registered.contains(candidate) && Integer.valueOf(2).equals(variant),
+                        "expected third texture " + javaType + " got " + variant);
+                log("Actor variant · " + session.protocolVersion() + " · " + javaType + " · Java 3 · Bedrock " + variant);
+            }
             if (registered.contains(candidate)) {
                 check(client.getIdentifier().equals(candidate), "selected custom model " + javaType + " got " + client.getIdentifier());
                 spawned.put(javaType, client.getIdentifier());

@@ -16,6 +16,7 @@ import org.geysermc.geyser.api.item.custom.v2.NonVanillaCustomItemDefinition;
 import org.geysermc.geyser.api.item.custom.v2.component.geyser.GeyserBlockPlacer;
 import org.geysermc.geyser.api.item.custom.v2.component.geyser.GeyserChargeable;
 import org.geysermc.geyser.api.item.custom.v2.component.geyser.GeyserItemDataComponents;
+import org.geysermc.geyser.api.util.Unit;
 import org.geysermc.hydraulic.pack.PackLogListener;
 import org.geysermc.hydraulic.pack.PackModule;
 import org.geysermc.hydraulic.pack.TexturePackModule;
@@ -267,6 +268,9 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
                 }
 
                 // Put the song name onto a second line of the name like Bedrock does
+                if (item instanceof SpawnEggItem) {
+                    customItemDefinition.component(GeyserItemDataComponents.ENTITY_PLACER, Unit.INSTANCE);
+                }
                 JukeboxPlayable playable = item.components().get(DataComponents.JUKEBOX_PLAYABLE);
                 if (playable != null && playable.song().isBound()) {
                     customItemDefinition.displayName(item.components().getOrDefault(DataComponents.RARITY, Rarity.COMMON).color()

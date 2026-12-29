@@ -25,6 +25,7 @@ import net.minecraft.world.entity.EntityType;
 import net.minecraft.world.entity.LivingEntity;
 import org.geysermc.geyser.api.entity.data.GeyserEntityDataTypes;
 import org.geysermc.geyser.api.event.java.ServerSpawnEntityEvent;
+import org.geysermc.hydraulic.HydraulicImpl;
 import org.geysermc.hydraulic.mixin.entity.EntityAccessor;
 import org.geysermc.hydraulic.protocol.BedrockPlayers;
 
@@ -45,7 +46,8 @@ public final class EntityViews {
     }
 
     private static final boolean ENABLED = !Boolean.getBoolean("hydraulic.disableEntityViews");
-    private record View(UUID uuid, Identifier type, int fields, Component label, float width, float height, float scale, float modelScale) {}
+    private record View(UUID uuid, Identifier type, int fields, Component label, float width, float height,
+                        float scale, float modelScale, int variant) {}
     private final Map<Integer, View> actors = new HashMap<>();
 
     public static String fallback(EntityType<?> type) {
@@ -120,8 +122,9 @@ public final class EntityViews {
             }
         }
         float modelScale = height == 0 ? 1 : height / positive(add.getType().getHeight(), height);
+        int variant = HydraulicImpl.instance().getPackManager().actorVariant(id, entity);
         var view = new View(add.getUUID(), id, shape.fields(), label, width, height,
-                Math.clamp(scale, 0.1f, 8f), Math.clamp(modelScale, 0.05f, 16f));
+                Math.clamp(scale, 0.1f, 8f), Math.clamp(modelScale, 0.05f, 16f), variant);
         actors.put(add.getId(), view);
         // Object data is type-specific. A mod integer must never be misread as
         // a direction, item or block state on an unrelated target.
@@ -178,6 +181,7 @@ public final class EntityViews {
             entity.override(GeyserEntityDataTypes.WIDTH, view.width());
             entity.override(GeyserEntityDataTypes.HEIGHT, view.height());
             entity.override(GeyserEntityDataTypes.SCALE, scale);
+            if (model != null && view.variant() >= 0) entity.override(GeyserEntityDataTypes.VARIANT, view.variant());
         });
     }
 }

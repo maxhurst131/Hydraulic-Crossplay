@@ -186,6 +186,7 @@ final class PackChecks {
             var data = state.getProperties();
             components(state.getName(), data.getCompound("components"));
             var variants = data.getList("permutations", NbtType.COMPOUND);
+            check(variants.size() <= 1024, "Bedrock permutation cap for " + state.getName());
             for (var variant : variants) components(state.getName(), variant.getCompound("components"));
             check(blocks.put(state.getName(), variants.size()) == null, "unique block definition");
         }

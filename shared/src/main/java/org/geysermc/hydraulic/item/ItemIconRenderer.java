@@ -16,7 +16,6 @@ import team.unnamed.creative.model.ModelTexture;
 import team.unnamed.creative.texture.Texture;
 import team.unnamed.creative.texture.TextureUV;
 
-import java.awt.RenderingHints;
 import java.awt.image.BufferedImage;
 import java.util.ArrayList;
 import java.util.Arrays;
@@ -85,14 +84,34 @@ final class ItemIconRenderer {
         side = Math.min(256, side);
         if (layers.size() == 1 && layers.getFirst().getWidth() == side && layers.getFirst().getHeight() == side) return layers.getFirst();
         var image = new BufferedImage(side, side, BufferedImage.TYPE_INT_ARGB);
-        var graphics = image.createGraphics();
-        try {
-            graphics.setRenderingHint(RenderingHints.KEY_INTERPOLATION, RenderingHints.VALUE_INTERPOLATION_NEAREST_NEIGHBOR);
-            for (var layer : layers) graphics.drawImage(layer, 0, 0, side, side, null);
-        } finally {
-            graphics.dispose();
+        for (var layer : layers) {
+            for (int y = 0; y < side; y++) {
+                int sy = (int) ((2L * y + 1) * layer.getHeight() / (2L * side));
+                for (int x = 0; x < side; x++) {
+                    int sx = (int) ((2L * x + 1) * layer.getWidth() / (2L * side));
+                    int src = layer.getRGB(sx, sy);
+                    if ((src >>> 24) == 0) continue;
+                    image.setRGB(x, y, over(src, image.getRGB(x, y)));
+                }
+            }
         }
         return image;
+    }
+
+    /** Straight-alpha source-over. Keep full precision through compositing, including faint tints. */
+    static int over(int src, int dst) {
+        int a = src >>> 24;
+        if (a == 0) return dst;
+        if (a == 255 || (dst >>> 24) == 0) return src;
+        int top = a * 255;
+        int bottom = (dst >>> 24) * (255 - a);
+        int weight = top + bottom;
+        int result = ((weight + 127) / 255) << 24;
+        for (int shift = 0; shift < 24; shift += 8) {
+            int color = top * ((src >>> shift) & 255) + bottom * ((dst >>> shift) & 255);
+            result |= ((color + weight / 2) / weight) << shift;
+        }
+        return result;
     }
 
     BufferedImage render(Model model, int[] tints) {

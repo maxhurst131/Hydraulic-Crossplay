@@ -119,6 +119,10 @@ public class PackManager {
     private SoundLibrary sounds;
     private EntityModels actors;
 
+    public int actorVariant(Identifier id, net.minecraft.world.entity.Entity entity) {
+        return actors == null ? -1 : actors.variant(id, entity);
+    }
+
     public GeneratedModels generated() {
         return generated;
     }

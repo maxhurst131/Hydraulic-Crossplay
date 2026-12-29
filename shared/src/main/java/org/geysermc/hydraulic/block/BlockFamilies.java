@@ -9,6 +9,8 @@ import org.geysermc.geyser.api.block.custom.component.BoxComponent;
 import org.geysermc.geyser.api.block.custom.component.CustomBlockComponents;
 import org.geysermc.hydraulic.item.CreativeMapping;
 import org.geysermc.hydraulic.item.CreativeMappings;
+import org.jetbrains.annotations.Nullable;
+import org.slf4j.Logger;
 
 import java.util.ArrayList;
 import java.util.HashMap;
@@ -95,7 +97,8 @@ public final class BlockFamilies {
         return groups;
     }
 
-    static CustomBlockData compile(List<Member> group) {
+    /** A null result asks the caller to split the family before registering any states. */
+    static @Nullable CustomBlockData compile(List<Member> group, Logger logger) {
         var first = group.getFirst();
         CustomBlockData.Builder builder = NonVanillaCustomBlockData.builder()
                 .name(BedrockNames.block(first.id().getPath()))
@@ -108,7 +111,22 @@ public final class BlockFamilies {
             builder.intProperty(PROPERTY, IntStream.range(0, group.size()).boxed().toList());
             table = BlockPermutations.family(group);
         }
-        if (table != null) builder.permutations(table.compile(first.base()));
+        if (table != null) {
+            // Factor into a scratch builder. A rejected family must not leak inherited
+            // geometry, materials or collision into a retried member.
+            var inherited = CustomBlockComponents.builder();
+            var permutations = table.compile(inherited);
+            if (BlockPermutations.fits(permutations.size())) {
+                BlockPermutations.apply(first.base(), inherited.build());
+                builder.permutations(permutations);
+            } else if (group.size() > 1) {
+                return null;
+            } else {
+                logger.warn("{} needs {} Bedrock permutations, over the limit of {}. Using default visuals for all Java states",
+                        first.id(), permutations.size(), BlockPermutations.MAX_PERMUTATIONS);
+                table.applyDefault(first.base(), first.layout().conditions(first.block().defaultBlockState(), false));
+            }
+        }
         return builder.components(first.base().build()).build();
     }
 }

@@ -1,8 +1,6 @@
 {
-  "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
-  "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
-  "byte_identical_to_archived_pair": true,
-  "checkpoint": 45,
+  "branch": "recovery/cp46-candidate",
+  "checkpoint": 46,
   "dependencies": {
     "compile": {
       "architectury-loom": "1.17-SNAPSHOT",
@@ -21,8 +19,13 @@
       "pack-converter": "3.5.3-SNAPSHOT",
       "shadow": "9.6.1"
     },
+    "compile_inventory": "integration/evidence/cp46-compile.json",
+    "compile_inventory_sha256": "6f71f8a6401112175f312da9d9e651191e5195d680d2f7eec6c2b573f84c8bf7",
     "dependency_manifest": "tools/dependencies.json",
     "dependency_manifest_sha256": "d1ed1d565cf35d65153b7d3004accbcb7bb3aa90288a100eea9f925e5f38d1e5",
+    "geyser_compile_core": "2.12.2-b1351",
+    "geyser_tables": "tools/geyser-item-tags.json",
+    "geyser_tables_sha256": "9f779587b807634b8cbf85635d99da1f53b02f8360c2f4f426f6edfa01bd74f6",
     "gradle": "9.7.1",
     "java_edition": "26.3",
     "jdk": "Temurin 25.0.5.1+2",
@@ -36,6 +39,8 @@
         "naturalist-2.1.1-neoforge-26.3.jar"
       ]
     },
+    "pack_converter": "3.5.3-20261220.121925-2",
+    "pack_converter_sha256": "55bdf56f264ffd71bf62a11869a311a0f6326544693628ceda69d7703deeb2f3",
     "pinned_mod_files": {
       "fabric": [
         "waystones-fabric-26.3-26.3.0.4.jar",
@@ -74,52 +79,59 @@
       "neoforge": "26.3.0.119"
     }
   },
-  "jar_origin": "Preserved original checkpoint JARs",
-  "origin": "Preserved checkpoint source archive",
-  "original_rebuild_sha256": {
-    "fabric": "d4e831086ccd6c994f02239757c71769c9d0b3e4da01fcd16e0041249f80ea8b",
-    "neoforge": "3b498327dd1c6a802e7bed4482d5e7cf05bd0a7afe9f9475cf431d91d0e76658"
-  },
+  "jar_origin": "New build. Public JARs processed with tools/release_jar.py and tested as packaged.",
+  "origin": "26.3 backport on the independent CP45 distribution source",
+  "parent_commit": "42959074547e7cbe24541ce68025afd2eb549a25",
   "public_repack": {
     "fabric": {
       "canvas_count": 7,
-      "identical_classes": 2587,
+      "changed_vs_cp45": 42,
+      "identical_classes": 2595,
       "nested_libraries": 21,
       "omissions": [
-        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
-        "logo.psd",
-        "unknown.psd"
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml"
       ],
-      "public_jar_sha256": "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+      "public_jar_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "raw_jar_sha256": "d2f17fcc83f6fccc435703c5c7ec2b8baf381fce2325244be9c95cb724b93702",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     },
     "neoforge": {
       "canvas_count": 7,
-      "identical_classes": 1873,
+      "changed_vs_cp45": 42,
+      "identical_classes": 1881,
       "nested_libraries": 2,
-      "omissions": [
-        "logo.psd",
-        "unknown.psd"
-      ],
-      "public_jar_sha256": "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+      "omissions": [],
+      "public_jar_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "raw_jar_sha256": "f2e4a6b048b8db03bdb9a4225f59819461693865956a3f8cb8ce7f6999f2082b",
       "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
     }
   },
-  "source_sha256": "e822f1890c51aed2c8b11960548e1450dc60436781207abd9fb9ea5c0374f823",
-  "tag": "cp45",
+  "status": "candidate",
+  "tag": null,
   "tests": {
-    "headless": "The archived original completed 46 boots and 230 headless sessions. Those include cold and warm 28-, 30- and 32-pack runs and 20 extra boots rotating the main interaction protocol on both loaders. The largest measured 2.1.1 batch was 9,790,931 bytes, leaving 694,829 bytes.",
-    "java_smoke": 371,
-    "junit": 82,
-    "limitation": "The inventory was exercised with the harness. The elephant has no dedicated custom actor here. Texture and sound advisories remain. Some one-CPU warm starts were slower than CP44.",
-    "python": {
-      "integration": 6,
-      "tools": 33
-    },
-    "retail_bedrock": "untested",
-    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
-    "suites": 21
+    "functional_assertions": 57557426,
+    "functional_boots": 32,
+    "functional_primary_sessions": 160,
+    "isolated_repeat_assertions": 9180,
+    "isolated_repeat_boots": 8,
+    "isolated_repeat_sessions": 40,
+    "java": 99,
+    "maximum_first_tick_gap_s": 38.897,
+    "minimum_batch_margin_bytes": 690119,
+    "notes": "integration/evidence/results.md",
+    "python": 46,
+    "record": "integration/evidence/cp46.json",
+    "retail_bedrock": false,
+    "smoke": 371,
+    "startup_probe_passed_assertions": 14860,
+    "startup_probe_passed_boots": 16,
+    "startup_probe_passed_sessions": 80,
+    "stock_rejected_boots": 2,
+    "verifier": "integration/evidence/verify_cp46.py"
   },
-  "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
-  "upstream_repository": "https://github.com/GeyserMC/Hydraulic"
+  "upstream_base": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
+  "upstream_ledger": "UPSTREAM.md",
+  "upstream_repository": "https://github.com/GeyserMC/Hydraulic",
+  "upstream_review_through": "e4a518ffa800633d05476225f33e371ce675c8a4",
+  "verification_sha256": "443ecf5eb48f9ab5fa1a5f7ac6a517f70ce60c29834f64c1a7395393b8d3b7e8"
 }
