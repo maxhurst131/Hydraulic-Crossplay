@@ -1,0 +1,126 @@
+{
+  "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
+  "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
+  "byte_identical_to_archived_pair": true,
+  "checkpoint": 38,
+  "dependencies": {
+    "compile": {
+      "architectury-loom": "1.17-SNAPSHOT",
+      "architectury-plugin": "3.5-SNAPSHOT",
+      "auto-service": "1.1.1",
+      "configurate": "4.2.0-GeyserMC-20251111.004649-11",
+      "configurate-core": "4.2.0-GeyserMC-20251111.004649-12",
+      "examination": "1.3.0",
+      "fabric-api": "0.162.0+26.3",
+      "fabric-loader": "0.19.5",
+      "geyser": "2.12.2-SNAPSHOT",
+      "indra": "4.1.0",
+      "mixin": "0.8.7",
+      "mixinextras": "0.5.5",
+      "neoforge-version": "26.3.0.77",
+      "pack-converter": "3.5.3-SNAPSHOT",
+      "shadow": "9.6.1"
+    },
+    "dependency_manifest": "tools/dependencies.json",
+    "dependency_manifest_sha256": "38aaec9b98a71689f20f90cd7bdc77459bd17165579fd24953baf9ba2bae485c",
+    "gradle": "9.7.1",
+    "java_edition": "26.3",
+    "jdk": "Temurin 25.0.5.1+2",
+    "optional_mod_files": {},
+    "pinned_mod_files": {
+      "fabric": [
+        "waystones-fabric-26.3-26.3.0.4.jar",
+        "shogi-fabric-26.3-26.3.0.3.jar",
+        "balm-fabric-26.3-26.3.0.4.jar",
+        "fabric-api-0.169.0+26.3.jar",
+        "Geyser-fabric.jar",
+        "advancednetherite-fabric-2.4.4-26.3.jar",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar",
+        "cc-tweaked-26.3-fabric-1.122.0.jar"
+      ],
+      "neoforge": [
+        "waystones-neoforge-26.3-26.3.0.4.jar",
+        "shogi-neoforge-26.3-26.3.0.3.jar",
+        "balm-neoforge-26.3-26.3.0.4.jar",
+        "Geyser-neoforge.jar",
+        "advancednetherite-neoforge-2.4.4-26.3.jar",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar",
+        "appliedenergistics2-26.3.3-alpha.jar",
+        "guideme-26.3.7-alpha.jar",
+        "cc-tweaked-26.3-forge-1.122.0.jar",
+        "StorageDrawers-neoforge-26.3.0.2.jar"
+      ]
+    },
+    "protocols": [
+      2168,
+      2169,
+      2193,
+      2225,
+      2259
+    ],
+    "runtime": {
+      "fabric_api": "0.169.0+26.3",
+      "fabric_loader": "0.20.1",
+      "geyser": "2.12.2-b1333",
+      "neoforge": "26.3.0.119"
+    }
+  },
+  "jar_origin": "Preserved original checkpoint JARs",
+  "origin": "Preserved checkpoint source archive",
+  "original_rebuild_sha256": {
+    "fabric": "aa22ae57c2ff05764d1080c1990b5b6874502af29d871cd39ee79c0953571b66",
+    "neoforge": "5b744357400b4c9fbe9393bb0079d4331154baeedfd38a061f8b64071e3fd433"
+  },
+  "public_git": {
+    "commit": "54744d95e5c41a551c857eb02d46152347466066",
+    "name": "cp38",
+    "tag_object": "0636ecf550eef498b3e137948f8feea9d1dee082",
+    "tree": "8501afb4e96eff1aa16f05d8593ea83f68838df1"
+  },
+  "public_repack": {
+    "fabric": {
+      "canvas_count": 7,
+      "identical_classes": 2577,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "54638c684baa4126cc6fb63cb8874b0fda497a15c7b1ff2a956dbbbbc5b1811c",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "identical_classes": 1863,
+      "nested_libraries": 2,
+      "omissions": [
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "829fb61afc202d0983f30e11aeb789eaf91e2adcf179835e2210ab4715a8b63e",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "publication_status_at_packaging": "audited local candidate, check release_url for current status",
+  "release_type": "prerelease",
+  "release_url": "https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp38",
+  "source_distribution_sha256": "74387ab711a5f587cd12d0de004b4664976e6de5c548675b86c3f4c84dc484e3",
+  "source_sha256": "10b7450fff9297ec113733d6edee9c170ed039b9f98cf585590a695066175d1c",
+  "tag": "cp38",
+  "tests": {
+    "headless": "Two cold one-CPU runs loaded 28 packs, including five-protocol negotiation and replay. Across both loaders the recorded harness completed 20 smithing transactions and 20 wired printer scenarios.",
+    "java_smoke": 371,
+    "junit": 55,
+    "limitation": "The original study still recorded first lag warnings above 54 seconds. There is limited startup margin.",
+    "python": {
+      "integration": 0,
+      "tools": 11
+    },
+    "retail_bedrock": "untested",
+    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
+    "suites": 16
+  },
+  "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
+  "upstream_repository": "https://github.com/GeyserMC/Hydraulic"
+}
