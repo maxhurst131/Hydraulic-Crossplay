@@ -1,0 +1,126 @@
+{
+  "base_commit": "ac5a92a59a8aa04e969adb49c3a94c0a14aa038e",
+  "base_tree": "c9bd491c14d1bbe923831e069b368454832a3041",
+  "byte_identical_to_archived_pair": true,
+  "checkpoint": 43,
+  "dependencies": {
+    "compile": {
+      "architectury-loom": "1.17-SNAPSHOT",
+      "architectury-plugin": "3.5-SNAPSHOT",
+      "auto-service": "1.1.1",
+      "configurate": "4.2.0-GeyserMC-20251111.004649-11",
+      "configurate-core": "4.2.0-GeyserMC-20251111.004649-12",
+      "examination": "1.3.0",
+      "fabric-api": "0.162.0+26.3",
+      "fabric-loader": "0.19.5",
+      "geyser": "2.12.2-SNAPSHOT",
+      "indra": "4.1.0",
+      "mixin": "0.8.7",
+      "mixinextras": "0.5.5",
+      "neoforge-version": "26.3.0.77",
+      "pack-converter": "3.5.3-SNAPSHOT",
+      "shadow": "9.6.1"
+    },
+    "dependency_manifest": "tools/dependencies.json",
+    "dependency_manifest_sha256": "38aaec9b98a71689f20f90cd7bdc77459bd17165579fd24953baf9ba2bae485c",
+    "gradle": "9.7.1",
+    "java_edition": "26.3",
+    "jdk": "Temurin 25.0.5.1+2",
+    "optional_mod_files": {},
+    "pinned_mod_files": {
+      "fabric": [
+        "waystones-fabric-26.3-26.3.0.4.jar",
+        "shogi-fabric-26.3-26.3.0.3.jar",
+        "balm-fabric-26.3-26.3.0.4.jar",
+        "fabric-api-0.169.0+26.3.jar",
+        "Geyser-fabric.jar",
+        "advancednetherite-fabric-2.4.4-26.3.jar",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar",
+        "cc-tweaked-26.3-fabric-1.122.0.jar"
+      ],
+      "neoforge": [
+        "waystones-neoforge-26.3-26.3.0.4.jar",
+        "shogi-neoforge-26.3-26.3.0.3.jar",
+        "balm-neoforge-26.3-26.3.0.4.jar",
+        "Geyser-neoforge.jar",
+        "advancednetherite-neoforge-2.4.4-26.3.jar",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar",
+        "appliedenergistics2-26.3.3-alpha.jar",
+        "guideme-26.3.7-alpha.jar",
+        "cc-tweaked-26.3-forge-1.122.0.jar",
+        "StorageDrawers-neoforge-26.3.0.2.jar"
+      ]
+    },
+    "protocols": [
+      2168,
+      2169,
+      2193,
+      2225,
+      2259
+    ],
+    "runtime": {
+      "fabric_api": "0.169.0+26.3",
+      "fabric_loader": "0.20.1",
+      "geyser": "2.12.2-b1333",
+      "neoforge": "26.3.0.119"
+    }
+  },
+  "jar_origin": "Preserved original checkpoint JARs",
+  "origin": "Preserved checkpoint source archive",
+  "original_rebuild_sha256": {
+    "fabric": "8920e70f7d16a2bee9b030664289212843dd95bd3ec27be9e54106e6434210ee",
+    "neoforge": "793a87997c260b9082db9e310ac9627b1acede9a41b6cc14066d9966a85f1047"
+  },
+  "public_git": {
+    "commit": "9fcfb71eace0d8fa9adccd2723023e4e28774598",
+    "name": "cp43",
+    "tag_object": "6e84495861e1ae461f70842e0543aa6800558ebb",
+    "tree": "6f531d7413e7131ab69a5e38c4f531a28414e6a4"
+  },
+  "public_repack": {
+    "fabric": {
+      "canvas_count": 7,
+      "identical_classes": 2587,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml",
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "1e382a717c4053e147b302b8b559e4907ccd8ced18c668e1df5d44dee33bbbef",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "identical_classes": 1873,
+      "nested_libraries": 2,
+      "omissions": [
+        "logo.psd",
+        "unknown.psd"
+      ],
+      "public_jar_sha256": "cf6d48a44991530079a6d20b8975e2abe92ff3d6f976bd2b3db865f644ba4190",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "publication_status_at_packaging": "audited local candidate, check release_url for current status",
+  "release_type": "prerelease",
+  "release_url": "https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp43",
+  "source_distribution_sha256": "8bbfeff02a8dd775f6e99fb91656640067c0f2ce28fbe4e8f6e10610e449e64e",
+  "source_sha256": "b064b3dba1b81ed4e71286adc363708603bd969ef0ed6939c33ee4fe3bd66865",
+  "tag": "cp43",
+  "tests": {
+    "headless": "Historical final binaries completed 30 dedicated-server boots and 150 headless sessions. Tests included both large one-CPU stacks and native chest behavior.",
+    "java_smoke": 371,
+    "junit": 73,
+    "limitation": "The 32-pack startup batch was close to the decoder limit. This result does not establish capacity for arbitrary combinations of additional mods.",
+    "python": {
+      "integration": 6,
+      "tools": 17
+    },
+    "retail_bedrock": "untested",
+    "scope": "Historical server evidence refers to the original distribution. Content-equivalence checks on public packaging are recorded separately.",
+    "suites": 20
+  },
+  "upstream": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
+  "upstream_repository": "https://github.com/GeyserMC/Hydraulic"
+}
