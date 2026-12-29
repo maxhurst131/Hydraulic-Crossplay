@@ -1,0 +1,55 @@
+{
+  "assertions": 27540,
+  "boots": 24,
+  "fabric_cold": {
+    "cp46_minus_cp45_s": [
+      -2.697,
+      1.508
+    ],
+    "mean_after_marker_s": 0.571,
+    "mean_s": -0.595,
+    "median_s": -0.595,
+    "same_jar_cpu1_minus_cpu0_s": [
+      -1.978
+    ]
+  },
+  "fabric_warm": {
+    "cp46_minus_cp45_s": [
+      -0.339,
+      0.865
+    ],
+    "mean_after_marker_s": 0.562,
+    "mean_s": 0.263,
+    "median_s": 0.263,
+    "same_jar_cpu1_minus_cpu0_s": [
+      1.615
+    ]
+  },
+  "headless_sessions": 120,
+  "largest_java_to_first_tick_s": 39.567,
+  "neoforge_cold": {
+    "cp46_minus_cp45_s": [
+      2.83,
+      3.316
+    ],
+    "mean_after_marker_s": 1.131,
+    "mean_s": 3.073,
+    "median_s": 3.073,
+    "same_jar_cpu1_minus_cpu0_s": [
+      15.583
+    ]
+  },
+  "neoforge_warm": {
+    "cp46_minus_cp45_s": [
+      6.154,
+      1.583
+    ],
+    "mean_after_marker_s": 0.678,
+    "mean_s": 3.869,
+    "median_s": 3.869,
+    "same_jar_cpu1_minus_cpu0_s": [
+      -11.764
+    ]
+  },
+  "smallest_batch_margin": 690119
+}

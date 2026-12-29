@@ -1,0 +1,870 @@
+{
+  "A": "cp45",
+  "B": "candidate",
+  "game": "26.3",
+  "geyser": "2.12.2-b1333",
+  "limits": {
+    "six_frame_bytes": 10485760,
+    "watchdog_ms": 60000
+  },
+  "methods": {
+    "barrier": "One disposable server per pinned CPU. The preflight calibration runs outside the measured interval. CPU order 0 then 1. Each JVM pair starts from a common barrier. Java and Geyser listeners are on different loopback ports. A new fixture is staged for each assignment.",
+    "paired_probe": "Public integration/paired_probe.py, separate cold and warm barriers, copies of the same guarded template per loader. No calibration or profiler. Each CPU list gives elapsed seconds from launch."
+  },
+  "pairs": [
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "07",
+      "jars": [
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+      ],
+      "loader": "fabric",
+      "method": "barrier",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "AA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.186147,
+                "cpu_s": 206.037,
+                "cpu_system_s": 21.398,
+                "cpu_user_s": 184.639,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 208.987
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 69.355,
+                "first_tick": 188.934,
+                "geyser_ready": 188.677,
+                "geyser_start": 150.742,
+                "java": 149.367,
+                "passed": 205.349
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.186099,
+                "cpu_s": 202.147,
+                "cpu_system_s": 20.788,
+                "cpu_user_s": 181.359,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 205.603
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 68.26,
+                "first_tick": 187.091,
+                "geyser_ready": 186.699,
+                "geyser_start": 150.066,
+                "java": 148.801,
+                "passed": 202.013
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": -0.01
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.171883,
+                "cpu_s": 172.958,
+                "cpu_system_s": 14.118,
+                "cpu_user_s": 158.84,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 178.28
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 76.267,
+                "first_tick": 153.342,
+                "geyser_ready": 153.11,
+                "geyser_start": 117.166,
+                "java": 114.869,
+                "passed": 174.605
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.170681,
+                "cpu_s": 173.993,
+                "cpu_system_s": 13.753,
+                "cpu_user_s": 160.24,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 178.261
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 76.922,
+                "first_tick": 155.158,
+                "geyser_ready": 154.725,
+                "geyser_start": 118.928,
+                "java": 116.968,
+                "passed": 174.556
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": 0.419
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "08",
+      "jars": [
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+      ],
+      "loader": "fabric",
+      "method": "barrier",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "AB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.176369,
+                "cpu_s": 198.726,
+                "cpu_system_s": 15.363,
+                "cpu_user_s": 183.364,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 203.96
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 73.973,
+                "first_tick": 186.815,
+                "geyser_ready": 186.633,
+                "geyser_start": 154.246,
+                "java": 152.804,
+                "passed": 200.403
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+              "process_cost": {
+                "calibration_s": 0.176403,
+                "cpu_s": 197.886,
+                "cpu_system_s": 15.38,
+                "cpu_user_s": 182.506,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 202.057
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 73.331,
+                "first_tick": 184.097,
+                "geyser_ready": 183.936,
+                "geyser_start": 153.104,
+                "java": 151.935,
+                "passed": 198.537
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": 0.004
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.584091,
+                "cpu_s": 165.151,
+                "cpu_system_s": 12.967,
+                "cpu_user_s": 152.183,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 170.687
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 74.722,
+                "first_tick": 151.004,
+                "geyser_ready": 150.843,
+                "geyser_start": 116.711,
+                "java": 115.034,
+                "passed": 167.117
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+              "process_cost": {
+                "calibration_s": 0.644578,
+                "cpu_s": 165.781,
+                "cpu_system_s": 12.757,
+                "cpu_user_s": 153.024,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 171.043
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 73.122,
+                "first_tick": 150.681,
+                "geyser_ready": 150.504,
+                "geyser_start": 116.978,
+                "java": 115.168,
+                "passed": 167.446
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": -0.034
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "09",
+      "jars": [
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+      ],
+      "loader": "fabric",
+      "method": "barrier",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "BA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "65c965caf41fcf01fd781315d8547a13a6c258e21b2f15e6fec0080363297b4d",
+              "process_cost": {
+                "calibration_s": 0.175594,
+                "cpu_s": 189.933,
+                "cpu_system_s": 15.592,
+                "cpu_user_s": 174.341,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 193.739
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 69.018,
+                "first_tick": 174.02,
+                "geyser_ready": 173.563,
+                "geyser_start": 143.346,
+                "java": 142.218,
+                "passed": 189.742
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "b7a24d26f99da463763cf0eaa640e5f098196bb1df1945d5f9a244eb3acede76",
+              "process_cost": {
+                "calibration_s": 0.175611,
+                "cpu_s": 186.645,
+                "cpu_system_s": 14.638,
+                "cpu_user_s": 172.007,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 190.758
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 70.708,
+                "first_tick": 172.229,
+                "geyser_ready": 172.055,
+                "geyser_start": 143.035,
+                "java": 141.965,
+                "passed": 187.152
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": -0.0
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "65c965caf41fcf01fd781315d8547a13a6c258e21b2f15e6fec0080363297b4d",
+              "process_cost": {
+                "calibration_s": 0.165246,
+                "cpu_s": 158.643,
+                "cpu_system_s": 12.976,
+                "cpu_user_s": 145.666,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 164.393
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 71.12,
+                "first_tick": 145.005,
+                "geyser_ready": 144.823,
+                "geyser_start": 109.989,
+                "java": 108.15,
+                "passed": 160.866
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "b7a24d26f99da463763cf0eaa640e5f098196bb1df1945d5f9a244eb3acede76",
+              "process_cost": {
+                "calibration_s": 0.167114,
+                "cpu_s": 158.264,
+                "cpu_system_s": 12.197,
+                "cpu_user_s": 146.068,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 163.008
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 70.118,
+                "first_tick": 144.224,
+                "geyser_ready": 143.958,
+                "geyser_start": 109.442,
+                "java": 107.757,
+                "passed": 159.492
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": 1.614
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "07",
+      "jars": [
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+      ],
+      "loader": "neoforge",
+      "method": "barrier",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "AA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "20b742e7cfbfbe7c7bdf15c235eaf06aba5cf81c3ccc84bb36268b110f5b7bfc",
+              "process_cost": {
+                "calibration_s": 0.176464,
+                "cpu_s": 190.586,
+                "cpu_system_s": 14.248,
+                "cpu_user_s": 176.338,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 194.31
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 80.882,
+                "first_tick": 176.635,
+                "geyser_ready": 175.462,
+                "geyser_start": 145.332,
+                "java": 143.678,
+                "passed": 190.823
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "ba0acbf76fb9321726e5e0d308d3f8b5564997dd3f1378e72317bdeb4037dc45",
+              "process_cost": {
+                "calibration_s": 0.176731,
+                "cpu_s": 209.117,
+                "cpu_system_s": 14.148,
+                "cpu_user_s": 194.969,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 212.786
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 95.58,
+                "first_tick": 192.199,
+                "geyser_ready": 191.045,
+                "geyser_start": 158.949,
+                "java": 157.392,
+                "passed": 208.919
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -0.0
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "20b742e7cfbfbe7c7bdf15c235eaf06aba5cf81c3ccc84bb36268b110f5b7bfc",
+              "process_cost": {
+                "calibration_s": 0.170972,
+                "cpu_s": 186.396,
+                "cpu_system_s": 12.996,
+                "cpu_user_s": 173.4,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 191.186
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 90.375,
+                "first_tick": 166.256,
+                "geyser_ready": 164.316,
+                "geyser_start": 134.201,
+                "java": 132.198,
+                "passed": 187.234
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "ba0acbf76fb9321726e5e0d308d3f8b5564997dd3f1378e72317bdeb4037dc45",
+              "process_cost": {
+                "calibration_s": 0.170093,
+                "cpu_s": 167.941,
+                "cpu_system_s": 12.882,
+                "cpu_user_s": 155.06,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 173.129
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 77.678,
+                "first_tick": 154.498,
+                "geyser_ready": 152.552,
+                "geyser_start": 120.865,
+                "java": 118.991,
+                "passed": 169.564
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -0.848
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "08",
+      "jars": [
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+      ],
+      "loader": "neoforge",
+      "method": "barrier",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "BA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.159632,
+                "cpu_s": 198.741,
+                "cpu_system_s": 16.629,
+                "cpu_user_s": 182.112,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 203.274
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 84.505,
+                "first_tick": 185.439,
+                "geyser_ready": 184.184,
+                "geyser_start": 153.065,
+                "java": 151.496,
+                "passed": 199.392
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "986a17431d53127eb868a6079a0b3daf87235211807591e270a3754d5f267bd9",
+              "process_cost": {
+                "calibration_s": 0.158783,
+                "cpu_s": 196.685,
+                "cpu_system_s": 15.398,
+                "cpu_user_s": 181.287,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 200.878
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 82.243,
+                "first_tick": 183.298,
+                "geyser_ready": 181.354,
+                "geyser_start": 151.058,
+                "java": 149.457,
+                "passed": 197.294
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -0.11
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.170233,
+                "cpu_s": 173.703,
+                "cpu_system_s": 13.191,
+                "cpu_user_s": 160.512,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 178.492
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 81.744,
+                "first_tick": 158.879,
+                "geyser_ready": 156.784,
+                "geyser_start": 126.682,
+                "java": 124.907,
+                "passed": 174.028
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "986a17431d53127eb868a6079a0b3daf87235211807591e270a3754d5f267bd9",
+              "process_cost": {
+                "calibration_s": 0.171444,
+                "cpu_s": 164.443,
+                "cpu_system_s": 11.587,
+                "cpu_user_s": 152.856,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 169.558
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 80.023,
+                "first_tick": 152.073,
+                "geyser_ready": 150.63,
+                "geyser_start": 118.746,
+                "java": 116.786,
+                "passed": 166.05
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": 3.281
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "09",
+      "jars": [
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+      ],
+      "loader": "neoforge",
+      "method": "barrier",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "AB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f1b46a94ae6fb1b03d74d86649c58513aa8618e0a5b5546155d287f95dce7647",
+              "process_cost": {
+                "calibration_s": 0.173694,
+                "cpu_s": 192.329,
+                "cpu_system_s": 15.299,
+                "cpu_user_s": 177.03,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 196.91
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 82.888,
+                "first_tick": 178.823,
+                "geyser_ready": 177.466,
+                "geyser_start": 146.855,
+                "java": 145.118,
+                "passed": 193.349
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.173601,
+                "cpu_s": 197.917,
+                "cpu_system_s": 14.533,
+                "cpu_user_s": 183.384,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 200.278
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 84.509,
+                "first_tick": 182.04,
+                "geyser_ready": 180.782,
+                "geyser_start": 149.866,
+                "java": 148.032,
+                "passed": 196.49
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -0.001
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f1b46a94ae6fb1b03d74d86649c58513aa8618e0a5b5546155d287f95dce7647",
+              "process_cost": {
+                "calibration_s": 0.257098,
+                "cpu_s": 161.643,
+                "cpu_system_s": 12.664,
+                "cpu_user_s": 148.979,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 167.203
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 76.672,
+                "first_tick": 148.741,
+                "geyser_ready": 147.372,
+                "geyser_start": 119.426,
+                "java": 117.884,
+                "passed": 163.609
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.25091,
+                "cpu_s": 162.941,
+                "cpu_system_s": 11.678,
+                "cpu_user_s": 151.262,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 168.638
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 81.332,
+                "first_tick": 150.356,
+                "geyser_ready": 148.955,
+                "geyser_start": 120.639,
+                "java": 118.85,
+                "passed": 165.114
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -0.839
+        }
+      },
+      "retail_bedrock": false
+    }
+  ],
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "retail_bedrock": false
+}
