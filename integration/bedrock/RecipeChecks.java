@@ -72,12 +72,19 @@ final class RecipeChecks {
         var manager = level.getServer().getRecipeManager();
         var entries = new ArrayList<ClientboundRecipeBookAddPacket.Entry>();
         var byMod = new HashMap<String, Integer>();
+        // Hold a real unlock back from the mixed batch. Upstream #7008 ignores repeated discoveries.
+        var deferred = new ArrayList<ClientboundRecipeBookAddPacket.Entry>();
         for (var holder : manager.getRecipes()) {
             String mod = holder.id().identifier().getNamespace();
             if (!holder.id().identifier().toString().equals("minecraft:crafting_table")
                     && !Set.of("waystones", "advancednetherite", "avaritia", "ae2").contains(mod)) continue;
             manager.listDisplaysForRecipe(holder.id(), display -> {
-                entries.add(new ClientboundRecipeBookAddPacket.Entry(display, true, false));
+                var entry = new ClientboundRecipeBookAddPacket.Entry(display, true, false);
+                if (holder.id().identifier().toString().equals("advancednetherite:netherite_iron_pickaxe_smithing")) {
+                    deferred.add(entry);
+                } else {
+                    entries.add(entry);
+                }
                 byMod.merge(mod, 1, Integer::sum);
             });
         }
@@ -128,15 +135,30 @@ final class RecipeChecks {
         check(products.stream().anyMatch(s -> s.contains("warp_stone")), "warp stone recipe");
         check(products.stream().anyMatch(s -> s.contains("netherite_diamond_helmet")), "smithing upgrade recipe");
         check(examples.size() == 2, "vanilla and modded crafting examples on the wire " + examples.keySet());
-        var smiths = entries.stream().filter(entry -> entry.contents().display() instanceof
-                net.minecraft.world.item.crafting.display.SmithingRecipeDisplay).toList();
-        player.connection.send(new ClientboundRecipeBookAddPacket(smiths, false));
+        check(deferred.size() == 1 && deferred.getFirst().contents().display() instanceof
+                net.minecraft.world.item.crafting.display.SmithingRecipeDisplay, "real isolated smithing recipe");
+        check(!products.contains("advancednetherite:netherite_iron_pickaxe"), "isolated recipe not advertised early");
+        lastBook = null;
+        player.connection.send(new ClientboundRecipeBookAddPacket(deferred, false));
         var only = translate(ClientboundRecipeBookAddPacket.STREAM_CODEC, lastBook,
                 org.geysermc.mcprotocollib.protocol.packet.ingame.clientbound.ClientboundRecipeBookAddPacket.class);
         new JavaRecipeBookAddTranslator().translate(session, only);
         var updates = session.drain();
-        check(updates.size() == 1 && updates.getFirst() instanceof CraftingDataPacket data
-                && session.wire(data).getSmithingTransformData().size() == smithing, "smithing-only discovery with no empty unlock packet");
+        check(updates.size() == 1 && updates.getFirst() instanceof CraftingDataPacket,
+                "first smithing-only discovery with no empty unlock packet");
+        var added = session.wire((CraftingDataPacket) updates.getFirst()).getSmithingTransformData();
+        check(!added.isEmpty() && added.stream().allMatch(recipe ->
+                recipe.getResult().getDefinition().getIdentifier().equals("advancednetherite:netherite_iron_pickaxe")),
+                "new smithing discovery has the right result");
+        transforms.addAll(added);
+        int nextId = session.getLastRecipeNetId().get();
+        new JavaRecipeBookAddTranslator().translate(session, only);
+        check(session.drain().isEmpty() && session.getLastRecipeNetId().get() == nextId,
+                "repeated discovery must not resend a transform or spend recipe IDs");
+        new JavaRecipeBookAddTranslator().translate(session, book);
+        check(session.drain().isEmpty() && session.getLastRecipeNetId().get() == nextId,
+                "repeated mixed batch must not send empty unlocks or duplicate transforms");
+        log("Smithing discovery · " + session.protocolVersion() + " · first unlock delivered, both repeats suppressed");
         CraftingChecks.run(examples.get("minecraft:crafting_table"));
         CraftingChecks.run(examples.get("waystones:warp_stone"));
         CraftingChecks.smithing(transforms);

@@ -185,7 +185,9 @@ public class PackManager {
                 mod.id(),
                 mod.roots()
                     .stream()
-                    .map(path -> MinecraftResourcePackReader.minecraft().read(NioDirectoryFileTreeReader.read(path)))
+                    .map(path -> MinecraftResourcePackReader.minecraft().read(
+                            mod.library() && mod.id().equals("neoforge")
+                                    ? new NeoForgeParents(path) : NioDirectoryFileTreeReader.read(path)))
                     .toList()
             );
         }
