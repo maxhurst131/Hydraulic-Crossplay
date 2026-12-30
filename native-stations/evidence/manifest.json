@@ -1,8 +1,10 @@
 {
   "base": "722df9c48e21fc15d37b7553387acb157dc6bdfe",
   "binary_sha256": "4b4433a65b7d3c3aad7a4ab109414b69aa983584f9803aecb9df3ddc63a4aa4c",
+  "pack_comparison_sha256": "0cb80d4f36290ea0603704cf75efe8a17cb7ab107bb16fbbc1ca888aa3b14738",
   "runs": {
-    "first-2259.json": "b7fa44c9c8431b6d595b31ce841751952d8f9a9def30e7417bf27a4fc199fc30"
+    "first-2259.json": "b7fa44c9c8431b6d595b31ce841751952d8f9a9def30e7417bf27a4fc199fc30",
+    "pair-1352.json": "1a162660721c2412d481d21d0712b5b52defad8251d00930957e77731c4545d8"
   },
   "source_sha256": {
     "integration/native-ui/PartBuilderChecks.java": "8343319383c9983d7988aca3973e68827e50b3884a283996bd09510ec3b46e3c",

@@ -1,0 +1,170 @@
+{
+  "advisories": 0,
+  "dedicated_server": false,
+  "frames": {
+    "2168": [
+      1150475,
+      598032,
+      5000,
+      9039,
+      354,
+      70259
+    ],
+    "2169": [
+      1150475,
+      598032,
+      5000,
+      9039,
+      354,
+      70259
+    ],
+    "2193": [
+      1223334,
+      603228,
+      5000,
+      9039,
+      368,
+      72554
+    ],
+    "2225": [
+      1223335,
+      603346,
+      5000,
+      9039,
+      368,
+      72554
+    ],
+    "2259": [
+      1238959,
+      606509,
+      5000,
+      9039,
+      368,
+      73293
+    ]
+  },
+  "geyser_build": 1352,
+  "hydraulic_sha256": "076cf6bd44701d273669a1e66a96d1a55227253fb0206bcfa616ae080d71cad7",
+  "java": "26.3",
+  "kit_sha256": {
+    "Geyser-neoforge.jar": "1f9b9b4ee01930368af26642bcfbd74b218dec84a5362d04c8692a9071e968dd",
+    "NeoMantle-26.3-1.21.0-v29.jar": "abad60b7cfb7935b51885567929d4f70b73c16de6df1fedd401f8068f6d2945a",
+    "NeoTinkers-26.3-v42.jar": "f6cb816309f93777eefa8901c4cf7512be73e57b3eb9fa15734e542922758386",
+    "hydraulic-native-host.jar": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+    "hydraulic-native-stations.jar": "4b4433a65b7d3c3aad7a4ab109414b69aa983584f9803aecb9df3ddc63a4aa4c",
+    "hydraulic-ui-neoforge.jar": "79dc864cb684b0d8aea75331b06e413dbddf1906d67323a6436145f2e93ba81a",
+    "hydraulic-ui-partbuilder.jar": "b34c5e102c8102d28f82293b9593816453866a67ae89a4fcd29896efdc708ab4"
+  },
+  "margin_bytes": 8552592,
+  "neoforge": "26.3.0.119",
+  "pack_sha256": {
+    "hydraulic": "5cadaad2310cf81915ccd48fd6e804288a0e32b00d51c7003c9be8d8cf05c2c8",
+    "hydraulic_native_host": "f060d9df1a5e6e18e770b68f0be8eda56b36300cabb7aedd0f76a70210ab8c29",
+    "hydraulic_native_stations": "e21b3e2527cd37d36a4ab98263dc289bc5f1fe88a632b62d447c4b83ba21dd62",
+    "hydraulic_qa": "9bce2c231bbbb143738330370120b7a2631c34be717344724eb8d0a50ab3bb5b",
+    "hydraulicui": "0703c7712a81adde164cbba0e6ab2458f7f2f89b6334c2fb5864c0f3eed5397f",
+    "hydraulicuitinkers": "361050d3bbe43e4dd448b3b93419b8752a04adb0914c7eb2ee1a4e9ef5a5e03f",
+    "mantle": "6e06acdd6eb6c0f6cf10065b59cc69528ed9dd2fdf6753af6a4dca5cd4268ff9",
+    "tconstruct": "3cf3b3cf704c3bbae4d9e47e013d2f601c903ab0b15ca91731d6c8f311f0ffea"
+  },
+  "phases": {
+    "record": {
+      "actions": {
+        "forms": 0,
+        "full_inventory_refusals": 3,
+        "generic_tool_icons": true,
+        "java_empty_table_controls": 3,
+        "late_click_checks": 3,
+        "native_reopens": 3,
+        "oak_returned": 7,
+        "oak_spent": 57,
+        "parts_consumed": 10,
+        "parts_left": 9,
+        "parts_made": 19,
+        "patterns": 19,
+        "post_pickup_replays": 3,
+        "stale_preview_refusals": 3,
+        "tools": {
+          "broad_axe": [
+            "broad_axe_head",
+            "tough_handle",
+            "pick_head",
+            "tough_binding"
+          ],
+          "hand_axe": [
+            "small_axe_head",
+            "tool_handle",
+            "tool_binding"
+          ],
+          "sword": [
+            "small_blade",
+            "tool_handle",
+            "tool_handle"
+          ]
+        },
+        "tools_delivered": 3
+      },
+      "assertions": 2875545,
+      "bytes_per_protocol": 10138393,
+      "chunks_per_protocol": 46,
+      "packs_reused": 0,
+      "processors": 2,
+      "server_log_sha256": "e4cd92f3dd8e9afeb8cbc0b3d951b2f6a650054ba0794ce4b078a4522554ace7"
+    },
+    "replay": {
+      "actions": {
+        "forms": 0,
+        "full_inventory_refusals": 3,
+        "generic_tool_icons": true,
+        "java_empty_table_controls": 3,
+        "late_click_checks": 3,
+        "native_reopens": 3,
+        "oak_returned": 7,
+        "oak_spent": 57,
+        "parts_consumed": 10,
+        "parts_left": 9,
+        "parts_made": 19,
+        "patterns": 19,
+        "post_pickup_replays": 3,
+        "stale_preview_refusals": 3,
+        "tools": {
+          "broad_axe": [
+            "broad_axe_head",
+            "tough_handle",
+            "pick_head",
+            "tough_binding"
+          ],
+          "hand_axe": [
+            "small_axe_head",
+            "tool_handle",
+            "tool_binding"
+          ],
+          "sword": [
+            "small_blade",
+            "tool_handle",
+            "tool_handle"
+          ]
+        },
+        "tools_delivered": 3
+      },
+      "assertions": 2873945,
+      "bytes_per_protocol": 0,
+      "chunks_per_protocol": 0,
+      "packs_reused": 8,
+      "processors": 2,
+      "server_log_sha256": "16d844b7500066ba4130c10ac62e2c7b65b1e69ea02129471c967c216fc2f4de"
+    }
+  },
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "qa_sha256": "78ebe3cf2061a265a5d0f6e53eb4f276344e26933d62890ba0c446a4566c9162",
+  "retail_bedrock": false,
+  "scope": "private in-process post-authentication GameTest",
+  "watchdog_measured": false,
+  "wire_audit_errors": 0
+}

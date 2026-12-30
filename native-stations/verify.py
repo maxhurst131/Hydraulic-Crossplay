@@ -8,6 +8,7 @@ from zipfile import ZipFile
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent
 sys.path.insert(0, str(ROOT / "integration/evidence"))
+import pack_check
 import verify_cp47 as cp
 from verify_cp47_native import verify as base_verify
 from verify_cp47 import read, digest, require, hash_string
@@ -60,12 +61,16 @@ def check_run(data, build, pair, seen):
     require(set(data["pack_sha256"]) == PACKS and len(set(data["pack_sha256"].values())) == 8
             and all(map(hash_string, data["pack_sha256"].values())), "Converted packs")
     require(data["wire_audit_errors"] == data["advisories"] == 0, "Pack audit")
+    require(data["scope"] == "private in-process post-authentication GameTest", "Fixture type")
+    require(data["pack_sha256"] == pack_check.reference()[1], "Station pack digest drift")
+    baseline = read(ROOT / f"native-ui/evidence/gametest-{build}.json")["neoforge-parts"]["frames"]
     codes = list(cp.CODES) if pair else [2259]
     require(data["protocols"] == codes and set(data["frames"]) == set(map(str, codes)), "Protocol selection")
     for seq in data["frames"].values():
         require(len(seq) == 6 and all(type(n) is int and n > 0 for n in seq), "Frame length")
     margin = cp.BUDGET - max(map(sum, data["frames"].values()))
     require(margin == data["margin_bytes"] and margin > 0, "Startup margin")
+    require(all(values == baseline[key] for key, values in data["frames"].items()), "Frame drift from CP47")
     phases = data["phases"]
     require(set(phases) == ({"record", "replay"} if pair else {"record"}), "Incomplete join")
     for key, phase in phases.items():
@@ -96,6 +101,10 @@ def verify(jar=None):
                ROOT / "integration/native-ui/PartBuilderChecks.java", ROOT / "integration/native-ui/ToolAssemblyChecks.java"]
     actual = {p.relative_to(ROOT).as_posix(): digest(p) for p in sources if p.is_file()}
     require(len(actual) == 7 and actual == manifest["source_sha256"], "Station sources changed")
+    comparison_path = HERE / "pack-comparison.json"
+    require(digest(comparison_path) == manifest["pack_comparison_sha256"], "Changed pack comparison")
+    comparison = read(comparison_path)
+    pack_check.check_record(comparison)
     files = manifest["runs"]
     require("first-2259.json" in files and set(files) <= {"first-2259.json", "pair-1333.json", "pair-1352.json"},
             "Unexpected trial list")
@@ -109,7 +118,11 @@ def verify(jar=None):
         sessions, assertions = check_run(read(file), build, pair, seen)
         results[name] = dict(build=build, sessions=sessions, assertions=assertions, tools=3 * sessions)
     return dict(records=results, boots=len(seen), sessions=sum(x["sessions"] for x in results.values()),
-                jar_checked=jar is not None, retail_bedrock=False, two_daggers=False, generic_tool_icons=True)
+                jar_checked=jar is not None, retail_bedrock=False, two_daggers=False, generic_tool_icons=True,
+                matching_pack_members=comparison["same_non_manifest_files"], forms=0,
+                matched_station_pack_hashes=len(PACKS), wire_audit_errors=0, advisories=0,
+                assertions=sum(x["assertions"] for x in results.values()),
+                tools=sum(x["tools"] for x in results.values()))
 
 
 if __name__ == "__main__":

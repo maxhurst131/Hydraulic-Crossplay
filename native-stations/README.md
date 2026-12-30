@@ -37,6 +37,29 @@ Every tool included a full-inventory refusal, a stale preview after another acto
 
 Earlier attempts are excluded. One assumed a single dagger output, another reached a Java-only payload after an axe craft, and a later script attempted the next same-position block use too quickly. The final scripted peer spaces its uses by 240 milliseconds. The game and Geyser restrictions are unchanged. Discovery timeouts are excluded. No credentials, raw logs, generated packs or worlds are published.
 
+## Five-protocol checks
+
+Each pair has one new cold run and one cached run on protocols 2168, 2169, 2193, 2225 and 2259. Counts exclude the original single-protocol proof. The same three single-output recipes and refusal cases ran per protocol.
+
+| Geyser 2.12.2 | GameTest runs | Sessions | Tools | Assertions |
+| --- | ---: | ---: | ---: | ---: |
+| [1352](evidence/pair-1352.json) | 2 | 10 | 30 | 5,749,490 |
+
+Each cold session received 46 chunks carrying 10,138,393 bytes. Cached sessions reused all eight Hydraulic archives and requested zero chunks. The pack audit found no errors or advisories. All 30 uncompressed startup frame lengths agreed with the base CP47 Part Builder. The smallest margin was 8,552,592 bytes under the existing 10 MiB limit. No form was sent during these sessions. The fixture counts are separate from the base CP47 testing plan. The first 1333 attempt failed during metadata discovery before the registry loaded and is excluded.
+
+## Pack contents
+
+The [pack comparison](pack-comparison.json) records seven shared generated archives and an additional station archive. The eight archives were checked against their wire offers. All 14,756 non-manifest files in the seven shared packs matched the base CP47 native run byte for byte. This includes JSON files. Adding the mod changes the [input fingerprint](../shared/src/main/java/org/geysermc/hydraulic/pack/PackInputs.java). The only changed manifest fields were the header and resource module UUIDs and versions. The new station archive adds 17 non-manifest entries, including a pack icon and bed textures. It provides no new tool artwork.
+
+The independent M6 icon extension advertises its 26,001-byte pack with 71 display icons in addition to the converted archives. These observations concern pack data and delivery. They cannot establish how a device displays the icons.
+
+The comparison records SHA-256 digests of the archive files and an index of each common payload. For each entry in sorted path order the index hashes a four-byte big-endian length, the UTF-8 path bytes and the raw SHA-256 digest of the content. The manifest is handled separately. A private lab retaining both exact storage directories can run the following commands from this checkout. The comparison refuses unpinned archives.
+
+~~~sh
+python3 -B native-stations/pack_check.py "$BASE_STORAGE" "$STATION_STORAGE"
+python3 -B native-stations/test_pack_check.py
+~~~
+
 ## Recount
 
 Run `python3 -B native-stations/verify.py` from this source root for the offline evidence check. Pass `--jar` to check the compiled add-on as well. The same source produced identical JAR bytes against both 26.3 Geyser kits. Compilation alone does not establish runtime compatibility. The private GameTest fixture uses `-Dhydraulic.integration.stations=true` in addition to the CP47 native test. Its transport and interactions are scripted after authentication. The evidence cannot establish real network sign-in, rendering, input, device performance or dedicated-server watchdog behavior.

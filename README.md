@@ -1,6 +1,6 @@
 # Hydraulic Crossplay CP47 · native Part Builder experiment
 
-**Optional tool assembly trial.** The [separate NeoForge add-on](native-stations/README.md) consumes real Part Builder outputs in a Tinker Station and Tinkers’ Anvil. It is outside the base CP47 downloads. The [initial 2259 test](native-stations/evidence/first-2259.json) checked a sword, hand axe and broad axe. The two-dagger recipe is unsupported and the tool icons remain generic. No retail client has confirmed playability.
+**Optional tool assembly trial.** The [separate NeoForge add-on](native-stations/README.md) consumes real Part Builder outputs in a Tinker Station and Tinkers’ Anvil. It is outside the base CP47 downloads. The [initial 2259 test](native-stations/evidence/first-2259.json) checked a sword, hand axe and broad axe. The [five-protocol cold and cached checks](native-stations/README.md#five-protocol-checks) record each supported runtime separately. The two-dagger recipe is unsupported and the tool icons remain generic. No retail client has confirmed playability.
 
 **Build 03 is an untagged candidate.** The [reproduction record](native-ui/evidence/candidate.json) identifies both loader JARs and the optional native host. Check the [current test coverage](native-ui/README.md#checkpoint-47--build-03) separately from the earlier prototype results below.
 

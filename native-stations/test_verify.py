@@ -42,6 +42,33 @@ class StationEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "margin"):
             verify.check_run(self.record, 1352, False, set())
 
+    def test_pack_hash_and_frame_identity(self):
+        changed = copy.deepcopy(self.record)
+        changed["pack_sha256"]["tconstruct"] = "f" * 64
+        with self.assertRaisesRegex(ValueError, "pack digest drift"):
+            verify.check_run(changed, 1352, False, set())
+        changed = copy.deepcopy(self.record)
+        changed["frames"]["2259"][0] -= 1
+        changed["margin_bytes"] += 1
+        with self.assertRaisesRegex(ValueError, "Frame drift"):
+            verify.check_run(changed, 1352, False, set())
+
+    def test_cold_and_warm_are_distinct(self):
+        for build in (1333, 1352):
+            path = Path(__file__).parent / f"evidence/pair-{build}.json"
+            if not path.exists():
+                continue
+            data = verify.read(path)
+            sessions, assertions = verify.check_run(data, build, True, set())
+            self.assertEqual(sessions, 10)
+            self.assertGreater(assertions, 0)
+            for field, invalid in (("bytes_per_protocol", 1), ("packs_reused", 7), ("chunks_per_protocol", 1)):
+                with self.subTest(build=build, field=field):
+                    changed = copy.deepcopy(data)
+                    changed["phases"]["replay"][field] = invalid
+                    with self.assertRaisesRegex(ValueError, "Cached transfer"):
+                        verify.check_run(changed, build, True, set())
+
     def test_reject_changed_loader_and_pack(self):
         self.record["kit_sha256"]["hydraulic-native-host.jar"] = "a" * 64
         with self.assertRaisesRegex(ValueError, "Mod mismatch"):
