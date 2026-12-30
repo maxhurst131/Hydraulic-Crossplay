@@ -1,0 +1,684 @@
+{
+  "checkpoint": 46,
+  "dedicated_server": false,
+  "independent_build": {
+    "compiler_core": 1351,
+    "gradle": "9.7.1",
+    "inventory_matches": 15,
+    "jars": {
+      "fabric": {
+        "distribution": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+        "raw": "d2f17fcc83f6fccc435703c5c7ec2b8baf381fce2325244be9c95cb724b93702"
+      },
+      "neoforge": {
+        "distribution": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+        "raw": "f2e4a6b048b8db03bdb9a4225f59819461693865956a3f8cb8ce7f6999f2082b"
+      }
+    },
+    "java": "25.0.5.1+2",
+    "junit": 99,
+    "local_loom_jar_sha256": "d1a9eb0627f999e64cc42ee7211fb9a6a3392cebcffb073a800ffacea7891b46",
+    "loom_platform_probe": "Unix sockets unsupported",
+    "offline": true,
+    "smoke": {
+      "codec": 305,
+      "icons": 12,
+      "pack_cache": 54
+    },
+    "tasks_executed": 46
+  },
+  "java": "26.3",
+  "limit_bytes": 10485760,
+  "pairs": {
+    "fabric-native": {
+      "advisories": 0,
+      "fixture": "native",
+      "frames": {
+        "2168": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2169": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2193": [
+          1091674,
+          171775,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2225": [
+          1091675,
+          171893,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2259": [
+          1107300,
+          175056,
+          5000,
+          9039,
+          368,
+          61353
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "795ef7269d90c175ff6ae5482f3011d639c71cb41a7641864632a0b998c023cd",
+        "computercraft": "35516b1cdbc07abb4bc481ba562048efb4eabd838e89ab9a1e54f323b5873b9d",
+        "hydraulic": "cbf687a6348db7fc113d48fa788d7908a2422b0f9c1601a7ce9757579eb7a576"
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "margin_bytes": 9127644,
+      "mod_set": "smithing-optout-fabric",
+      "mods_manifest_sha256": "4116c6374344aebea6a140695611c31c3256746384a60e41385ef31410fb971f",
+      "packs": 3,
+      "phases": {
+        "record": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 5,
+            "Smithing form": 0,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 0,
+            "Smithing wire swap": 5
+          },
+          "assertions": 673943,
+          "bytes_per_protocol": 1669390,
+          "chunks_per_protocol": 9,
+          "packs_reused": 0,
+          "processors": 1,
+          "server_log_sha256": "b4694734054b8be3420a15ff00631363b42412656fc7eb396b90af2a10935012"
+        },
+        "replay": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 5,
+            "Smithing form": 0,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 0,
+            "Smithing wire swap": 5
+          },
+          "assertions": 673627,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 3,
+          "processors": 1,
+          "server_log_sha256": "e9c5de6fd6c726996266fc83bf41ea64db8fbe571123a9dcb842d9998066a1c1"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "df8482f8529c5d2eb321c612d2a8e4902370588c310e301e17e42afd7ccbc3e4",
+      "wire_audit_errors": 0
+    },
+    "fabric-wired": {
+      "advisories": 0,
+      "fixture": "wired",
+      "frames": {
+        "2168": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2169": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2193": [
+          1091674,
+          171775,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2225": [
+          1091675,
+          171893,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2259": [
+          1107300,
+          175056,
+          5000,
+          9039,
+          368,
+          61353
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "795ef7269d90c175ff6ae5482f3011d639c71cb41a7641864632a0b998c023cd",
+        "computercraft": "35516b1cdbc07abb4bc481ba562048efb4eabd838e89ab9a1e54f323b5873b9d",
+        "hydraulic": "cbf687a6348db7fc113d48fa788d7908a2422b0f9c1601a7ce9757579eb7a576"
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "margin_bytes": 9127644,
+      "mod_set": "sf",
+      "mods_manifest_sha256": "4116c6374344aebea6a140695611c31c3256746384a60e41385ef31410fb971f",
+      "packs": 3,
+      "phases": {
+        "record": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 0,
+            "Smithing form": 5,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 5,
+            "Smithing wire swap": 5
+          },
+          "assertions": 675546,
+          "bytes_per_protocol": 1669390,
+          "chunks_per_protocol": 9,
+          "packs_reused": 0,
+          "processors": 4,
+          "server_log_sha256": "5d786fc85468374419a9fda86a4977d15c26fc1a14c83aedbb841182ab5cd783"
+        },
+        "replay": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 0,
+            "Smithing form": 5,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 5,
+            "Smithing wire swap": 5
+          },
+          "assertions": 675100,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 3,
+          "processors": 4,
+          "server_log_sha256": "bc14b48e6d99910b8b5ce5841c392da89ebee904aaa13321c0400249514cf006"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "9f1257d3510477447d6e3ea7784ac9e656709e5014b5eab1dc8cd052c9a30aef",
+      "wire_audit_errors": 0
+    },
+    "neoforge-native": {
+      "advisories": 0,
+      "fixture": "native",
+      "frames": {
+        "2168": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2169": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2193": [
+          1091674,
+          171775,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2225": [
+          1091675,
+          171893,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2259": [
+          1107300,
+          175056,
+          5000,
+          9039,
+          368,
+          61353
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "a95d98c87c8c64aae3446f7c3056581cbd105e67d5f97756143bf1e69993e4da",
+        "computercraft": "a69e405e311fbcff3270ab0fbc978f9ba4582ab473863bddf5c75ac37ce1abc8",
+        "hydraulic": "b3c2fde17e7ad891b7868df87dcdac02f33fb2b521357afc38711279f2b59a1a",
+        "hydraulic_qa": "d94c71816a27a4c52938e7a55c84f4eb52cc195f3990d5a978a1b37f5f4b9300"
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "margin_bytes": 9127644,
+      "mod_set": "smithing-optout-neoforge",
+      "mods_manifest_sha256": "d4486050879f39cb247d48f7e013d5db1f234136c4c6393d9a8f26fecf5bcfd9",
+      "packs": 4,
+      "phases": {
+        "record": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 5,
+            "Smithing form": 0,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 0,
+            "Smithing wire swap": 5
+          },
+          "assertions": 674060,
+          "bytes_per_protocol": 1749059,
+          "chunks_per_protocol": 10,
+          "packs_reused": 0,
+          "processors": 1,
+          "server_log_sha256": "5e9ebbd965c3614f74b1a52fa1457d499d31d99ca39960c7c2a411d856af68a1"
+        },
+        "replay": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 5,
+            "Smithing form": 0,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 0,
+            "Smithing wire swap": 5
+          },
+          "assertions": 673635,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 4,
+          "processors": 1,
+          "server_log_sha256": "ef192683a29022418e5284f6d04e2b5b8ce3d93f265e9ea3d10655995a59822d"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "66862b7824fb7738a3dcb9024628aab8b0f6bfb540281d6d00c03cd9c750d79d",
+      "wire_audit_errors": 0
+    },
+    "neoforge-new": {
+      "advisories": 0,
+      "fixture": "new",
+      "frames": {
+        "2168": [
+          554105,
+          235294,
+          5000,
+          9039,
+          354,
+          60305
+        ],
+        "2169": [
+          554105,
+          235294,
+          5000,
+          9039,
+          354,
+          60305
+        ],
+        "2193": [
+          626965,
+          240490,
+          5000,
+          9039,
+          368,
+          62667
+        ],
+        "2225": [
+          626966,
+          240608,
+          5000,
+          9039,
+          368,
+          62667
+        ],
+        "2259": [
+          642590,
+          243771,
+          5000,
+          9039,
+          368,
+          63453
+        ]
+      },
+      "generated_pack_hashes": {
+        "hydraulic": "c7d6f635c63acae80472859cd269fd4d0895a30a542e6921a47af0d8fcbe7f8b",
+        "hydraulic_qa": "3740275661f320b748f5a5d6007ac6a9ff2e16e20273944b5ffae1e653c0cf69",
+        "naturalist": "01eb47ba26c2bf301f5d5c05f66310242258d37f793296c9a1f77f35f9304e14"
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "margin_bytes": 9521539,
+      "mod_set": "Naturalist 2.1.1 isolated",
+      "mods_manifest_sha256": "7916cddc35435f2c49a89c124e3277c4ed434cf9d2a8e125a5620bb5ccf44b87",
+      "packs": 3,
+      "phases": {
+        "record": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 10829,
+            "states": 2637,
+            "storage_slots": 15,
+            "wet_cells": 5322
+          },
+          "assertions": 363155,
+          "bytes_per_protocol": 14233040,
+          "chunks_per_protocol": 57,
+          "packs_reused": 0,
+          "processors": 4,
+          "server_log_sha256": "5e61391d3a18203b6f7d53193d52a40b566d3f5379df0534be0ea9fa6b492c92"
+        },
+        "replay": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 10829,
+            "states": 2637,
+            "storage_slots": 15,
+            "wet_cells": 5322
+          },
+          "assertions": 361330,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 3,
+          "processors": 4,
+          "server_log_sha256": "0e0790dc820a979c6293c3bff35fd02d95707ff1d911df22a00ab7035f138444"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "512ebc5f58bd85fe70bfc22f96951e75c60e2d7f405f378d3f4dce4dc40838a9",
+      "wire_audit_errors": 0
+    },
+    "neoforge-old": {
+      "advisories": 0,
+      "fixture": "old",
+      "frames": {
+        "2168": [
+          548782,
+          212025,
+          5000,
+          9039,
+          354,
+          59625
+        ],
+        "2169": [
+          548782,
+          212025,
+          5000,
+          9039,
+          354,
+          59625
+        ],
+        "2193": [
+          621642,
+          217221,
+          5000,
+          9039,
+          368,
+          61984
+        ],
+        "2225": [
+          621643,
+          217339,
+          5000,
+          9039,
+          368,
+          61987
+        ],
+        "2259": [
+          637267,
+          220502,
+          5000,
+          9039,
+          368,
+          62773
+        ]
+      },
+      "generated_pack_hashes": {
+        "hydraulic": "012196b10dcba3c6a16a48b5a5258bf862e8851036915c57fdc35699354309cc",
+        "hydraulic_qa": "dd32c2942b34f146147dd3ff4ddbaca761f265f2e29e389f0ae677afdf9c16ec",
+        "naturalist": "da8b4b809c436921bb6c35e1f73c241a50a45b8a2d3439f83a69b71e208c17c7"
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "margin_bytes": 9550811,
+      "mod_set": "naturalist207",
+      "mods_manifest_sha256": "80a72ec7479516b909d80a9cf0e2f5fffe6b89804818efce1d8cef21493178b5",
+      "packs": 3,
+      "phases": {
+        "record": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 10806,
+            "states": 2614,
+            "storage_slots": 25,
+            "wet_cells": 5322
+          },
+          "assertions": 352980,
+          "bytes_per_protocol": 9891827,
+          "chunks_per_protocol": 40,
+          "packs_reused": 0,
+          "processors": 4,
+          "server_log_sha256": "b15ae0e9de94b45b6c1d046c4021e97b4432d41ae718d2a3c1e469e837754904"
+        },
+        "replay": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 10806,
+            "states": 2614,
+            "storage_slots": 25,
+            "wet_cells": 5322
+          },
+          "assertions": 351665,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 3,
+          "processors": 4,
+          "server_log_sha256": "a510abe9f5ba721445285c84b76959b1e8dbed74438d37afd501d8d4af8029da"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "6bb3ff1d15debf3e96f04af47f530941f4a4c51e9ad14ce20703b88c7e3f782d",
+      "wire_audit_errors": 0
+    },
+    "neoforge-wired": {
+      "advisories": 0,
+      "fixture": "wired",
+      "frames": {
+        "2168": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2169": [
+          1018815,
+          166579,
+          5000,
+          9039,
+          354,
+          58321
+        ],
+        "2193": [
+          1091674,
+          171775,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2225": [
+          1091675,
+          171893,
+          5000,
+          9039,
+          368,
+          60614
+        ],
+        "2259": [
+          1107300,
+          175056,
+          5000,
+          9039,
+          368,
+          61353
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "f8099205927b58a92af60511798f91b9d8e71943525565a210bea99dc54868b4",
+        "computercraft": "a69e405e311fbcff3270ab0fbc978f9ba4582ab473863bddf5c75ac37ce1abc8",
+        "hydraulic": "b3c2fde17e7ad891b7868df87dcdac02f33fb2b521357afc38711279f2b59a1a",
+        "hydraulic_qa": "d94c71816a27a4c52938e7a55c84f4eb52cc195f3990d5a978a1b37f5f4b9300"
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "margin_bytes": 9127644,
+      "mod_set": "sn",
+      "mods_manifest_sha256": "d4486050879f39cb247d48f7e013d5db1f234136c4c6393d9a8f26fecf5bcfd9",
+      "packs": 4,
+      "phases": {
+        "record": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 0,
+            "Smithing form": 5,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 5,
+            "Smithing wire swap": 5
+          },
+          "assertions": 675538,
+          "bytes_per_protocol": 1749077,
+          "chunks_per_protocol": 10,
+          "packs_reused": 0,
+          "processors": 4,
+          "server_log_sha256": "c0a09e76c5c7add092b15212c0436df1ca170b90373332cfdf2ef5cdd9ab32c7"
+        },
+        "replay": {
+          "actions": {
+            "CC devices": 5,
+            "CC printout": 5,
+            "CC wired": 5,
+            "Java smithing control": 5,
+            "Java smithing parity": 5,
+            "Native storage": 5,
+            "Ordinary crafting": 5,
+            "Peer replacement": 5,
+            "Smithing control": 0,
+            "Smithing form": 5,
+            "Smithing pickaxe": 5,
+            "Smithing preview": 5,
+            "Smithing safeguards": 5,
+            "Smithing wire swap": 5
+          },
+          "assertions": 675094,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 4,
+          "processors": 4,
+          "server_log_sha256": "dcd12703575628e6a11d3e4a302ba9593118e1a6ef32d82f09c113f873993a05"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "de4b3b4bf73f278b6eae14b2bd35c91962f49d48f55fcf0b853dbd4cc157e799",
+      "wire_audit_errors": 0
+    }
+  },
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "retail_bedrock": false,
+  "runtime_geyser": 1333,
+  "schema": 1,
+  "source_commit": "58206672c279d2fade127afc30ab54c298b22e51",
+  "summary": {
+    "assertions": 6825673,
+    "audit_errors": 0,
+    "boots": 12,
+    "sessions": 60,
+    "smallest_margin_bytes": 9127644
+  },
+  "test_type": "isolated GameTest, scripted in-process post-authentication sessions",
+  "watchdog_measured": false
+}

@@ -1,0 +1,24 @@
+// Use only with the local repository prepared by tools/pin_geyser_core.py.
+def root = System.getenv('HYDRAULIC_CORE_REPO')
+if (!root) throw new GradleException('Set HYDRAULIC_CORE_REPO to the verified local directory')
+def location = new File(root)
+def expected = [
+    jar: '1e06cc08950ced8dfcef0eb4fca9b49af08a858daf02de1d5765cbc02b30b6d1',
+    module: '28c45458adc4cce233f843df5585295da55099daed342fc76a45d6a4bb939f32',
+    pom: '6e5b255abd584ce09fdf4ccf85128712fd266a03b4d865ef3f64c20da67520c0'
+]
+expected.each { ext, hash ->
+    def file = new File(location, "org/geysermc/geyser/core/2.12.2-SNAPSHOT/core-2.12.2-SNAPSHOT.${ext}")
+    if (!file.isFile() || java.security.MessageDigest.getInstance('SHA-256').digest(file.bytes).encodeHex().toString() != hash) {
+        throw new GradleException("Invalid CP46 compile dependency: " + file.name)
+    }
+}
+beforeProject { p ->
+    p.repositories.exclusiveContent {
+        forRepository { p.repositories.maven {
+            name = 'PinnedGeyser1351'
+            url = location.toURI()
+        } }
+        filter { includeVersion('org.geysermc.geyser', 'core', '2.12.2-SNAPSHOT') }
+    }
+}

@@ -46,7 +46,7 @@ def check_pressure(row, loader, phase):
     require(row["reused_packs"] == (0 if phase == "cold" else 28 if loader == "fabric" else 32), "Cache count")
 
 
-def verify(artifacts=None, gradle_home=None):
+def verify(artifacts=None, gradle_home=None, core_repo=None):
     current = json.loads((ROOT / "CHECKPOINT.json").read_text(encoding="utf8"))
     meta = json.loads((HERE / "cp46-inputs.json").read_text(encoding="utf8"))
     expected = json.loads((HERE / "cp46.json").read_text(encoding="utf8"))
@@ -60,11 +60,17 @@ def verify(artifacts=None, gradle_home=None):
     require(digest(inventory) == meta["compile_inventory_sha256"], "Compile inventory changed")
     modules = json.loads(inventory.read_text(encoding="utf8"))["modules"]
     require(len(modules) == 15, "Incomplete compile inventory")
+    if core_repo and not gradle_home:
+        raise ValueError("Also supply --gradle-home to verify the other compiler inputs")
     if gradle_home:
         cache = gradle_home / "caches/modules-2/files-2.1"
         for module in modules:
             parts = [module[k] for k in ("group", "artifact", "version", "file")]
             require(all(Path(p).name == p and p not in ("", ".", "..") for p in parts), "Unsafe module path")
+            if core_repo and parts[:2] == ["org.geysermc.geyser", "core"]:
+                snapshot = core_repo / "org/geysermc/geyser/core" / parts[2] / parts[3]
+                require(digest(snapshot) == module["sha256"], "Wrong local Geyser core")
+                continue
             folder = cache.joinpath(*parts[:3])
             require(any(digest(p / parts[3]) == module["sha256"] for p in folder.glob("*")
                         if (p / parts[3]).is_file()), f"Missing matching module for {parts[3]}")
@@ -203,5 +209,6 @@ if __name__ == "__main__":
     args = argparse.ArgumentParser(description=__doc__)
     args.add_argument("--artifacts", type=Path, help="directory with the two public CP46 JARs")
     args.add_argument("--gradle-home", type=Path, help="also check key build-time modules in this Gradle cache")
+    args.add_argument("--core-repo", type=Path, help="use this local Maven repository for Geyser core only")
     options = args.parse_args()
-    print(json.dumps(verify(options.artifacts, options.gradle_home), indent=2))
+    print(json.dumps(verify(options.artifacts, options.gradle_home, options.core_repo), indent=2))

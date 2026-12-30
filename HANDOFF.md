@@ -10,6 +10,10 @@ The nearest six-frame batch came within 690,119 bytes of the 10 MiB limit. The l
 
 [Recount the pairs](integration/evidence/verify_paired_study.py) with `python3 -B integration/evidence/verify_paired_study.py`. The [32 functional boots](integration/evidence/results.md) and the [historical clean rebuild](integration/evidence/cp46-rebuild.json) are separate records. The eight reversed-order starts and the first 48 paired boots are preserved for comparison. Count the latter within the 80, once. The [launcher](integration/PAIRED-STARTUP.md) includes the later CPU accounting options.
 
+## Recovered build and interactions
+
+The [fresh GameTest record](integration/evidence/GAMETEST.md) covers an offline rebuild from the reconciled source archive and additional in-process checks on the two original JARs. Keep this evidence separate from the earlier dedicated-server results. Run `python3 -B integration/evidence/verify_cp46_gametest.py --complete` before tagging.
+
 ## Where to resume
 
 * Start with the 26.3 candidate branch `recovery/cp46-candidate`. Keep `cp45` available. This backup has no CP46 release tag. `PROVENANCE.json` beside the distribution identifies the exact Git commit and files.
@@ -43,13 +47,21 @@ Install Temurin JDK 25.0.5.1+2, Gradle 9.7.1, Python 3.12 and Bash. Use installe
 * The test runtime uses Minecraft 26.3, Geyser 2.12.2-b1333, Fabric Loader 0.20.1 with Fabric API 0.169.0+26.3, or NeoForge 26.3.0.119. See [pinned dependency filenames and digests](tools/dependencies.json). Use only compatible mods for each loader.
 * Published snapshots can move. The archive verification used a pre-populated dependency cache. For a fresh build allow Gradle to fetch dependencies. Add `--offline` when using a fully populated cache. Missing dependencies or drifting hashes must be investigated before deployment.
 
-Run in an empty checkout or extracted source directory.
+Run in an empty checkout or extracted source directory. The upstream 2.12.2 snapshot has moved since CP46. To reproduce the original Geyser **compile-only** core, prepare a private directory outside the checkout. The [archived Maven artifact](https://repo.opencollab.dev/maven-snapshots/org/geysermc/geyser/core/2.12.2-SNAPSHOT/core-2.12.2-20261221.181320-26.jar), POM and Gradle module are checked against pinned hashes. Existing directories are only verified. These files are build inputs and should stay out of the distribution.
+
+~~~bash
+export HYDRAULIC_CORE_REPO="$PWD/../hydraulic-cp46-core"
+python3 -B tools/pin_geyser_core.py "$HYDRAULIC_CORE_REPO"
+python3 -B tools/pin_geyser_core.py "$HYDRAULIC_CORE_REPO" --offline
+~~~
+
+Use the pin with the Gradle command below. Add `--offline` once all other dependencies are cached.
 
 ~~~bash
 set -eu
 java -version
 gradle --version
-gradle --no-daemon --max-workers=3 --no-build-cache --console=plain :shared:test --rerun :shared:check :fabric:mergeShadowAndJarJar :neoforge:mergeShadowAndJarJar :fabric:check :neoforge:check :test:build
+gradle -I "$PWD/tools/cp46-pin.init.gradle" --no-daemon --max-workers=3 --no-build-cache --console=plain :shared:test --rerun :shared:check :fabric:mergeShadowAndJarJar :neoforge:mergeShadowAndJarJar :fabric:check :neoforge:check :test:build
 python3 -B -m unittest discover -s tools -p 'test_*.py' -v
 python3 -B -m unittest discover -s integration -p 'test_*.py' -v
 mkdir -p distribution
@@ -62,7 +74,7 @@ sha256sum distribution/*.jar
 
 The packaging tool refuses to replace an existing output. The original build contains dependency metadata and fallback sheets removed from the public distribution. Use the packaging tool before comparing public hashes. Reproduction uses CPython 3.12.14 with zlib 1.3.2. The earlier development-kit helper predates this process.
 
-The [compile inventory](integration/evidence/cp46-compile.json) records SHA-256 for 15 selected Gradle modules. The 2.12.2 compile snapshot contained Geyser core **1351** (`58c6313e8fab39991e7463d28e5182e7f98a64c4`). All dedicated tests used loader build **1333**. The inventory lets you check key local files with `python3 -B integration/evidence/verify_cp46.py --gradle-home "$GRADLE_USER_HOME"`. This checks that matching files exist. The complete dependency graph is not frozen by that command. Rebuild offline and compare both distribution hashes.
+The [compile inventory](integration/evidence/cp46-compile.json) records SHA-256 for 15 selected Gradle modules. The 2.12.2 compile snapshot contained Geyser core **1351** (`58c6313e8fab39991e7463d28e5182e7f98a64c4`). All dedicated tests used loader build **1333**. The inventory lets you check key local files with `python3 -B integration/evidence/verify_cp46.py --gradle-home "${GRADLE_USER_HOME:-$HOME/.gradle}" --core-repo "$HYDRAULIC_CORE_REPO"`. This checks that matching files exist. The complete dependency graph is not frozen by that command. Rebuild offline and compare both distribution hashes.
 
 Use `python3 -B integration/evidence/verify_cp46.py --artifacts distribution` after building or with the downloaded pair. A mismatch warrants investigation before testing. To check the downloaded files together, run `sha256sum -c SHA256SUMS.txt` in the directory containing the ten release downloads. The bundled Bedrock item tags can be checked with `python3 -B tools/check_item_tags.py --game 26.3 --loader fabric /path/to/Geyser-fabric.jar` and the corresponding NeoForge command.
 
