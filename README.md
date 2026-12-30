@@ -1,5 +1,7 @@
 # Hydraulic Crossplay CP47 · native Part Builder experiment
 
+**Build 03 is an untagged candidate.** The [reproduction record](native-ui/evidence/candidate.json) identifies both loader JARs and the optional native host. Check the [current test coverage](native-ui/README.md#checkpoint-47--build-03) separately from the earlier prototype results below.
+
 This 26.3 recovery branch contains the optional [native menu host and private staging tool](native-ui/README.md). The first [verified in-process craft](native-ui/evidence/first-craft.json) used NeoForge 26.3.0.119, Geyser 2.12.2 b1333 and Bedrock protocol 2259. The Java server consumed one pattern and one oak plank and delivered a genuine Neo Tinkers arrow shaft. No form appeared. Retail input, login and rendering remain unverified.
 
 The [full oak matrix](native-ui/evidence/oak-1352.json) on Geyser b1352 covered a cold and a cached join on 2168, 2169, 2193, 2225 and 2259. All 17 recipes passed in each session. See the [test scope and open issues](native-ui/README.md#five-protocols-on-geyser-build-1352) before using this experimental code.

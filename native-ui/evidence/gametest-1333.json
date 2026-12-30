@@ -1,0 +1,94 @@
+{
+  "fabric-core-2259": {
+    "advisories": 0,
+    "advisory_messages": [],
+    "fixture": "core",
+    "frames": {
+      "2168": [
+        433221,
+        248256,
+        5000,
+        9039,
+        354,
+        60579
+      ],
+      "2169": [
+        433221,
+        248256,
+        5000,
+        9039,
+        354,
+        60579
+      ],
+      "2193": [
+        506081,
+        253452,
+        5000,
+        9039,
+        368,
+        62900
+      ],
+      "2225": [
+        506082,
+        253570,
+        5000,
+        9039,
+        368,
+        62900
+      ],
+      "2259": [
+        521706,
+        256733,
+        5000,
+        9039,
+        368,
+        63657
+      ]
+    },
+    "generated_pack_hashes": {
+      "advancednetherite": "c6feee294f5a57e381b71f8539f8fa6b11dad566281828c4d3bd8f4a012ada47",
+      "avaritia": "ecb39c97978232f8cc4ee9876528897be9d39bf67c6cdbab380052754aba19a9",
+      "hydraulic": "3de309d412fea8e7728dae932a2236c9ac4c2fd640bb8f1eb524043aadf332df",
+      "waystones": "4d68ab4cb4143a7ff53bdc13c52ec61ab4daf0aa362859c25a8ddccaf454d8fc"
+    },
+    "geyser_build": 1333,
+    "geyser_sha256": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+    "hydraulic_sha256": "2b6a3b850c0c5898806e0496e6abe16fcd05b7a0b4c10f7148fc9e94b4ce6a79",
+    "loader": "fabric",
+    "margin_bytes": 9629257,
+    "mod_set": "core-fabric-2259",
+    "mods_manifest_sha256": "e1cf582b9f801a66c668df8bf3837772739568a671be85c4e0c384a542eeca64",
+    "packs": 4,
+    "phases": {
+      "record": {
+        "actions": {
+          "ordered_interaction_milestones": 9,
+          "smithing_discovery_controls": 5,
+          "upgrades_per_protocol": 40
+        },
+        "assertions": 38183,
+        "bytes_per_protocol": 2536592,
+        "chunks_per_protocol": 13,
+        "packs_reused": 0,
+        "processors": 2,
+        "server_log_sha256": "9bd49aea2c5dacacfc1ef9faa47b2b38d6524475551cabb1d8438b382d5702a8"
+      },
+      "replay": {
+        "actions": {
+          "ordered_interaction_milestones": 9,
+          "smithing_discovery_controls": 5,
+          "upgrades_per_protocol": 40
+        },
+        "assertions": 37648,
+        "bytes_per_protocol": 0,
+        "chunks_per_protocol": 0,
+        "packs_reused": 4,
+        "processors": 2,
+        "server_log_sha256": "6e42ad2021b82b29b4138c27b9302dcc4bf72b8261d8e3095c1de3c0cad82901"
+      }
+    },
+    "primary": 2259,
+    "qa_sha256": "401623ae6180dac4503c7b2285addb4aba80715a89001bcc3fd492a260aca4ff",
+    "wire_audit_errors": 0
+  }
+}

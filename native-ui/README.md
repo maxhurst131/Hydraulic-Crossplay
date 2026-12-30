@@ -2,7 +2,23 @@
 
 This experimental server add-on connects the original M6 menu engine to an existing Hydraulic Bedrock session. It targets one table on NeoForge. The engine, the Tinkers adapter and the icon extension remain separate components. There is no client installer.
 
-## Status
+## Checkpoint 47 · build 03
+
+This is an untagged development candidate. [Build source](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/d2910132457115b80a953db00bfbe257afe735f7) and [the current evidence](evidence/candidate.json) are pinned separately. The cold and warm counts apply only to the loader files in that record. Earlier craft and lifecycle runs identify their own inputs. The original CP46 developer notes still describe CP46.
+
+A clean Git archive of the build source reproduced both loader JARs and the optional native host byte for byte. Gradle 9.7.1 ran all 46 tasks offline with JDK 25.0.5.1+2, pinned Geyser compile core b1351 and the build-only Loom platform adjustment described in the [build notes](../integration/evidence/GAMETEST.md#independent-build). The loader build passed 112 unit tests and 371 further Java checks. The two exact 26.3 Geyser runtimes passed their offline staging, item-tag and rejection controls. Each private M6 kit contained seven server mods and one extension.
+
+The new [evidence verifier](../integration/evidence/verify_cp47.py) checks the core tests, inventory actions, Java and Geyser hashes, pack cache use, frame lengths and optional kit. It reads local files only. It cannot independently attest to a private test log. The two runtime reports list each completed pair and distinguish partial from complete coverage. The full plan has 19 pairs per runtime. The `--complete` switch rejects incomplete coverage. Use that switch when assessing a release.
+
+~~~sh
+python3 -B integration/evidence/verify_cp47.py
+python3 -B integration/evidence/verify_cp47.py --artifacts /path/to/distribution
+python3 -B integration/evidence/verify_cp47.py --kit ./part-builder-stage --geyser-build 1333
+~~~
+
+The third command requires the fresh, unmodified staging directory created below. Never use the QA fixture in a play installation. The earlier b1333 native attempt that timed out during OpenID configuration did not complete authentication setup. It contributes no results. The tests retain online mode, normal encryption setup, the packet budget and server protections. GameTest has no dedicated-server watchdog measurement. Real Bedrock input, login and device behavior remain unverified.
+
+## Earlier milestones
 
 The original M6 archive passed all 82 manifest entries. Running its offline checks produced the same ten JARs and the same 71-icon resource pack. The native host builds against both pinned Geyser loaders with identical bytes. The first Java-side interaction transferred four patterns and sixteen oak planks into a real Part Builder, selected the first recipe and delivered the component-bearing output. The [first complete Geyser interaction](evidence/first-craft.json) passed on protocol 2259 with build 1333. The client fixture acknowledged Geyser’s virtual chest after the server prepared the block. Seven Java clicks covered both input transfers, selection and pickup. Repeating the final movement left the inventories unchanged. The output survived closing the menu. The 572,417 checks include registry and pack tests. This is a development checkpoint. Signed-in retail Bedrock input, rendering and network behavior remain unverified.
 

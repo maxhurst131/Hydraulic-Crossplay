@@ -1,0 +1,193 @@
+{
+  "fabric-core-2259": {
+    "advisories": 0,
+    "advisory_messages": [],
+    "fixture": "core",
+    "frames": {
+      "2168": [
+        433221,
+        248256,
+        5000,
+        9039,
+        354,
+        60579
+      ],
+      "2169": [
+        433221,
+        248256,
+        5000,
+        9039,
+        354,
+        60579
+      ],
+      "2193": [
+        506081,
+        253452,
+        5000,
+        9039,
+        368,
+        62900
+      ],
+      "2225": [
+        506082,
+        253570,
+        5000,
+        9039,
+        368,
+        62900
+      ],
+      "2259": [
+        521706,
+        256733,
+        5000,
+        9039,
+        368,
+        63657
+      ]
+    },
+    "generated_pack_hashes": {
+      "advancednetherite": "c6feee294f5a57e381b71f8539f8fa6b11dad566281828c4d3bd8f4a012ada47",
+      "avaritia": "67aa1195b48b2710c1548726d0994c9311aaed97021868fe1f1c06890fd7a8c7",
+      "hydraulic": "3de309d412fea8e7728dae932a2236c9ac4c2fd640bb8f1eb524043aadf332df",
+      "waystones": "4d68ab4cb4143a7ff53bdc13c52ec61ab4daf0aa362859c25a8ddccaf454d8fc"
+    },
+    "geyser_build": 1352,
+    "geyser_sha256": "dca844d6b952c87908e8ec4bae87d85598cf17e831027a4fa3339f68ac1516de",
+    "hydraulic_sha256": "2b6a3b850c0c5898806e0496e6abe16fcd05b7a0b4c10f7148fc9e94b4ce6a79",
+    "loader": "fabric",
+    "margin_bytes": 9629257,
+    "mod_set": "core-fabric-2259",
+    "mods_manifest_sha256": "5a14ce9c1a30fae9dfca2a51eede9f46332fce24de02d1f75f4e56f3c9839a19",
+    "packs": 4,
+    "phases": {
+      "record": {
+        "actions": {
+          "ordered_interaction_milestones": 9,
+          "smithing_discovery_controls": 5,
+          "upgrades_per_protocol": 40
+        },
+        "assertions": 38183,
+        "bytes_per_protocol": 2536586,
+        "chunks_per_protocol": 13,
+        "packs_reused": 0,
+        "processors": 2,
+        "server_log_sha256": "fb33fef836298187d820d01374e68e0da56c32db3384163994dc22766d3fe1e6"
+      },
+      "replay": {
+        "actions": {
+          "ordered_interaction_milestones": 9,
+          "smithing_discovery_controls": 5,
+          "upgrades_per_protocol": 40
+        },
+        "assertions": 37648,
+        "bytes_per_protocol": 0,
+        "chunks_per_protocol": 0,
+        "packs_reused": 4,
+        "processors": 2,
+        "server_log_sha256": "3ad1ddfc837827db63980ee563115cf262e24c5f05663bd47e8f06263d9badd5"
+      }
+    },
+    "primary": 2259,
+    "qa_sha256": "7bd5445e5a017f587604419e475194c46f15689d131de805c75800e39b85e87d",
+    "wire_audit_errors": 0
+  },
+  "neoforge-core-2259": {
+    "advisories": 0,
+    "advisory_messages": [],
+    "fixture": "core",
+    "frames": {
+      "2168": [
+        1785358,
+        474995,
+        5000,
+        9039,
+        354,
+        67923
+      ],
+      "2169": [
+        1785358,
+        474995,
+        5000,
+        9039,
+        354,
+        67923
+      ],
+      "2193": [
+        1858217,
+        480191,
+        5000,
+        9039,
+        368,
+        70220
+      ],
+      "2225": [
+        1858218,
+        480309,
+        5000,
+        9039,
+        368,
+        70220
+      ],
+      "2259": [
+        1873842,
+        483472,
+        5000,
+        9039,
+        368,
+        70965
+      ]
+    },
+    "generated_pack_hashes": {
+      "advancednetherite": "f1ed354a31884752a7d1b23fe8f1228915213d5e4c1520a7baea885007fa4a87",
+      "ae2": "73eaa295dea536be3078f3ec4b7e6c55c72c69d18d04471ce5ebbc741420fd26",
+      "avaritia": "5bd856613a3ba7b02de4e6e273422e37599ec229fc55697545eff977db1e924c",
+      "balm": "61543cf99df6fdbb65c449c5a59a18d8907c7f0ac10c9488bc493ddefdee68aa",
+      "guideme": "46f564a1ca4a40d03ded0ee009e624dc50c04e61bd1db137a2379fa0301ea8f5",
+      "hydraulic": "29a8def0325d440f50f9201ac50b06c8b597be3ee53ab8aba48d11e73a6b3735",
+      "hydraulic_qa": "a6ef841a3c3e29bb78465ff3e895d752b21d36ad6635657ea5b17df189308ebf",
+      "kuma_api": "d1648364748bb0b74e8fedb71cebcf681cb0a77e32cc61d1d890f3ed080befae",
+      "shogi": "7e276e1bc01eae49645122625f5ad6bb8eeca8afd075a520193b2e30fbcd8869",
+      "shogi_api": "f89611ec56f816f143543b8675d7bdabdc1f5e0a2b799231521d3424688212e7",
+      "waystones": "15c49681dae462b974e5ae6f1b8aec9ff4198cbceb6366a3475de09d377fb9b1"
+    },
+    "geyser_build": 1352,
+    "geyser_sha256": "1f9b9b4ee01930368af26642bcfbd74b218dec84a5362d04c8692a9071e968dd",
+    "hydraulic_sha256": "076cf6bd44701d273669a1e66a96d1a55227253fb0206bcfa616ae080d71cad7",
+    "loader": "neoforge",
+    "margin_bytes": 8043074,
+    "mod_set": "core-neoforge-2259",
+    "mods_manifest_sha256": "fc75e1ee1aeacaa13adf4c406ce2456cf271dacac64e3644da9c5465d358416f",
+    "packs": 11,
+    "phases": {
+      "record": {
+        "actions": {
+          "ordered_interaction_milestones": 13,
+          "smithing_discovery_controls": 5,
+          "upgrades_per_protocol": 40
+        },
+        "assertions": 61417,
+        "bytes_per_protocol": 4086260,
+        "chunks_per_protocol": 25,
+        "packs_reused": 0,
+        "processors": 2,
+        "server_log_sha256": "6c9d574fcbb93f9ad5c312e8095c309a80225828a98eba07059658feb2fddef5"
+      },
+      "replay": {
+        "actions": {
+          "ordered_interaction_milestones": 13,
+          "smithing_discovery_controls": 5,
+          "upgrades_per_protocol": 40
+        },
+        "assertions": 60312,
+        "bytes_per_protocol": 0,
+        "chunks_per_protocol": 0,
+        "packs_reused": 11,
+        "processors": 2,
+        "server_log_sha256": "3c9e12102ce46dc4857f9ea1ab9052e875d6183c08e702021011879251d53c00"
+      }
+    },
+    "primary": 2259,
+    "qa_sha256": "7e8dcb4c825338670ed0cb9f7dca4bf8ea28e4800a32995a2c1da7d580a73735",
+    "wire_audit_errors": 0
+  }
+}
