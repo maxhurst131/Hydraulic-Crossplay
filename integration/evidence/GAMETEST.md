@@ -4,7 +4,7 @@ The recovery source at [5820667](https://github.com/maxhurst131/Hydraulic-Crossp
 
 ## Progress
 
-Eleven additional cold and warm pairs completed on the recovered binaries. Those 22 GameTest runs cover 110 scripted sessions and 58,886,204 assertions. The large mod sets and both Naturalist layouts passed. Seven core protocol rotations remain. CP45 remains the fallback. This checkpoint is untagged.
+Sixteen additional cold and warm pairs completed on the recovered binaries. Those 32 GameTest runs cover 160 scripted sessions and 59,402,803 assertions. The large mod sets and both Naturalist layouts passed. Only the two 2225 primary rotations remain. CP45 remains the tagged fallback. This checkpoint is untagged.
 
 | Fixture | Loaders | Checks |
 |---|---|---|

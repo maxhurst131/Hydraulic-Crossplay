@@ -36,6 +36,25 @@ class StackTest(unittest.TestCase):
         self.assertEqual(self.expected, stack.hydraulic_hash("neoforge", p))
         self.assertEqual(len(self.check()), 2)
 
+    def test_candidate_checksum_and_ambiguity(self):
+        manifest = self.root / "candidate.txt"
+        for cp in (46, 47):
+            chosen = f"{self.expected}  Hydraulic-{cp}-candidate-neoforge.jar\n"
+            manifest.write_text(chosen + f"{'0'*64}  Hydraulic-{cp}-candidate-fabric.jar\n")
+            self.assertEqual(self.expected, stack.hydraulic_hash("neoforge", manifest))
+            for other in (chosen, f"{'1'*64}  Hydraulic-{cp}-neoforge.jar\n"):
+                manifest.write_text(chosen + other)
+                with self.assertRaisesRegex(ValueError, "one Hydraulic"):
+                    stack.hydraulic_hash("neoforge", manifest)
+
+    def test_reject_non_release_or_nested_path(self):
+        manifest = self.root / "candidate.txt"
+        for path in ("Hydraulic-test-neoforge.jar", "Hydraulic-candidate-neoforge.jar",
+                     "other/Hydraulic-47-candidate-neoforge.jar", "Hydraulic-46-candidate-neoforge.jar.disabled"):
+            manifest.write_text(f"{self.expected}  {path}\n")
+            with self.assertRaisesRegex(ValueError, "one Hydraulic"):
+                stack.hydraulic_hash("neoforge", manifest)
+
     def test_same_label_different_geyser_build(self):
         self.jar(self.geyser.name, stack.GEYSER, payload="different")
         with self.assertRaisesRegex(ValueError, "1333"):

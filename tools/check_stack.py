@@ -34,7 +34,7 @@ def geyser_hash(loader):
 
 
 def hydraulic_hash(loader, manifest):
-    pattern = re.compile(r"([0-9a-fA-F]{64})\s+\*?Hydraulic-(?:\d+-)?" + loader + r"\.jar", re.I)
+    pattern = re.compile(r"([0-9a-fA-F]{64})\s+\*?Hydraulic-(?:\d+-(?:candidate-)?)?" + loader + r"\.jar", re.I)
     values = [m[1].lower() for line in manifest.read_text(encoding="utf8").splitlines()
               if (m := pattern.fullmatch(line.strip()))]
     if len(values) != 1:
