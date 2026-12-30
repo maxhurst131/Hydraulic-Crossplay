@@ -23,7 +23,7 @@ recipe=()
 if [[ "$LOADER" == neoforge ]]; then
   recipe=(--recipes "$AREA/kit/world/datapacks/hydraulic-avaritia-ae2.zip")
 fi
-for order in AA AB BA
+for order in AA AB BA BB
 do
   python3 -B integration/paired_probe.py "$LOADER" "$LAB" "$BASE" \
     --order "$order" "${recipe[@]}" > "$AREA/$LOADER-$order.json"
@@ -37,6 +37,22 @@ done
 Read `phases.cold.cpus` and `phases.warm.cpus` in CPU order. The `seconds` values are elapsed wall-clock seconds from launch. `compact` is the log line in `PackManager.initialize` after the initial registry walk, before pack fingerprinting, model preparation or conversion. It includes loader and early Hydraulic work. `java` is the Java ready message, `geyser_start` starts Geyser initialization and `geyser_ready` is the Geyser ready message. The gap from Java readiness to the first observed tick is a scheduling interval. A watchdog tick has a different start point.
 
 Within each phase, compare the two CP45 times in AA. Compute B minus A within each of AB and BA, reversing the sign in BA. Report both differences and their average. Repeat the cycle under heavy load or when runs disagree. Keep cold and warm comparisons separate. Recheck whether time changed before or after `compact`. Use identical template digests. Simultaneous runs share their host, so compare isolated serial launches too.
+
+## Check the host CPU counters
+
+For a separate instrumented cycle, add `--cpu-accounting` to the same command and save the outputs under distinct filenames. For example, in the same shell with the same template and recipe arguments, run
+
+~~~bash
+for order in AA AB BA BB
+do
+  python3 -B integration/paired_probe.py "$LOADER" "$LAB" "$BASE" \
+    "${recipe[@]}" --order "$order" --cpu-accounting > "$AREA/counters-$LOADER-$order.json"
+done
+~~~
+
+On Linux the observer reads the selected CPU row from `/proc/stat` at launch and at each log marker. The reported counters are cumulative ticks from this launch. Divide by `cpu_accounting.hz` for seconds. Busy includes user, nice, system, hard interrupt and soft interrupt ticks. Idle includes I/O wait. Steal measures time the virtual CPU waited for the hypervisor to schedule it. These counters cover all work on that virtual CPU, including the kernel. Do not subtract them from the recorded readiness times or assume the remaining variation is caused by Hydraulic. Compare both CPU orders and the same-build controls.
+
+This option also measures fixed work on the same virtual CPU. Beginning two seconds after launch, a separate pinned thread measures one zlib level 1 compression and decompression of 512 KiB every five seconds. The payload comes from `random.Random(3821).randbytes(524288)` in CPython 3.12. The record includes every complete sample through Geyser readiness. `cpu_ns` is thread CPU time. Wall time between `start_s` and `end_s` includes scheduling. The sample adds a small amount of work and can be affected by CPU contention or memory bandwidth. Compare like with like. Keep the normal and instrumented trials separately identifiable.
 
 ## Record and examine profiles
 

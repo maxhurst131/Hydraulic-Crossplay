@@ -1,0 +1,1507 @@
+{
+  "A": "cp45",
+  "B": "candidate",
+  "game": "26.3",
+  "geyser": "2.12.2-b1333",
+  "limits": {
+    "six_frame_bytes": 10485760,
+    "watchdog_ms": 60000
+  },
+  "methods": {
+    "barrier": "One disposable server per pinned CPU. The preflight calibration runs outside the measured interval. CPU order 0 then 1. Each JVM pair starts from a common barrier. Java and Geyser listeners are on different loopback ports. A new fixture is staged for each assignment.",
+    "paired_cpu": "Same public runner and templates with --cpu-accounting, reading per-CPU /proc/stat at launch and at each log marker. Relative integer busy, idle plus iowait, and steal ticks use the recorded SC_CLK_TCK. A separate pinned thread performs one level 1 zlib round trip on a seeded 512 KiB input at 2 s then every 5 s. CPU nanoseconds and start and end wall seconds are recorded for samples completed before Geyser readiness. No correction to wall time.",
+    "paired_probe": "Public integration/paired_probe.py, separate cold and warm barriers, copies of the same guarded template per loader. No calibration or profiler. Each CPU list gives elapsed seconds from launch."
+  },
+  "pairs": [
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "07",
+      "jars": [
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+      ],
+      "loader": "fabric",
+      "method": "barrier",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "AA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.186147,
+                "cpu_s": 206.037,
+                "cpu_system_s": 21.398,
+                "cpu_user_s": 184.639,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 208.987
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 69.355,
+                "first_tick": 188.934,
+                "geyser_ready": 188.677,
+                "geyser_start": 150.742,
+                "java": 149.367,
+                "passed": 205.349
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.186099,
+                "cpu_s": 202.147,
+                "cpu_system_s": 20.788,
+                "cpu_user_s": 181.359,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 205.603
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 68.26,
+                "first_tick": 187.091,
+                "geyser_ready": 186.699,
+                "geyser_start": 150.066,
+                "java": 148.801,
+                "passed": 202.013
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": -0.01
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.171883,
+                "cpu_s": 172.958,
+                "cpu_system_s": 14.118,
+                "cpu_user_s": 158.84,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 178.28
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 76.267,
+                "first_tick": 153.342,
+                "geyser_ready": 153.11,
+                "geyser_start": 117.166,
+                "java": 114.869,
+                "passed": 174.605
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.170681,
+                "cpu_s": 173.993,
+                "cpu_system_s": 13.753,
+                "cpu_user_s": 160.24,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 178.261
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 76.922,
+                "first_tick": 155.158,
+                "geyser_ready": 154.725,
+                "geyser_start": 118.928,
+                "java": 116.968,
+                "passed": 174.556
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": 0.419
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "08",
+      "jars": [
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+      ],
+      "loader": "fabric",
+      "method": "barrier",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "AB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.176369,
+                "cpu_s": 198.726,
+                "cpu_system_s": 15.363,
+                "cpu_user_s": 183.364,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 203.96
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 73.973,
+                "first_tick": 186.815,
+                "geyser_ready": 186.633,
+                "geyser_start": 154.246,
+                "java": 152.804,
+                "passed": 200.403
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+              "process_cost": {
+                "calibration_s": 0.176403,
+                "cpu_s": 197.886,
+                "cpu_system_s": 15.38,
+                "cpu_user_s": 182.506,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 202.057
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 73.331,
+                "first_tick": 184.097,
+                "geyser_ready": 183.936,
+                "geyser_start": 153.104,
+                "java": 151.935,
+                "passed": 198.537
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": 0.004
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "865934079d199f92788760f137bc56ba4eb27b5382034a60afd0911e17082e3b",
+              "process_cost": {
+                "calibration_s": 0.584091,
+                "cpu_s": 165.151,
+                "cpu_system_s": 12.967,
+                "cpu_user_s": 152.183,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 170.687
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 74.722,
+                "first_tick": 151.004,
+                "geyser_ready": 150.843,
+                "geyser_start": 116.711,
+                "java": 115.034,
+                "passed": 167.117
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+              "process_cost": {
+                "calibration_s": 0.644578,
+                "cpu_s": 165.781,
+                "cpu_system_s": 12.757,
+                "cpu_user_s": 153.024,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 171.043
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 73.122,
+                "first_tick": 150.681,
+                "geyser_ready": 150.504,
+                "geyser_start": 116.978,
+                "java": 115.168,
+                "passed": 167.446
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": -0.034
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "09",
+      "jars": [
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+      ],
+      "loader": "fabric",
+      "method": "barrier",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "BA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "65c965caf41fcf01fd781315d8547a13a6c258e21b2f15e6fec0080363297b4d",
+              "process_cost": {
+                "calibration_s": 0.175594,
+                "cpu_s": 189.933,
+                "cpu_system_s": 15.592,
+                "cpu_user_s": 174.341,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 193.739
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 69.018,
+                "first_tick": 174.02,
+                "geyser_ready": 173.563,
+                "geyser_start": 143.346,
+                "java": 142.218,
+                "passed": 189.742
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "b7a24d26f99da463763cf0eaa640e5f098196bb1df1945d5f9a244eb3acede76",
+              "process_cost": {
+                "calibration_s": 0.175611,
+                "cpu_s": 186.645,
+                "cpu_system_s": 14.638,
+                "cpu_user_s": 172.007,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 190.758
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 70.708,
+                "first_tick": 172.229,
+                "geyser_ready": 172.055,
+                "geyser_start": 143.035,
+                "java": 141.965,
+                "passed": 187.152
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": -0.0
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "65c965caf41fcf01fd781315d8547a13a6c258e21b2f15e6fec0080363297b4d",
+              "process_cost": {
+                "calibration_s": 0.165246,
+                "cpu_s": 158.643,
+                "cpu_system_s": 12.976,
+                "cpu_user_s": 145.666,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 164.393
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 71.12,
+                "first_tick": 145.005,
+                "geyser_ready": 144.823,
+                "geyser_start": 109.989,
+                "java": 108.15,
+                "passed": 160.866
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "b7a24d26f99da463763cf0eaa640e5f098196bb1df1945d5f9a244eb3acede76",
+              "process_cost": {
+                "calibration_s": 0.167114,
+                "cpu_s": 158.264,
+                "cpu_system_s": 12.197,
+                "cpu_user_s": 146.068,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 163.008
+              },
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 70.118,
+                "first_tick": 144.224,
+                "geyser_ready": 143.958,
+                "geyser_start": 109.442,
+                "java": 107.757,
+                "passed": 159.492
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": 1.614
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "07",
+      "jars": [
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+      ],
+      "loader": "neoforge",
+      "method": "barrier",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "AA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "20b742e7cfbfbe7c7bdf15c235eaf06aba5cf81c3ccc84bb36268b110f5b7bfc",
+              "process_cost": {
+                "calibration_s": 0.176464,
+                "cpu_s": 190.586,
+                "cpu_system_s": 14.248,
+                "cpu_user_s": 176.338,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 194.31
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 80.882,
+                "first_tick": 176.635,
+                "geyser_ready": 175.462,
+                "geyser_start": 145.332,
+                "java": 143.678,
+                "passed": 190.823
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "ba0acbf76fb9321726e5e0d308d3f8b5564997dd3f1378e72317bdeb4037dc45",
+              "process_cost": {
+                "calibration_s": 0.176731,
+                "cpu_s": 209.117,
+                "cpu_system_s": 14.148,
+                "cpu_user_s": 194.969,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 212.786
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 95.58,
+                "first_tick": 192.199,
+                "geyser_ready": 191.045,
+                "geyser_start": 158.949,
+                "java": 157.392,
+                "passed": 208.919
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -0.0
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "20b742e7cfbfbe7c7bdf15c235eaf06aba5cf81c3ccc84bb36268b110f5b7bfc",
+              "process_cost": {
+                "calibration_s": 0.170972,
+                "cpu_s": 186.396,
+                "cpu_system_s": 12.996,
+                "cpu_user_s": 173.4,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 191.186
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 90.375,
+                "first_tick": 166.256,
+                "geyser_ready": 164.316,
+                "geyser_start": 134.201,
+                "java": 132.198,
+                "passed": 187.234
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "ba0acbf76fb9321726e5e0d308d3f8b5564997dd3f1378e72317bdeb4037dc45",
+              "process_cost": {
+                "calibration_s": 0.170093,
+                "cpu_s": 167.941,
+                "cpu_system_s": 12.882,
+                "cpu_user_s": 155.06,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 173.129
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 77.678,
+                "first_tick": 154.498,
+                "geyser_ready": 152.552,
+                "geyser_start": 120.865,
+                "java": 118.991,
+                "passed": 169.564
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -0.848
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "08",
+      "jars": [
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+      ],
+      "loader": "neoforge",
+      "method": "barrier",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "BA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.159632,
+                "cpu_s": 198.741,
+                "cpu_system_s": 16.629,
+                "cpu_user_s": 182.112,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 203.274
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 84.505,
+                "first_tick": 185.439,
+                "geyser_ready": 184.184,
+                "geyser_start": 153.065,
+                "java": 151.496,
+                "passed": 199.392
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "986a17431d53127eb868a6079a0b3daf87235211807591e270a3754d5f267bd9",
+              "process_cost": {
+                "calibration_s": 0.158783,
+                "cpu_s": 196.685,
+                "cpu_system_s": 15.398,
+                "cpu_user_s": 181.287,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 200.878
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 82.243,
+                "first_tick": 183.298,
+                "geyser_ready": 181.354,
+                "geyser_start": 151.058,
+                "java": 149.457,
+                "passed": 197.294
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -0.11
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.170233,
+                "cpu_s": 173.703,
+                "cpu_system_s": 13.191,
+                "cpu_user_s": 160.512,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 178.492
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 81.744,
+                "first_tick": 158.879,
+                "geyser_ready": 156.784,
+                "geyser_start": 126.682,
+                "java": 124.907,
+                "passed": 174.028
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "986a17431d53127eb868a6079a0b3daf87235211807591e270a3754d5f267bd9",
+              "process_cost": {
+                "calibration_s": 0.171444,
+                "cpu_s": 164.443,
+                "cpu_system_s": 11.587,
+                "cpu_user_s": 152.856,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 169.558
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 80.023,
+                "first_tick": 152.073,
+                "geyser_ready": 150.63,
+                "geyser_start": 118.746,
+                "java": 116.786,
+                "passed": 166.05
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": 3.281
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "09",
+      "jars": [
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+      ],
+      "loader": "neoforge",
+      "method": "barrier",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "AB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f1b46a94ae6fb1b03d74d86649c58513aa8618e0a5b5546155d287f95dce7647",
+              "process_cost": {
+                "calibration_s": 0.173694,
+                "cpu_s": 192.329,
+                "cpu_system_s": 15.299,
+                "cpu_user_s": 177.03,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 196.91
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 82.888,
+                "first_tick": 178.823,
+                "geyser_ready": 177.466,
+                "geyser_start": 146.855,
+                "java": 145.118,
+                "passed": 193.349
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.173601,
+                "cpu_s": 197.917,
+                "cpu_system_s": 14.533,
+                "cpu_user_s": 183.384,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 200.278
+              },
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 84.509,
+                "first_tick": 182.04,
+                "geyser_ready": 180.782,
+                "geyser_start": 149.866,
+                "java": 148.032,
+                "passed": 196.49
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -0.001
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f1b46a94ae6fb1b03d74d86649c58513aa8618e0a5b5546155d287f95dce7647",
+              "process_cost": {
+                "calibration_s": 0.257098,
+                "cpu_s": 161.643,
+                "cpu_system_s": 12.664,
+                "cpu_user_s": 148.979,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 0,
+                "wall_s": 167.203
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 76.672,
+                "first_tick": 148.741,
+                "geyser_ready": 147.372,
+                "geyser_start": 119.426,
+                "java": 117.884,
+                "passed": 163.609
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "f100992c547417a6803127e571ac37ae7fd38cc999ca3973c08603ee94c6d15d",
+              "process_cost": {
+                "calibration_s": 0.25091,
+                "cpu_s": 162.941,
+                "cpu_system_s": 11.678,
+                "cpu_user_s": 151.262,
+                "host_group_throttled_s": 0.0,
+                "logical_cpu": 1,
+                "wall_s": 168.638
+              },
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 81.332,
+                "first_tick": 150.356,
+                "geyser_ready": 148.955,
+                "geyser_start": 120.639,
+                "java": 118.85,
+                "passed": 165.114
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -0.839
+        }
+      },
+      "retail_bedrock": false
+    },
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "portable-AB",
+      "jars": [
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b",
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+      ],
+      "loader": "fabric",
+      "method": "paired_probe",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "AB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "4c619f2d4e234f499fe1579eebc3b0e4ef16b2eee9e2dfcba565c994923ac3d5",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 70.835,
+                "first_tick": 179.072,
+                "geyser_ready": 178.94,
+                "geyser_start": 147.8,
+                "java": 146.696,
+                "passed": 193.815
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "7772bb56f41f636055cab88d6146bdee7dfd0b3566fc3e1635c6a14e594f6d17",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 71.219,
+                "first_tick": 183.184,
+                "geyser_ready": 183.007,
+                "geyser_start": 151.225,
+                "java": 150.123,
+                "passed": 199.887
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": -2.487
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "4c619f2d4e234f499fe1579eebc3b0e4ef16b2eee9e2dfcba565c994923ac3d5",
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 72.062,
+                "first_tick": 141.425,
+                "geyser_ready": 141.216,
+                "geyser_start": 108.206,
+                "java": 106.947,
+                "passed": 157.779
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "7772bb56f41f636055cab88d6146bdee7dfd0b3566fc3e1635c6a14e594f6d17",
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 72.44,
+                "first_tick": 144.893,
+                "geyser_ready": 144.576,
+                "geyser_start": 109.231,
+                "java": 107.704,
+                "passed": 161.732
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": -2.399
+        }
+      },
+      "retail_bedrock": false,
+      "template_sha256": "11d4697d70faba713e1f59b5bef5d48e1141404a5bbd383e7bb180b26b643f61"
+    },
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "portable-BA",
+      "jars": [
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+        "70876ab3728820626554f0b7cbc4bc16ba1b1512418d56f2909bc274a00c658b"
+      ],
+      "loader": "fabric",
+      "method": "paired_probe",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "BA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 72.754,
+                "first_tick": 207.149,
+                "geyser_ready": 204.905,
+                "geyser_start": 164.673,
+                "java": 161.406,
+                "passed": 227.226
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "c7cb440b767b591a286ecda20b85d916c72d0fc06dc6cee989aece785634464e",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 69.033,
+                "first_tick": 183.257,
+                "geyser_ready": 183.019,
+                "geyser_start": 147.942,
+                "java": 146.429,
+                "passed": 197.32
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": -0.318
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "234daa829ea9b3be7edf23c82c9018c601ccaa747319f3e890cbb1ea1a452dcf",
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 67.939,
+                "first_tick": 140.98,
+                "geyser_ready": 140.717,
+                "geyser_start": 106.945,
+                "java": 104.678,
+                "passed": 157.645
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "c7cb440b767b591a286ecda20b85d916c72d0fc06dc6cee989aece785634464e",
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 68.776,
+                "first_tick": 144.06,
+                "geyser_ready": 143.905,
+                "geyser_start": 109.92,
+                "java": 108.18,
+                "passed": 157.893
+              },
+              "six_frame_bytes": {
+                "2168": 9590636,
+                "2169": 9590636,
+                "2193": 9671005,
+                "2225": 9671124,
+                "2259": 9690659
+              }
+            }
+          ],
+          "start_offset_ms": -0.325
+        }
+      },
+      "retail_bedrock": false,
+      "template_sha256": "11d4697d70faba713e1f59b5bef5d48e1141404a5bbd383e7bb180b26b643f61"
+    },
+    {
+      "dependency_set_sha256": "1ac53955101b23b5fcb512786c46a11357aa89f8e66c5548752fc78cf65fd803",
+      "id": "portable-BB",
+      "jars": [
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+        "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1"
+      ],
+      "loader": "fabric",
+      "method": "paired_probe",
+      "observer_sha256": "19e4528806e54b949aca96cca24d5ca04a5d617cb082213f853821504fa432b0",
+      "order": "BB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "6f5a272405f2c4a0969b7188a7da664ac7136198fc7bf622f2504ad7458f2612",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 70.005,
+                "first_tick": 176.938,
+                "geyser_ready": 176.748,
+                "geyser_start": 145.361,
+                "java": 144.094,
+                "passed": 190.016
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "65c965caf41fcf01fd781315d8547a13a6c258e21b2f15e6fec0080363297b4d",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 66.373,
+                "first_tick": 174.353,
+                "geyser_ready": 174.148,
+                "geyser_start": 142.032,
+                "java": 140.605,
+                "passed": 188.331
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": -0.118
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1175,
+              "pack_set_digest": "6f5a272405f2c4a0969b7188a7da664ac7136198fc7bf622f2504ad7458f2612",
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 74.607,
+                "first_tick": 148.993,
+                "geyser_ready": 148.808,
+                "geyser_start": 113.719,
+                "java": 112.219,
+                "passed": 166.38
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            },
+            {
+              "assertions": 1175,
+              "pack_set_digest": "65c965caf41fcf01fd781315d8547a13a6c258e21b2f15e6fec0080363297b4d",
+              "reused_packs": 28,
+              "seconds": {
+                "compact": 72.398,
+                "first_tick": 145.577,
+                "geyser_ready": 145.436,
+                "geyser_start": 111.332,
+                "java": 109.963,
+                "passed": 163.098
+              },
+              "six_frame_bytes": {
+                "2168": 9596558,
+                "2169": 9596558,
+                "2193": 9676927,
+                "2225": 9677046,
+                "2259": 9696581
+              }
+            }
+          ],
+          "start_offset_ms": -0.075
+        }
+      },
+      "retail_bedrock": false,
+      "template_sha256": "11d4697d70faba713e1f59b5bef5d48e1141404a5bbd383e7bb180b26b643f61"
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "portable-AB",
+      "jars": [
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c",
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+      ],
+      "loader": "neoforge",
+      "method": "paired_probe",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "AB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "eb0b73e1583e5009399fa92e4a7eddbcdcce7cd5a3a9b7d9747a3b3b5a6dc5d3",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 90.347,
+                "first_tick": 189.377,
+                "geyser_ready": 187.621,
+                "geyser_start": 155.072,
+                "java": 153.411,
+                "passed": 203.891
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "c601cf0c3b41dde71d97949b5ffa1e784ec46fd2fddc05feb356f2f56c6c83bf",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 86.643,
+                "first_tick": 188.032,
+                "geyser_ready": 186.582,
+                "geyser_start": 156.413,
+                "java": 154.775,
+                "passed": 202.635
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -2.424
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "eb0b73e1583e5009399fa92e4a7eddbcdcce7cd5a3a9b7d9747a3b3b5a6dc5d3",
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 102.584,
+                "first_tick": 180.91,
+                "geyser_ready": 179.714,
+                "geyser_start": 146.163,
+                "java": 144.226,
+                "passed": 196.738
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "c601cf0c3b41dde71d97949b5ffa1e784ec46fd2fddc05feb356f2f56c6c83bf",
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 124.587,
+                "first_tick": 218.893,
+                "geyser_ready": 214.651,
+                "geyser_start": 175.22,
+                "java": 172.962,
+                "passed": 239.429
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -0.397
+        }
+      },
+      "retail_bedrock": false,
+      "template_sha256": "92b68ac61018b1c71db0934916e84e790815f33556a60bc08143033af9bf769f"
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "portable-BA",
+      "jars": [
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+        "218a96429dc957038f9b22fdfd348a004f9b3c348471ce6fa638bb9c9b05f07c"
+      ],
+      "loader": "neoforge",
+      "method": "paired_probe",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "BA",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "c601cf0c3b41dde71d97949b5ffa1e784ec46fd2fddc05feb356f2f56c6c83bf",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 87.328,
+                "first_tick": 183.532,
+                "geyser_ready": 181.999,
+                "geyser_start": 150.396,
+                "java": 148.751,
+                "passed": 199.29
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "eb0b73e1583e5009399fa92e4a7eddbcdcce7cd5a3a9b7d9747a3b3b5a6dc5d3",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 83.544,
+                "first_tick": 181.731,
+                "geyser_ready": 180.071,
+                "geyser_start": 148.033,
+                "java": 146.485,
+                "passed": 197.205
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -0.507
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "c601cf0c3b41dde71d97949b5ffa1e784ec46fd2fddc05feb356f2f56c6c83bf",
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 93.045,
+                "first_tick": 169.232,
+                "geyser_ready": 167.999,
+                "geyser_start": 136.946,
+                "java": 134.735,
+                "passed": 184.418
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "eb0b73e1583e5009399fa92e4a7eddbcdcce7cd5a3a9b7d9747a3b3b5a6dc5d3",
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 92.049,
+                "first_tick": 169.123,
+                "geyser_ready": 166.803,
+                "geyser_start": 134.97,
+                "java": 133.196,
+                "passed": 184.422
+              },
+              "six_frame_bytes": {
+                "2168": 9690906,
+                "2169": 9690906,
+                "2193": 9771274,
+                "2225": 9771393,
+                "2259": 9790931
+              }
+            }
+          ],
+          "start_offset_ms": -12.434
+        }
+      },
+      "retail_bedrock": false,
+      "template_sha256": "92b68ac61018b1c71db0934916e84e790815f33556a60bc08143033af9bf769f"
+    },
+    {
+      "dependency_set_sha256": "a8ab93b2a4aed7883cdfade8de8c1d8c8f332b75d15154b23e31d02a1577abd2",
+      "id": "portable-BB",
+      "jars": [
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+        "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+      ],
+      "loader": "neoforge",
+      "method": "paired_probe",
+      "observer_sha256": "f575b61aabec2fd6507f45abc486eaf33be03ec63d7d3a556cbac7ab24ba4059",
+      "order": "BB",
+      "phases": {
+        "cold": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "47d09a3cc354a1db8fabbe09e1d7b511d1fe70a1086e45c7b6c835d362adb3bf",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 89.341,
+                "first_tick": 214.746,
+                "geyser_ready": 213.511,
+                "geyser_start": 172.511,
+                "java": 170.858,
+                "passed": 233.07
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "facc255581fb57f216215a02585063a06d87a20ca225adf5753b823dc4691469",
+              "reused_packs": 0,
+              "seconds": {
+                "compact": 90.657,
+                "first_tick": 216.421,
+                "geyser_ready": 214.184,
+                "geyser_start": 172.317,
+                "java": 170.404,
+                "passed": 235.419
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -2.608
+        },
+        "warm": {
+          "cpus": [
+            {
+              "assertions": 1120,
+              "pack_set_digest": "47d09a3cc354a1db8fabbe09e1d7b511d1fe70a1086e45c7b6c835d362adb3bf",
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 91.201,
+                "first_tick": 176.221,
+                "geyser_ready": 174.205,
+                "geyser_start": 142.902,
+                "java": 141.078,
+                "passed": 191.649
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            },
+            {
+              "assertions": 1120,
+              "pack_set_digest": "facc255581fb57f216215a02585063a06d87a20ca225adf5753b823dc4691469",
+              "reused_packs": 32,
+              "seconds": {
+                "compact": 90.019,
+                "first_tick": 171.852,
+                "geyser_ready": 170.351,
+                "geyser_start": 140.19,
+                "java": 138.116,
+                "passed": 189.188
+              },
+              "six_frame_bytes": {
+                "2168": 9695616,
+                "2169": 9695616,
+                "2193": 9775984,
+                "2225": 9776103,
+                "2259": 9795641
+              }
+            }
+          ],
+          "start_offset_ms": -1.823
+        }
+      },
+      "retail_bedrock": false,
+      "template_sha256": "92b68ac61018b1c71db0934916e84e790815f33556a60bc08143033af9bf769f"
+    }
+  ],
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "retail_bedrock": false
+}

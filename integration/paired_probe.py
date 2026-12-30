@@ -2,16 +2,19 @@
 """Compare CP45 and CP46 on paired one-CPU loopback servers using a clean CP46 probe template."""
 import argparse
 from concurrent.futures import ThreadPoolExecutor
+from contextlib import contextmanager
 from hashlib import sha256
 import json
 import os
 from pathlib import Path
+import random
 import re
 import shutil
 import subprocess
 import tempfile
 import threading
 import time
+import zlib
 from zipfile import ZipFile
 
 from measure_startup import FIXTURES, STORE, digest, guard, require, tree
@@ -114,7 +117,67 @@ def validate(text, marks, expected, mode):
                 reused_packs=expected["reused_packs"])
 
 
-def boot(server, loader, cpu, mode, expected, barrier):
+def cpu_counters(text, cpu):
+    """Read only the eight disjoint Linux CPU tick counters. Guest ticks already count toward user time."""
+    rows = [line.split() for line in text.splitlines() if line.startswith(f"cpu{cpu} ")]
+    require(len(rows) == 1 and len(rows[0]) >= 9, "Missing per-CPU tick counters")
+    user, nice, system, idle, io_wait, irq, soft_irq, steal = map(int, rows[0][1:9])
+    return dict(busy=user + nice + system + irq + soft_irq, idle=idle + io_wait, steal=steal)
+
+
+def sample_cpu(cpu):
+    return cpu_counters(Path("/proc/stat").read_text(), cpu)
+
+
+def elapsed_ticks(first, current):
+    # The Linux iowait estimate can decrease. Preserve a signed idle delta.
+    require(first.keys() == current.keys() == {"busy", "idle", "steal"}, "Missing counters")
+    delta = {k: current[k] - v for k, v in first.items()}
+    require(delta["busy"] >= 0 and delta["steal"] >= 0, "CPU counter reset")
+    return delta
+
+
+def fixed_work(payload):
+    start = time.thread_time_ns()
+    restored = zlib.decompress(zlib.compress(payload, 1))
+    elapsed = time.thread_time_ns() - start
+    require(restored == payload and elapsed > 0, "Fixed work did not complete")
+    return elapsed
+
+
+def sample_work(cpu, start, stop):
+    # On Linux affinity is per thread. Neither the JVM nor the launcher thread is moved here.
+    os.sched_setaffinity(0, {cpu})
+    require(os.sched_getaffinity(0) == {cpu}, "Could not pin fixed work")
+    payload = random.Random(3821).randbytes(524288)
+    samples = []
+    due = start + 2
+    while not stop.wait(max(0, due - time.monotonic())):
+        begin = time.monotonic()
+        cpu_ns = fixed_work(payload)
+        end = time.monotonic()
+        samples.append(dict(start_s=round(begin - start, 4), end_s=round(end - start, 4), cpu_ns=cpu_ns))
+        due = max(due + 5, end + 1)
+    return samples
+
+
+@contextmanager
+def fixed_work_observer(cpu, start, enabled):
+    samples = []
+    if not enabled:
+        yield samples
+        return
+    stop = threading.Event()
+    with ThreadPoolExecutor(max_workers=1) as pool:
+        task = pool.submit(sample_work, cpu, start, stop)
+        try:
+            yield samples
+        finally:
+            stop.set()
+            samples.extend(task.result())
+
+
+def boot(server, loader, cpu, mode, expected, barrier, monitor=False):
     settings = ["matrix", "transfers", "timings", "batches", "transport", "samples", "computers",
                 "interactive", "palette", "chunks", "entities", "frameSizes"]
     flags = ["-Dhydraulic.integration." + setting + "=true" for setting in settings]
@@ -124,10 +187,14 @@ def boot(server, loader, cpu, mode, expected, barrier):
                   "-Dhydraulic.integration.dumpDefinitions=true", "-Dhydraulic.integration.families=true"])
     cmd = ["taskset", "-c", str(cpu), "java", "-Xmx5400m", "-XX:TieredStopAtLevel=4", "-XX:CICompilerCount=2",
            "-Dhydraulic.integration=true", *flags, *FIXTURES[loader].command]
-    lines, marks = [], {}
+    lines, marks, counters = [], {}, {}
+    advancement = None
     barrier.wait(timeout=30)
+    if monitor:
+        first = sample_cpu(cpu)
     start = time.monotonic()
-    with subprocess.Popen(cmd, cwd=server, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
+    with fixed_work_observer(cpu, start, monitor) as samples, subprocess.Popen(
+                          cmd, cwd=server, stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.STDOUT,
                           text=True, errors="replace") as proc:
         deadline = threading.Timer(490, proc.kill)
         deadline.start()
@@ -135,10 +202,14 @@ def boot(server, loader, cpu, mode, expected, barrier):
             for line in proc.stdout:
                 now = round(time.monotonic() - start, 3)
                 lines.append(line)
+                if monitor and advancement is None and re.search(r"Loaded \d+ advancements", line):
+                    advancement = now
                 for key, marker in MARKS.items():
                     if marker in line:
                         require(key not in marks, "Repeated milestone " + key)
                         marks[key] = now
+                        if monitor:
+                            counters[key] = elapsed_ticks(first, sample_cpu(cpu))
                 if MARKS["passed"] in line or "[HYDRAULIC-TEST] FAIL" in line:
                     proc.stdin.write("stop\n")
                     proc.stdin.flush()
@@ -148,13 +219,19 @@ def boot(server, loader, cpu, mode, expected, barrier):
             if proc.poll() is None:
                 proc.kill()
     result = validate("".join(lines), marks, expected, mode)
+    if monitor:
+        complete = [x for x in samples if x["end_s"] <= marks["geyser_ready"]]
+        require(complete and advancement is not None and 0 < advancement < marks["compact"],
+                "Incomplete CPU observation")
+        result["cpu_accounting"] = dict(cpu=cpu, hz=os.sysconf("SC_CLK_TCK"), ticks=counters,
+                                        advancements_s=advancement, zlib=zlib.ZLIB_RUNTIME_VERSION, work=complete)
     files = {p.parent.name: digest(p) for p in (server / STORE).glob("*/*.mcpack")}
     require(len(files) == (28 if loader == "fabric" else 32), "Wrong pack count")
     result["pack_set_digest"] = sha256(json.dumps(files, sort_keys=True).encode()).hexdigest()
     return start, result
 
 
-def compare(template, loader, baseline, recipes, order):
+def compare(template, loader, baseline, recipes, order, monitor=False):
     require(order in ("AA", "AB", "BA", "BB"), "Use an explicit two-server assignment")
     require({0, 1}.issubset(os.sched_getaffinity(0)), "Two distinct Linux CPU slots 0 and 1 are required")
     ref = json.loads(RECORD.read_text())["isolated_repeat"][loader]
@@ -172,7 +249,7 @@ def compare(template, loader, baseline, recipes, order):
         for phase, mode in (("cold", "record"), ("warm", "replay")):
             barrier = threading.Barrier(2)
             tasks = [pool.submit(boot, root, loader, cpu, mode,
-                                 ref["builds"][variants[cpu]]["boots"][phase], barrier)
+                                 ref["builds"][variants[cpu]]["boots"][phase], barrier, monitor)
                      for cpu, root in enumerate(roots)]
             starts, results = zip(*(f.result() for f in tasks))
             require(max(starts) - min(starts) < 1, "Launches too far apart")
@@ -190,5 +267,8 @@ if __name__ == "__main__":
     cli.add_argument("baseline", type=Path, help="Public CP45 JAR for this loader")
     cli.add_argument("--recipes", type=Path, help="Re-Avaritia and AE2 compatibility pack, NeoForge only")
     cli.add_argument("--order", choices=("AA", "AB", "BA", "BB"), required=True, help="A is CP45 and B is CP46")
+    cli.add_argument("--cpu-accounting", action="store_true",
+                     help="Record Linux CPU ticks and sample one zlib round trip per CPU every five seconds")
     args = cli.parse_args()
-    print(json.dumps(compare(args.template, args.loader, args.baseline, args.recipes, args.order), indent=2))
+    print(json.dumps(compare(args.template, args.loader, args.baseline, args.recipes, args.order,
+                             args.cpu_accounting), indent=2))

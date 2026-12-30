@@ -1,6 +1,6 @@
 # Installing CP46 · candidate
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
+> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
 
 This experimental server build targets Minecraft Java 26.3 with Java 25 and Geyser 2.12.2 build 1333. Review the [release notes](RELEASE-NOTES.md) first.
 

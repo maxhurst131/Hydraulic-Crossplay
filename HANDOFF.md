@@ -1,24 +1,26 @@
 # CP46 developer handoff · candidate
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
+> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
 
-## Startup study in progress
+## One-CPU comparison complete
 
-This revision adds [instructions for simultaneous one-CPU tests](integration/PAIRED-STARTUP.md), the [measurement tool](integration/paired_probe.py) and [eight aggregate JFR profiles](integration/evidence/cp46-profiles.json). The [initial same-binary comparison](integration/evidence/cp46-fabric-control.json) measures ordinary variation. The same CP45 JAR ran on two separate one-CPU servers. Geyser became ready at 188.677 and 186.699 seconds cold, 153.110 and 154.725 seconds warm. All four runs passed. The original 32 functional boots and archived test counts below remain unchanged. These controls are additional runs.
+The [startup study](integration/evidence/STARTUP-STUDY.md) covers 80 matched boots, 400 scripted sessions and 91,800 checks across both loaders. Median CP46 delays were 2.530 seconds cold and 1.754 warm on Fabric, 0.445 cold and 1.389 warm on NeoForge. The earlier 30–40 second slowdown did not recur consistently. A warm NeoForge pair still differed by 34.937 seconds. Host variability remains substantial. Keep CP45 available and check the hardware and packs you plan to use.
 
-The new checks pass on all 24 saved large-pack serial probe logs and in eight parser tests. There are now 54 Python tests. The public launcher still needs an independent live rerun. The pair comparisons and performance decision remain open. This is a diagnostic revision with the same Hydraulic code and the same two tested loader JARs. No CP46 release tag has been issued.
+The nearest six-frame batch came within 690,119 bytes of the 10 MiB limit. The largest Java-ready to first-observed-tick interval in the paired sample was 46.017 seconds. This measures elapsed startup time. The watchdog measures tick duration separately. The study kept the original 60-second watchdog, packet limits and loader JARs.
+
+[Recount the pairs](integration/evidence/verify_paired_study.py) with `python3 -B integration/evidence/verify_paired_study.py`. The [32 functional boots](integration/evidence/results.md) and the [historical clean rebuild](integration/evidence/cp46-rebuild.json) are separate records. The eight reversed-order starts and the first 48 paired boots are preserved for comparison. Count the latter within the 80, once. The [launcher](integration/PAIRED-STARTUP.md) includes the later CPU accounting options.
 
 ## Where to resume
 
 * Start with the 26.3 candidate branch `recovery/cp46-candidate`. Keep `cp45` available. This backup has no CP46 release tag. `PROVENANCE.json` beside the distribution identifies the exact Git commit and files.
 * Check `integration/evidence/cp46.json` and `results.md` in that directory. `primary-evidence.json` is the earlier 28-boot record. The 32-boot record adds separate smithing and older Naturalist controls. It does not count the same 28 boots twice.
-* Compare the one-CPU runs in `integration/evidence/startup-profile-fabric.json` with the matched timings. The original Fabric cold and warm Geyser-ready differences were +36.730 and +32.652 seconds. NeoForge was +39.775 and +1.993 seconds. Repeat with the same fixture, telemetry, JDK, pack-cache policy and CPU. Establish the cause with controlled comparisons. Preserve the 60-second watchdog and packet bounds.
-* Use `integration/evidence/StartupBreakdown.java` with both cold and warm JDK 25 profile recordings to summarize samples. The aggregate record excludes private JVM properties and raw stacks. Use `python3 -B integration/evidence/verify_cp46.py` to check the recorded results. Rebuild and rerun both loaders on any changed bytes before tagging a release.
-* Preserve existing inventories. Keep Geyser 1359 and Java Edition 26.4 separate. Resume the native UI work only after the performance gate. Verify server-side debits, menu reopening and stale requests before any further screen.
+* Keep both the original serial measurements and every paired comparison. Run the independent recount above alongside `python3 -B integration/evidence/verify_cp46.py --artifacts /path/to/distribution`.
+* Finish the fresh inventory checks before a tag. Preserve real server debits, menu reopening, reconnect and late packet rejection. Keep the new native engine on a separate candidate. Java 26.4 and Geyser b1359 need their own branch and compatible mods.
+* Source recovery starts with commit `b93094641d8d0e450acb0159cdf25f3cd6271899`. The newer [measurement archive](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/93d0db5db2fc616c092014a75202b5d97ff1bfd1/paired-lab) changed the runner, its tests, evidence and documentation. The [final raw observations](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/74def13ede5ebaf525e5fcee856c2c1ac5e14345/startup-study) supply the full 80-boot record.
 
 Use branch `recovery/cp46-candidate` or `Hydraulic-46-candidate-source.zip`. The parent is [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/42959074547e7cbe24541ce68025afd2eb549a25) on the independent distribution history rooted at CP36. Original GeyserMC base `1ebc51063c67067803ce0e876bcd1db4bcb98a6b`. The [merge ledger](UPSTREAM.md) covers all 32 upstream changes through `e4a518ffa800633d05476225f33e371ce675c8a4`. This is a selective 26.3 backport.
 
-The candidate `PROVENANCE.json` records the source and loader hashes. `CHECKPOINT.json` in the source covers the inputs and both output JARs. The source and ZIP contain the same files. The startup investigation is pending. Installed launchers, game files, mods, runtime data, accounts and caches stay outside the distribution.
+The candidate `PROVENANCE.json` records the source and loader hashes. `CHECKPOINT.json` in the source covers the inputs and both output JARs. The source and ZIP contain the same files. The final inventory rerun is pending. Installed launchers, game files, mods, runtime data, accounts and caches stay outside the distribution.
 
 | Distribution | SHA-256 |
 | --- | --- |

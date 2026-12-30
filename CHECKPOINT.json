@@ -119,7 +119,15 @@
     "maximum_first_tick_gap_s": 38.897,
     "minimum_batch_margin_bytes": 690119,
     "notes": "integration/evidence/results.md",
-    "python": 46,
+    "paired_startup": {
+      "assertions": 91800,
+      "boots": 80,
+      "headless_sessions": 400,
+      "record": "integration/evidence/cp46-paired.json",
+      "summary": "integration/evidence/cp46-startup-summary.json",
+      "verifier": "integration/evidence/verify_paired_study.py"
+    },
+    "python": 68,
     "record": "integration/evidence/cp46.json",
     "retail_bedrock": false,
     "smoke": 371,

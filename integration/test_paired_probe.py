@@ -4,7 +4,8 @@ from tempfile import TemporaryDirectory
 import unittest
 from zipfile import ZipFile
 
-from paired_probe import BUDGET, CODES, MARKS, PACKETS, content_hash, validate
+from paired_probe import BUDGET, CODES, MARKS, PACKETS, content_hash, cpu_counters, elapsed_ticks, validate
+from paired_probe import fixed_work, fixed_work_observer
 
 
 def synthetic(size=200, reuse=0):
@@ -30,6 +31,35 @@ def synthetic(size=200, reuse=0):
 
 
 class PairedProbeTests(unittest.TestCase):
+    def test_fixed_work_round_trip(self):
+        self.assertGreater(fixed_work(bytes(range(256)) * 256), 0)
+
+    def test_normal_run_skips_sampling(self):
+        with fixed_work_observer(-1, 0, False) as samples:
+            self.assertEqual(samples, [])
+        self.assertEqual(samples, [])
+
+    def test_per_cpu_counts_exclude_guest_double_count(self):
+        rows = "cpu  9999 0 0 0 0 0 0 5\ncpu10 400 0 9 0 0 0 0 1\ncpu1 100 2 5 300 7 3 4 10 15 2\n"
+        self.assertEqual(dict(busy=114, idle=307, steal=10), cpu_counters(rows, 1))
+
+    def test_reject_missing_truncated_or_duplicate_cpu(self):
+        row = "cpu0 1 2 3 4 5 6 7 8\n"
+        for rows in ("cpu0 1 2 3", row + row, row.replace("cpu0", "cpu1")):
+            with self.assertRaises(ValueError):
+                cpu_counters(rows, 0)
+
+    def test_cpu_deltas_preserve_negative_iowait_adjustments(self):
+        start = dict(busy=400, idle=92, steal=5)
+        now = dict(busy=559, idle=91, steal=9)
+        self.assertEqual(dict(busy=159, idle=-1, steal=4), elapsed_ticks(start, now))
+
+    def test_cpu_counter_reset_rejected(self):
+        start = dict(busy=11, idle=7, steal=1)
+        for end in (dict(start, busy=10), dict(start, steal=0), dict(busy=20, idle=9)):
+            with self.assertRaises(ValueError):
+                elapsed_ticks(start, end)
+
     def test_successful_cold_and_replay(self):
         for n, phase in ((0, "record"), (28, "replay"), (32, "replay")):
             result = validate(*synthetic(reuse=n), phase)

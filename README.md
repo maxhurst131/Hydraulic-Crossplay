@@ -1,12 +1,14 @@
 # Hydraulic Crossplay CP46 · candidate
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
+> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
 
-## Startup study in progress
+## One-CPU comparison complete
 
-This revision adds [instructions for simultaneous one-CPU tests](integration/PAIRED-STARTUP.md), the [measurement tool](integration/paired_probe.py) and [eight aggregate JFR profiles](integration/evidence/cp46-profiles.json). The [initial same-binary comparison](integration/evidence/cp46-fabric-control.json) measures ordinary variation. The same CP45 JAR ran on two separate one-CPU servers. Geyser became ready at 188.677 and 186.699 seconds cold, 153.110 and 154.725 seconds warm. All four runs passed. The original 32 functional boots and archived test counts below remain unchanged. These controls are additional runs.
+The [startup study](integration/evidence/STARTUP-STUDY.md) covers 80 matched boots, 400 scripted sessions and 91,800 checks across both loaders. Median CP46 delays were 2.530 seconds cold and 1.754 warm on Fabric, 0.445 cold and 1.389 warm on NeoForge. The earlier 30–40 second slowdown did not recur consistently. A warm NeoForge pair still differed by 34.937 seconds. Host variability remains substantial. Keep CP45 available and check the hardware and packs you plan to use.
 
-The new checks pass on all 24 saved large-pack serial probe logs and in eight parser tests. There are now 54 Python tests. The public launcher still needs an independent live rerun. The pair comparisons and performance decision remain open. This is a diagnostic revision with the same Hydraulic code and the same two tested loader JARs. No CP46 release tag has been issued.
+The nearest six-frame batch came within 690,119 bytes of the 10 MiB limit. The largest Java-ready to first-observed-tick interval in the paired sample was 46.017 seconds. This measures elapsed startup time. The watchdog measures tick duration separately. The study kept the original 60-second watchdog, packet limits and loader JARs.
+
+[Recount the pairs](integration/evidence/verify_paired_study.py) with `python3 -B integration/evidence/verify_paired_study.py`. The [32 functional boots](integration/evidence/results.md) and the [historical clean rebuild](integration/evidence/cp46-rebuild.json) are separate records. The eight reversed-order starts and the first 48 paired boots are preserved for comparison. Count the latter within the 80, once. The [launcher](integration/PAIRED-STARTUP.md) includes the later CPU accounting options.
 
 Hydraulic runs alongside Geyser on a modded Minecraft Java server. It reads registries and mod assets, generates resource packs for connecting Bedrock clients and translates selected interactions into Java server actions.
 

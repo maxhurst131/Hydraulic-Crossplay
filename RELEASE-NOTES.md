@@ -1,6 +1,6 @@
 # CP46 · Block safety and entity variants · candidate
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. Large-pack startup is under investigation. The test record covers headless sessions only. No retail client has been tested here.
+> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
 
 Minecraft Java 26.3 · Java 25 · Geyser 2.12.2 build 1333 · Fabric Loader 0.20.1 with Fabric API 0.169.0+26.3 or NeoForge 26.3.0.119. Choose one loader. This snapshot is experimental.
 
