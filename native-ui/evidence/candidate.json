@@ -29,20 +29,7 @@
   "reproduced": true,
   "results": {
     "1333": {
-      "sha256": "ed5203f59d7a1b75cd93cfbed16ad8ed39f9dad844051c0cdf3c2fd6785f87f2",
-      "summary": {
-        "assertions": 75831,
-        "boots": 2,
-        "complete": false,
-        "native_matrices": 0,
-        "pairs": 1,
-        "sessions": 10,
-        "smallest_margin_bytes": 9629257,
-        "wire_audit_errors": 0
-      }
-    },
-    "1352": {
-      "sha256": "13b21a1f34a30f40fe34f7fb11b99ae3dcdc57e483de5b95794891c97e784e84",
+      "sha256": "4edfac625edc5fd26aa90b4172d39df494347ac4547af76192ba2328bfebc69b",
       "summary": {
         "assertions": 197560,
         "boots": 4,
@@ -50,6 +37,19 @@
         "native_matrices": 0,
         "pairs": 2,
         "sessions": 20,
+        "smallest_margin_bytes": 8043074,
+        "wire_audit_errors": 0
+      }
+    },
+    "1352": {
+      "sha256": "69e75732bf3134a1ef0f8ba47a774e086eaa1c8ae068a57bdc604b7b4ede51e3",
+      "summary": {
+        "assertions": 7283811,
+        "boots": 8,
+        "complete": false,
+        "native_matrices": 10,
+        "pairs": 4,
+        "sessions": 40,
         "smallest_margin_bytes": 8043074,
         "wire_audit_errors": 0
       }

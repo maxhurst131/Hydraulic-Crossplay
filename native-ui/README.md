@@ -8,6 +8,8 @@ This is an untagged development candidate. [Build source](https://github.com/max
 
 A clean Git archive of the build source reproduced both loader JARs and the optional native host byte for byte. Gradle 9.7.1 ran all 46 tasks offline with JDK 25.0.5.1+2, pinned Geyser compile core b1351 and the build-only Loom platform adjustment described in the [build notes](../integration/evidence/GAMETEST.md#independent-build). The loader build passed 112 unit tests and 371 further Java checks. The two exact 26.3 Geyser runtimes passed their offline staging, item-tag and rejection controls. Each private M6 kit contained seven server mods and one extension.
 
+The [build 1352 record](evidence/gametest-1352.json) includes ten native sessions on build 03. All five protocols completed the 17-recipe matrix from both a cold and a cached join. Seven converted packs had matching digests, with no wire audit errors or advisories. The full-inventory, cursor, replacement-session and vanilla controls also passed. Both loaders passed the primary 2259 core rotation on [1333](evidence/gametest-1333.json) and 1352, including first discovery and suppression of duplicate smithing unlocks. The remaining pairs are tracked separately.
+
 The new [evidence verifier](../integration/evidence/verify_cp47.py) checks the core tests, inventory actions, Java and Geyser hashes, pack cache use, frame lengths and optional kit. It reads local files only. It cannot independently attest to a private test log. The two runtime reports list each completed pair and distinguish partial from complete coverage. The full plan has 19 pairs per runtime. The `--complete` switch rejects incomplete coverage. Use that switch when assessing a release.
 
 ~~~sh

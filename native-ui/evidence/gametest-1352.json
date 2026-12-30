@@ -91,6 +91,119 @@
     "qa_sha256": "7bd5445e5a017f587604419e475194c46f15689d131de805c75800e39b85e87d",
     "wire_audit_errors": 0
   },
+  "fabric-wired": {
+    "advisories": 0,
+    "advisory_messages": [],
+    "fixture": "wired",
+    "frames": {
+      "2168": [
+        1018815,
+        166579,
+        5000,
+        9039,
+        354,
+        58321
+      ],
+      "2169": [
+        1018815,
+        166579,
+        5000,
+        9039,
+        354,
+        58321
+      ],
+      "2193": [
+        1091674,
+        171775,
+        5000,
+        9039,
+        368,
+        60614
+      ],
+      "2225": [
+        1091675,
+        171893,
+        5000,
+        9039,
+        368,
+        60614
+      ],
+      "2259": [
+        1107300,
+        175056,
+        5000,
+        9039,
+        368,
+        61353
+      ]
+    },
+    "generated_pack_hashes": {
+      "advancednetherite": "3ed9006d6a819ac2dcc72aacbc4de79c8962ab9334a04cfb814a1b36367b7f33",
+      "computercraft": "c801f497c79f7053b5eefc80d2fb153723397c442bfd65e35f1d13a8a58a641a",
+      "hydraulic": "c44e4fbee0d3c01e5849280498e141c31d7a2302c039a298bb377d9d10c2e9ba"
+    },
+    "geyser_build": 1352,
+    "geyser_sha256": "dca844d6b952c87908e8ec4bae87d85598cf17e831027a4fa3339f68ac1516de",
+    "hydraulic_sha256": "2b6a3b850c0c5898806e0496e6abe16fcd05b7a0b4c10f7148fc9e94b4ce6a79",
+    "loader": "fabric",
+    "margin_bytes": 9127644,
+    "mod_set": "sf",
+    "mods_manifest_sha256": "0d17425e28ce4f204e608b8e30fa8a7ed53c432f09f0ada285864c65448ca63d",
+    "packs": 3,
+    "phases": {
+      "record": {
+        "actions": {
+          "CC devices": 5,
+          "CC printout": 5,
+          "CC wired": 5,
+          "Java smithing control": 5,
+          "Java smithing parity": 5,
+          "Native storage": 5,
+          "Ordinary crafting": 5,
+          "Peer replacement": 5,
+          "Smithing control": 0,
+          "Smithing form": 5,
+          "Smithing pickaxe": 5,
+          "Smithing preview": 5,
+          "Smithing safeguards": 5,
+          "Smithing wire swap": 5
+        },
+        "assertions": 675548,
+        "bytes_per_protocol": 1669395,
+        "chunks_per_protocol": 9,
+        "packs_reused": 0,
+        "processors": 2,
+        "server_log_sha256": "62034a38229b4b9b1c9ff3677ff8fc7f954f1cd16ee1f80be2631bb44bdc9246"
+      },
+      "replay": {
+        "actions": {
+          "CC devices": 5,
+          "CC printout": 5,
+          "CC wired": 5,
+          "Java smithing control": 5,
+          "Java smithing parity": 5,
+          "Native storage": 5,
+          "Ordinary crafting": 5,
+          "Peer replacement": 5,
+          "Smithing control": 0,
+          "Smithing form": 5,
+          "Smithing pickaxe": 5,
+          "Smithing preview": 5,
+          "Smithing safeguards": 5,
+          "Smithing wire swap": 5
+        },
+        "assertions": 675183,
+        "bytes_per_protocol": 0,
+        "chunks_per_protocol": 0,
+        "packs_reused": 3,
+        "processors": 2,
+        "server_log_sha256": "d19f4bdc7761c5f8726eb0d6077e6df81bba35c9c0842eafbc36fa57f2ca3ba7"
+      }
+    },
+    "primary": null,
+    "qa_sha256": "144c816db8ba696593d4484725a483ff07da9592b09baa50410c5080ec81ad97",
+    "wire_audit_errors": 0
+  },
   "neoforge-core-2259": {
     "advisories": 0,
     "advisory_messages": [],
@@ -188,6 +301,160 @@
     },
     "primary": 2259,
     "qa_sha256": "7e8dcb4c825338670ed0cb9f7dca4bf8ea28e4800a32995a2c1da7d580a73735",
+    "wire_audit_errors": 0
+  },
+  "neoforge-parts": {
+    "advisories": 0,
+    "advisory_messages": [],
+    "fixture": "parts",
+    "frames": {
+      "2168": [
+        1150475,
+        598032,
+        5000,
+        9039,
+        354,
+        70259
+      ],
+      "2169": [
+        1150475,
+        598032,
+        5000,
+        9039,
+        354,
+        70259
+      ],
+      "2193": [
+        1223334,
+        603228,
+        5000,
+        9039,
+        368,
+        72554
+      ],
+      "2225": [
+        1223335,
+        603346,
+        5000,
+        9039,
+        368,
+        72554
+      ],
+      "2259": [
+        1238959,
+        606509,
+        5000,
+        9039,
+        368,
+        73293
+      ]
+    },
+    "generated_pack_hashes": {
+      "hydraulic": "07b48337e60b52602bd02d1574c9a676a20329684fac281a49475030ce161bfb",
+      "hydraulic_native_host": "a17fdc71622970f6a1ae2ba3ba60760baf97c0f5f0a0f4b4a1fce57b12742bd9",
+      "hydraulic_qa": "03f03c1601331dd4317ce533fcbbe614caf3153937c25fb000775dee3a46e744",
+      "hydraulicui": "4367c116b86e9dea79fa7ccf79b87ee2b51762d445a0e9969a1def2b680f6634",
+      "hydraulicuitinkers": "f14c3d40329a5c56d040ab3e23153a4a22884e17bc08599f2e6208ace94ea60f",
+      "mantle": "302aaaa5d6e6d0cbb5ba750722dbd6ad508e7c2e98614cf6651aebe8a28ecf1e",
+      "tconstruct": "482c93a93fcb25c849c77621e1f09dd2792bbd838cdb0cc009522f8d26cbd727"
+    },
+    "geyser_build": 1352,
+    "geyser_sha256": "1f9b9b4ee01930368af26642bcfbd74b218dec84a5362d04c8692a9071e968dd",
+    "host_sha256": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+    "hydraulic_sha256": "076cf6bd44701d273669a1e66a96d1a55227253fb0206bcfa616ae080d71cad7",
+    "loader": "neoforge",
+    "margin_bytes": 8552592,
+    "mod_set": "M6 Part Builder",
+    "mods_manifest_sha256": "85b092144ff3ff58d49e61227f42ddfce18ca60c03d7673cc5b665ec969fdae8",
+    "packs": 7,
+    "phases": {
+      "record": {
+        "actions": {
+          "control_sets": 5,
+          "crafts": 5,
+          "forms": 0,
+          "full_inventories": 5,
+          "icon_count": 71,
+          "icons_bytes": 26001,
+          "icons_sha256": "b06ebb509dfd11ff0b9fc13bee0cc46180140a21bab95912eab40379dabba3d1",
+          "layout": 27,
+          "lifecycle": 5,
+          "matrix_recipes_per_protocol": 17,
+          "oak_costs": {
+            "adze_head": 2,
+            "arrow_shaft": 1,
+            "bow_grip": 2,
+            "bow_limb": 2,
+            "broad_axe_head": 8,
+            "broad_blade": 8,
+            "hammer_head": 8,
+            "large_plate": 4,
+            "pick_head": 2,
+            "repair_kit": 2,
+            "shield_core": 4,
+            "small_axe_head": 2,
+            "small_blade": 2,
+            "tool_binding": 1,
+            "tool_handle": 1,
+            "tough_binding": 3,
+            "tough_handle": 3
+          },
+          "oak_per_matrix": 55,
+          "opens": 5,
+          "pages": 2
+        },
+        "assertions": 2868531,
+        "bytes_per_protocol": 10098908,
+        "chunks_per_protocol": 45,
+        "packs_reused": 0,
+        "processors": 3,
+        "server_log_sha256": "eaa56734144d304c03958f49587384c2c348a50a15a0214bfdb4619f6837acab"
+      },
+      "replay": {
+        "actions": {
+          "control_sets": 5,
+          "crafts": 5,
+          "forms": 0,
+          "full_inventories": 5,
+          "icon_count": 71,
+          "icons_bytes": 26001,
+          "icons_sha256": "b06ebb509dfd11ff0b9fc13bee0cc46180140a21bab95912eab40379dabba3d1",
+          "layout": 27,
+          "lifecycle": 5,
+          "matrix_recipes_per_protocol": 17,
+          "oak_costs": {
+            "adze_head": 2,
+            "arrow_shaft": 1,
+            "bow_grip": 2,
+            "bow_limb": 2,
+            "broad_axe_head": 8,
+            "broad_blade": 8,
+            "hammer_head": 8,
+            "large_plate": 4,
+            "pick_head": 2,
+            "repair_kit": 2,
+            "shield_core": 4,
+            "small_axe_head": 2,
+            "small_blade": 2,
+            "tool_binding": 1,
+            "tool_handle": 1,
+            "tough_binding": 3,
+            "tough_handle": 3
+          },
+          "oak_per_matrix": 55,
+          "opens": 5,
+          "pages": 2
+        },
+        "assertions": 2866989,
+        "bytes_per_protocol": 0,
+        "chunks_per_protocol": 0,
+        "packs_reused": 7,
+        "processors": 3,
+        "server_log_sha256": "695f73f76a2ebee0372b80ae12a000f621af26320b1345b4f4a2c05e8a5d0222"
+      }
+    },
+    "primary": null,
+    "qa_sha256": "859fa867431f4e5a89e93a90f13cf4677baead4a9d77ba8053fe0398a58bac3d",
     "wire_audit_errors": 0
   }
 }
