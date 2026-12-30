@@ -1,0 +1,74 @@
+{
+  "checkpoint": 47,
+  "commit": "ac4ade94a64918413bff24c6335478c9fe9b80de",
+  "m6_sha256": "08d243396360397567709d7dec0ffc9905cb80bd2062a57e6fe038a2f9c8d7b0",
+  "parent": "fe1eb477da7fef8ad4eefd561497c8aae01216a7",
+  "source_files": 480,
+  "stage": "first native Part Builder craft, experimental",
+  "test": {
+    "checks": 572417,
+    "clean_exit": true,
+    "dedicated": false,
+    "geyser": 1333,
+    "loader": "NeoForge 26.3.0.119",
+    "log_sha256": "d5e67436de0675fad1ec739bcaabcc338576bf3de0ef96cc39891f2164fa7d4e",
+    "minecraft": "26.3",
+    "pins": {
+      "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+      "NeoMantle-26.3-1.21.0-v29.jar": "abad60b7cfb7935b51885567929d4f70b73c16de6df1fedd401f8068f6d2945a",
+      "NeoTinkers-26.3-v42.jar": "f6cb816309f93777eefa8901c4cf7512be73e57b3eb9fa15734e542922758386",
+      "hydraulic-native-host.jar": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+      "hydraulic-neoforge.jar": "2babe993722ca16f6976225f29eeca1c3d115751fae2224b1dd84012716de534",
+      "hydraulic-qa.jar": "3dd4151f54ebf5a102a10cbb7d360b07cbc4cceea3792c76914b684128c1dbe6",
+      "hydraulic-ui-neoforge.jar": "79dc864cb684b0d8aea75331b06e413dbddf1906d67323a6436145f2e93ba81a",
+      "hydraulic-ui-partbuilder.jar": "b34c5e102c8102d28f82293b9593816453866a67ae89a4fcd29896efdc708ab4"
+    },
+    "protocol": 2259,
+    "retail": false,
+    "scope": "One cold in-process GameTest. The total includes registry, pack and protocol checks.",
+    "scripted_post_authentication": true,
+    "selected_evidence": [
+      "[HYDRAULIC-TEST] Pack transfer · 2259 · 7 Hydraulic · 9 total · 45 chunks · 10099291 bytes · SHA-256 and stack verified",
+      "[HYDRAULIC-TEST] Startup batch · 2259 · 1933168 bytes · 164944 compressed",
+      "[HYDRAULIC-TEST] Part Builder open · 2259 · real block, native 27 slots, no forms",
+      "[HYDRAULIC-CLICK] PICKUP raw=27 sent=1 server=1",
+      "[HYDRAULIC-CLICK] PICKUP raw=9 sent=1 server=2",
+      "[HYDRAULIC-CLICK] PICKUP raw=28 sent=18 server=18",
+      "[HYDRAULIC-CLICK] PICKUP raw=10 sent=18 server=19",
+      "[HYDRAULIC-CLICK] PICKUP raw=3 sent=33 server=33",
+      "[HYDRAULIC-CLICK] PICKUP raw=17 sent=34 server=34",
+      "[HYDRAULIC-CLICK] PICKUP raw=29 sent=34 server=37",
+      "[HYDRAULIC-TEST] Part Builder craft · 2259 · tconstruct:arrow_shaft · Java item, exact components, costs and delivery checked",
+      "[HYDRAULIC-TEST] Real Bedrock codec · 666 inventory slots · 0 forms via Geyser FormCache",
+      "[HYDRAULIC-TEST] PASS · 572417 assertions"
+    ],
+    "settings": {
+      "case": "parts",
+      "cpus": "4-6",
+      "extra": [],
+      "flags": [
+        "timings",
+        "transfers",
+        "batches",
+        "transport",
+        "interactive",
+        "palette",
+        "chunks",
+        "frameSizes",
+        "nativeUi"
+      ],
+      "loader": "neoforge",
+      "settings": [
+        "packCache=record",
+        "namespaces=tconstruct"
+      ]
+    },
+    "xml_pass": true,
+    "xml_sha256": "ebd80289d052a5eaf4ad56f4370a25273de87737634a5cbff6c2da77139be6a6"
+  },
+  "tree": "6cdb887a7da2b6271feca9ee6f9129fcaa6de538",
+  "github_commit": "497657ca119258783e73a5896a5ae85c7d8854f4",
+  "source_sha256": "db8fa371fc6b2e003c18c2918281b934be45638fbc368c5b051c3cf0331eef24",
+  "complete_bundle_sha256": "dc4d1ea355624865c7eaade9bf222c24638319da84ce44f53317f821d47805f3",
+  "m6_extension_sha256": "be7df0a73c8a9ce238296d7d194d84ebaaa39f679fbd203f01bd04b507323676"
+}

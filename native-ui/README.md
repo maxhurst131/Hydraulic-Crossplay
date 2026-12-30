@@ -4,7 +4,7 @@ This experimental server add-on connects the original M6 menu engine to an exist
 
 ## Status
 
-The original M6 archive passed all 82 manifest entries. Running its offline checks produced the same ten JARs and the same 71-icon resource pack. The native host builds against both pinned Geyser loaders with identical bytes. The first Java-side interaction transferred four patterns and sixteen oak planks into a real Part Builder, selected the first recipe and delivered the component-bearing output. A separate test is exercising the complete Geyser chest and click path. Treat this as a development checkpoint until that test passes. Signed-in retail Bedrock input, rendering and network behavior remain unverified.
+The original M6 archive passed all 82 manifest entries. Running its offline checks produced the same ten JARs and the same 71-icon resource pack. The native host builds against both pinned Geyser loaders with identical bytes. The first Java-side interaction transferred four patterns and sixteen oak planks into a real Part Builder, selected the first recipe and delivered the component-bearing output. The [first complete Geyser interaction](evidence/first-craft.json) passed on protocol 2259 with build 1333. The client fixture acknowledged Geyser’s virtual chest after the server prepared the block. Seven Java clicks covered both input transfers, selection and pickup. Repeating the final movement left the inventories unchanged. The output survived closing the menu. The 572,417 checks include registry and pack tests. This is a development checkpoint. Signed-in retail Bedrock input, rendering and network behavior remain unverified.
 
 ## Prepare a private test kit
 

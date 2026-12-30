@@ -1,8 +1,12 @@
-# Hydraulic Crossplay CP46 · candidate
+# Hydraulic Crossplay CP47 · native Part Builder experiment
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
+This 26.3 recovery branch contains the optional [native menu host and private staging tool](native-ui/README.md). The first [verified in-process craft](native-ui/evidence/first-craft.json) used NeoForge 26.3.0.119, Geyser 2.12.2 b1333 and Bedrock protocol 2259. The Java server consumed one pattern and one oak plank and delivered a genuine Neo Tinkers arrow shaft. No form appeared. Retail input, login and rendering remain unverified.
 
-## One-CPU comparison complete
+The [original source tree](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/497657ca119258783e73a5896a5ae85c7d8854f4) is preserved independently. Supply the original M6 archive privately. No M6 binaries, game files, generated packs or raw logs are distributed here. The Fabric build includes the metadata reader fix. The native Tinkers adapter is NeoForge-only.
+
+The inherited CP46 documents, measurements and `CHECKPOINT.json` below belong to the [CP46 recovery line](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/recovery/cp46-candidate). Use [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) as the tagged fallback.
+
+## Earlier CP46 measurements
 
 The [startup study](integration/evidence/STARTUP-STUDY.md) covers 80 matched boots, 400 scripted sessions and 91,800 checks across both loaders. Median CP46 delays were 2.530 seconds cold and 1.754 warm on Fabric, 0.445 cold and 1.389 warm on NeoForge. The earlier 30–40 second slowdown did not recur consistently. A warm NeoForge pair still differed by 34.937 seconds. Host variability remains substantial. Keep CP45 available and check the hardware and packs you plan to use.
 

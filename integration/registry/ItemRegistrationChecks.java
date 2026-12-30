@@ -19,7 +19,7 @@ import static net.minecraft.core.registries.BuiltInRegistries.ITEM;
 import static qa.TestHost.check;
 import static qa.TestHost.log;
 
-/** Exercise the transformed b1333 event with private, detached maps. Never fire the live event. */
+/** Exercise the transformed Geyser event with private, detached maps. Never fire the live event. */
 final class ItemRegistrationChecks {
     private static NonVanillaCustomItemDefinition item(String name, String bedrockName, int id) {
         return NonVanillaCustomItemDefinition.builder(Identifier.of(name), Identifier.of(bedrockName), id)
@@ -48,7 +48,7 @@ final class ItemRegistrationChecks {
 
     /**
      * A new JVM can enumerate mods and even some Java items in a different order.
-     * Replay this boot's input order through the unindexed b1333 event. Only name
+     * Replay this boot's input order through the unindexed Geyser event. Only name
      * and network ID participate in registration, so dummy display data is enough.
      */
     static void compareOrder(int protocol, Map<String, int[]> decoded) throws ReflectiveOperationException {
@@ -72,7 +72,7 @@ final class ItemRegistrationChecks {
             original = List.copyOf(reference.values());
         }
         check(!decoded.isEmpty() && original.size() == decoded.size(), "complete modded item set");
-        // b1333 assigns consecutive IDs in values() order after its version-specific palette.
+        // Geyser assigns consecutive IDs in values() order after its version-specific palette.
         int first = decoded.values().stream().mapToInt(pair -> pair[1]).min().orElseThrow();
         for (int i = 0; i < original.size(); i++) {
             var def = original.get(i);
@@ -81,7 +81,7 @@ final class ItemRegistrationChecks {
             check(ids != null && ids[0] == def.javaId(), "Java ID for " + name);
             check(ids[1] == first + i, "Bedrock ID for " + name + " expected " + (first + i) + " got " + ids[1]);
         }
-        log("Item order · " + protocol + " · " + original.size() + " IDs match unindexed b1333 from " + first);
+        log("Item order · " + protocol + " · " + original.size() + " IDs match unindexed Geyser from " + first);
     }
 
     static void run() throws ReflectiveOperationException {
@@ -120,10 +120,10 @@ final class ItemRegistrationChecks {
                 }
                 String actual = rejected(event, candidates.get(i));
                 check(backing.size() == 2 && backing.containsEntry(second.identifier(), second), "rejection is atomic");
-                if (indexed) check(actual.equals(expected), "unchanged b1333 rejection " + i);
+                if (indexed) check(actual.equals(expected), "unchanged Geyser rejection " + i);
                 else expected = actual;
             }
         }
-        log("Item registration · detached b1333 event · both hooks active · 6 matching rejections");
+        log("Item registration · detached Geyser event · both hooks active · 6 matching rejections");
     }
 }
