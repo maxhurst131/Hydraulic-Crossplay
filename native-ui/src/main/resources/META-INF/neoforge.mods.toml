@@ -1,0 +1,35 @@
+license="MIT"
+
+[[mods]]
+modId="hydraulic_native_host"
+version="0.1.0"
+displayName="Hydraulic Native Menu Host"
+description="Connects registered M6 tables to existing Hydraulic Bedrock sessions."
+
+[[mixins]]
+config="hydraulic-native-host.mixins.json"
+
+[[dependencies.hydraulic_native_host]]
+modId="minecraft"
+type="required"
+versionRange="[26.3]"
+side="SERVER"
+
+[[dependencies.hydraulic_native_host]]
+modId="neoforge"
+type="required"
+versionRange="[26.3.0.119]"
+side="SERVER"
+
+[[dependencies.hydraulic_native_host]]
+modId="hydraulic"
+type="required"
+ordering="AFTER"
+side="SERVER"
+
+[[dependencies.hydraulic_native_host]]
+modId="hydraulicui"
+type="required"
+versionRange="[0.6.0]"
+ordering="AFTER"
+side="SERVER"

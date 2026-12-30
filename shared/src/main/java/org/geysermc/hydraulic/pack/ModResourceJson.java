@@ -13,9 +13,24 @@ public final class ModResourceJson {
      * Minecraft treats an integer max_format as the end of that major line. Creative 1.14.4
      * reads it as minor zero, rejecting e.g. [97,1] through 97 in Re:Avaritia on NeoForge.
      */
-    public static JsonElement metadata(JsonElement input) {
-        if (!(input instanceof JsonObject root)) return input;
-        if (root.get("pack") instanceof JsonObject pack) expandMajorLimit(pack);
+    public static JsonElement metadata(JsonElement input, int currentMajor, int currentMinor) {
+        if (!(input instanceof JsonObject original)) return input;
+        JsonObject root = original.deepCopy();
+        if (root.get("pack") instanceof JsonObject pack) {
+            // Some loader-owned packs, including Neo Mantle and Neo Tinkers, specify only
+            // a description. Creative uses -1 for a missing legacy version and rejects it.
+            // Supply the game's exact resource version only when no version was declared.
+            if (pack.has("description") && !pack.has("pack_format") && !pack.has("supported_formats")
+                    && !pack.has("min_format") && !pack.has("max_format")) {
+                if (currentMajor < 0 || currentMinor < 0) throw new IllegalArgumentException("Invalid game resource format");
+                JsonArray current = new JsonArray();
+                current.add(currentMajor);
+                current.add(currentMinor);
+                pack.add("min_format", current);
+                pack.add("max_format", current.deepCopy());
+            }
+            expandMajorLimit(pack);
+        }
         if (root.get("overlays") instanceof JsonObject overlays && overlays.get("entries") instanceof JsonArray entries) {
             for (var entry : entries) if (entry instanceof JsonObject obj) expandMajorLimit(obj);
         }

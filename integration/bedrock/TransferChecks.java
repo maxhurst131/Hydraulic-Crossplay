@@ -75,6 +75,11 @@ final class TransferChecks {
             request.getPackIds().add(entry.getPackId() + "_" + entry.getPackVersion());
         }
         check(offered.keySet().containsAll(expected.keySet()), "all Hydraulic packs offered");
+        if (Boolean.getBoolean("hydraulic.integration.nativeUi")) {
+            var icons = offered.get(UUID.fromString("c6e8b946-662e-4c19-885f-f2e7a157cca5"));
+            check(icons != null && icons.getPackSize() == 26001 && icons.getPackVersion().equals("0.2.0"),
+                    "original M6 icon pack offered on the normal Geyser stack");
+        }
         // The second process has no in-memory session or bytes from the first one.
         // Require matching offer metadata and the exact previously downloaded Hydraulic
         // files before exercising HAVE_ALL_PACKS without a preceding SEND_PACKS.
@@ -170,6 +175,13 @@ final class TransferChecks {
             var actual = digest.digest();
             check(offset == pack.getCompressedPackSize() && Arrays.equals(actual, pack.getHash()), "reassembled pack hash");
             if (expected.containsKey(id)) check(Arrays.equals(expected.get(id), actual), "pack bytes match local archive");
+            if (Boolean.getBoolean("hydraulic.integration.nativeUi")
+                    && id.toString().equals("c6e8b946-662e-4c19-885f-f2e7a157cca5")) {
+                check(HexFormat.of().formatHex(actual).equals(
+                        "b06ebb509dfd11ff0b9fc13bee0cc46180140a21bab95912eab40379dabba3d1"),
+                        "the complete 71-sprite M6 icon pack arrived intact");
+                log("Native UI pack · " + session.protocolVersion() + " · 26001 bytes verified");
+            }
             bytes += offset;
         }
         check(downloaded.equals(offered.keySet()), "every offer was delivered");

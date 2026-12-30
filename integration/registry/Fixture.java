@@ -124,7 +124,17 @@ public final class Fixture extends TestHost {
             }
             verify(targets);
             if (Boolean.getBoolean("hydraulic.integration.chunks")) ChunkChecks.run(targets);
-            if (interactive) RegistryMenus.verify(targets);
+            if (Boolean.getBoolean("hydraulic.integration.nativeUi")) {
+                check(interactive && targets.contains("tconstruct"), "requires an interactive Tinkers test");
+                // This optional fixture is absent from both normal loader QA jars.
+                try {
+                    Class.forName("qa.PartBuilderChecks").getDeclaredMethod("run").invoke(null);
+                } catch (java.lang.reflect.InvocationTargetException error) {
+                    if (error.getCause() instanceof Error cause) throw cause;
+                    if (error.getCause() instanceof Exception cause) throw cause;
+                    throw error;
+                }
+            } else if (interactive) RegistryMenus.verify(targets);
             if (Boolean.getBoolean("hydraulic.integration.smithing")) {
                 check(interactive && targets.contains("advancednetherite"), "smithing requires interactive Advanced Netherite");
                 RecipeChecks.pickaxe();

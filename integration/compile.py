@@ -11,7 +11,10 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent
 
 
-def compile_fixture(loader, server, registry=False, probe=False):
+def compile_fixture(loader, server, registry=False, probe=False, native_ui=False):
+    if native_ui and (loader != "neoforge" or probe):
+        raise ValueError("The native UI fixture needs the NeoForge Part Builder installation")
+    registry = registry or native_ui
     libraries = server / "libraries"
     mods = server / "mods"
     if not libraries.is_dir() or not mods.is_dir():
@@ -38,6 +41,7 @@ def compile_fixture(loader, server, registry=False, probe=False):
                     jars.append(nested)
         jars.extend(sorted(libraries.rglob("*.jar")))
         env = dict(os.environ, QA_REGISTRY="1" if registry else "0", QA_AE2="1" if ae2 else "0", QA_CLASSPATH=os.pathsep.join(map(str, dict.fromkeys(jars))))
+        env["QA_NATIVE_UI"] = "1" if native_ui else "0"
         env["QA_PROBE"] = "1" if probe else "0"
         subprocess.run(["bash", "build.sh", loader], cwd=ROOT, env=env, check=True)
     mode = "probe-" if probe else "registry-" if registry else ""
@@ -51,8 +55,9 @@ if __name__ == "__main__":
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument("--registry", action="store_true", help="Use the mod-independent registry and wire tests")
     modes.add_argument("--probe", action="store_true", help="Compare six startup frames independently of Hydraulic APIs")
+    modes.add_argument("--native-ui", action="store_true", help="Compile the optional M6 Part Builder registry checks")
     args = parser.parse_args()
     try:
-        compile_fixture(args.loader, args.server.resolve(), args.registry, args.probe)
+        compile_fixture(args.loader, args.server.resolve(), args.registry, args.probe, args.native_ui)
     except (ValueError, OSError, subprocess.CalledProcessError) as error:
         parser.exit(1, f"QA build failed · {error}\n")

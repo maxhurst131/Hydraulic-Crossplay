@@ -55,7 +55,8 @@ public abstract class MinecraftResourcePackReaderImplMixin {
         index = 0
     )
     private JsonElement hydraulic$metadata(JsonElement input) {
-        return ModResourceJson.metadata(input);
+        var version = SharedConstants.getCurrentVersion().packVersion(PackType.CLIENT_RESOURCES);
+        return ModResourceJson.metadata(input, version.major(), version.minor());
     }
 
     /**

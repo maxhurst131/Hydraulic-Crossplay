@@ -1,0 +1,8 @@
+{
+  "required": true,
+  "minVersion": "0.8.7",
+  "package": "org.geysermc.hydraulic.nativeui.mixin",
+  "compatibilityLevel": "JAVA_25",
+  "mixins": ["NativePlayerMixin", "NativePacketMixin"],
+  "injectors": {"defaultRequire": 1}
+}

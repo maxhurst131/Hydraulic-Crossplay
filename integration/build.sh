@@ -17,6 +17,10 @@ if [[ ${QA_PROBE:-0} == 1 ]]; then
     sources=(src/qa/mixin/ServerHook.java src/qa/StartupTiming.java)
     bedrock=(probe/*.java bedrock/BatchChecks.java)
 elif [[ ${QA_REGISTRY:-0} == 1 ]]; then
+    if [[ ${QA_NATIVE_UI:-0} == 1 ]]; then
+        [[ "$platform" == neoforge ]] || exit 2
+        sources+=(native-ui/*.java)
+    fi
     sources+=(registry/*.java src/qa/StartupTiming.java src/qa/SlotWire.java src/qa/TestHost.java)
     bedrock=(bedrock/BlockRoutes.java bedrock/ChunkChecks.java bedrock/BatchChecks.java bedrock/BridgeSession.java bedrock/PackChecks.java bedrock/PaletteChecks.java bedrock/TransferChecks.java bedrock/EntityChecks.java bedrock/EffectChecks.java)
     bedrock+=(bedrock/BedrockUse.java bedrock/WorkstationChecks.java bedrock/CraftingChecks.java bedrock/RecipeChecks.java)

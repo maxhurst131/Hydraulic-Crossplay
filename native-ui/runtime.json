@@ -1,0 +1,37 @@
+{
+  "checkpoint": 47,
+  "dependencies": {
+    "NeoMantle-26.3-1.21.0-v29.jar": {
+      "sha256": "abad60b7cfb7935b51885567929d4f70b73c16de6df1fedd401f8068f6d2945a",
+      "url": "https://github.com/vancevoj/neomantle/releases/download/v29/NeoMantle-26.3-1.21.0-v29.jar"
+    },
+    "NeoTinkers-26.3-v42.jar": {
+      "sha256": "f6cb816309f93777eefa8901c4cf7512be73e57b3eb9fa15734e542922758386",
+      "url": "https://github.com/vancevoj/neotinkers/releases/download/v42/NeoTinkers-26.3-v42.jar"
+    }
+  },
+  "geyser": {
+    "1333": {
+      "commit": "52e8a8ae5e476e8bd41b16c7b961c8e005c774ea",
+      "sha256": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+      "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/neoforge"
+    },
+    "1352": {
+      "commit": "9cab1846fea7f33236b5fc5a64bbf992c1f9fc6f",
+      "sha256": "1f9b9b4ee01930368af26642bcfbd74b218dec84a5362d04c8692a9071e968dd",
+      "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1352/downloads/neoforge"
+    }
+  },
+  "host": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+  "hydraulic": "2babe993722ca16f6976225f29eeca1c3d115751fae2224b1dd84012716de534",
+  "m6": {
+    "members": {
+      "hydraulic-ui-geyser-0.2.0.jar": "be7df0a73c8a9ce238296d7d194d84ebaaa39f679fbd203f01bd04b507323676",
+      "hydraulic-ui-neoforge.jar": "79dc864cb684b0d8aea75331b06e413dbddf1906d67323a6436145f2e93ba81a",
+      "hydraulic-ui-partbuilder.jar": "b34c5e102c8102d28f82293b9593816453866a67ae89a4fcd29896efdc708ab4"
+    },
+    "sha256": "08d243396360397567709d7dec0ffc9905cb80bd2062a57e6fe038a2f9c8d7b0"
+  },
+  "minecraft": "26.3",
+  "neoforge": "26.3.0.119"
+}

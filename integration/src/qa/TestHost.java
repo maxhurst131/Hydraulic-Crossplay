@@ -67,6 +67,21 @@ public abstract class TestHost {
         }
     }
 
+    @FunctionalInterface
+    interface PacketAction { void run() throws Exception; }
+
+    /** Capture actual outgoing Java data during an operation on the simulated connection. */
+    static java.util.List<Packet<?>> observe(PacketAction action) throws Exception {
+        if (capture != null) throw new IllegalStateException("Nested packet capture");
+        capture = new java.util.ArrayList<>();
+        try {
+            action.run();
+            return java.util.List.copyOf(capture);
+        } finally {
+            capture = null;
+        }
+    }
+
     static void recordPacket(Packet<?> packet) {
         if (capture != null) capture.add(packet);
         if (packet instanceof ClientboundRecipeBookAddPacket book) lastBook = book;

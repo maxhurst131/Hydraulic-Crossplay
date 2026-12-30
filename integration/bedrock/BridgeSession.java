@@ -259,6 +259,11 @@ final class BridgeSession extends GeyserSession {
                 && update.getDefinition().getRuntimeId() == expected.getDefinition().getRuntimeId(), "personal rune on wire");
     }
 
+    void flushEventLoop() {
+        channel.runPendingTasks();
+        channel.checkException();
+    }
+
     List<BedrockPacket> drain() {
         var packets = List.copyOf(sent);
         sent.clear();
@@ -301,6 +306,7 @@ final class BridgeSession extends GeyserSession {
             int id = codec.getPacketDefinition(packet.getClass()).getId();
             // Client-bound messages are read by the client codec, responses by Geyser.
             boolean fromClient = packet instanceof ModalFormResponsePacket
+                    || (packet instanceof org.cloudburstmc.protocol.bedrock.packet.NetworkStackLatencyPacket ping && !ping.isFromServer())
                     || packet instanceof org.cloudburstmc.protocol.bedrock.packet.ItemStackRequestPacket
                     || packet instanceof org.cloudburstmc.protocol.bedrock.packet.ResourcePackClientResponsePacket
                     || packet instanceof org.cloudburstmc.protocol.bedrock.packet.ResourcePackChunkRequestPacket
