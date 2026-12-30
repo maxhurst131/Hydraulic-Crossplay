@@ -2,9 +2,9 @@
 
 The recovery source at [5820667](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/58206672c279d2fade127afc30ab54c298b22e51) produced byte-identical raw and repackaged Fabric and NeoForge JARs. Both public hashes match the files on the recovery branch. The [machine-readable record](cp46-gametest.json) includes the digests, protocol frame lengths, pack identities and test counts.
 
-## Progress
+## Completed checks
 
-Sixteen additional cold and warm pairs completed on the recovered binaries. Those 32 GameTest runs cover 160 scripted sessions and 59,402,803 assertions. The large mod sets and both Naturalist layouts passed. Only the two 2225 primary rotations remain. CP45 remains the tagged fallback. This checkpoint is untagged.
+All 18 pairs passed on the recovered binaries. The 36 GameTest runs cover 180 scripted sessions and 59,600,263 assertions. Every core protocol ran as the primary on each loader. The interrupted Fabric 2225 cached run was excluded. Before resuming, the operator checked the original cold report, play settings, mod digests, converted archives and pack offers. Both completed 2225 pairs passed the same checks as the other protocols. CP45 remains the tagged fallback.
 
 | Fixture | Loaders | Checks |
 |---|---|---|
@@ -18,7 +18,9 @@ The structural audit found no errors. The [historical advisory list](cp46.json) 
 
 ### Rejected attempts
 
-An early NeoForge compatibility recipe lost priority. A GameTest-only adjustment places the existing compatibility pack last and checks its resource origin. One Fabric discovery attempt timed out. An early NeoForge run returned a nonzero status during shutdown despite a PASS line. Those attempts do not count. Two warm runs were interrupted before producing XML. Their cold data, manifests and cached archives matched the retained copies before each new warm process ran. The original, failed and interrupted logs stay private.
+An early NeoForge compatibility recipe lost priority. A GameTest-only adjustment places the existing compatibility pack last and checks its resource origin. One Fabric discovery attempt timed out. An early NeoForge run returned a nonzero status during shutdown despite a PASS line. Those attempts do not count. Three warm runs were interrupted before producing XML. A later NeoForge cached run stopped before registry setup when Geyser’s metadata request timed out. Its successful retry kept the original authentication settings and matching cached archives. Their cold data, manifests and cached archives matched the retained copies before each new warm process ran. The original, failed and interrupted logs stay private.
+
+### Verification criteria
 
 For each pair the fresh server starts with no Hydraulic-generated packs. Its replay uses the same files and a new GameTest world. Every protocol must return the same six uncompressed frame lengths, preserve the pack list and digest records, reuse all Hydraulic archives and request zero chunks. Each run must pass its fixture, finish with a clean process exit and produce a successful one-test XML report. Each pair must pass the independent pack and wire audit. Versioned advisories remain separate from structural errors.
 
@@ -37,8 +39,8 @@ The cloud host rejects Unix-domain sockets. A private build-only copy of Archite
 From the checkout root, run the following commands.
 
 ~~~sh
-python3 -B integration/evidence/verify_cp46_gametest.py
 python3 -B integration/evidence/verify_cp46_gametest.py --complete
+python3 -B integration/evidence/verify_cp46_gate.py --artifacts /path/to/distribution
 ~~~
 
-The first command validates the included pairs. The second also requires every planned regression pair and will fail on an interim checkpoint. The recount validates internal consistency and historical input hashes. It cannot re-run a game or attest to private logs. Raw logs, generated packs, worlds, test installations and third-party mods stay outside this repository.
+The first command requires every planned pair. The second checks both loader JARs against the recorded hashes and validates all three evidence sets. The recount validates internal consistency and historical input hashes. It cannot re-run a game or attest to private logs. Raw logs, generated packs, worlds, test installations and third-party mods stay outside this repository.

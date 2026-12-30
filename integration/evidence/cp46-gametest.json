@@ -294,6 +294,94 @@
       "qa_sha256": "862a57dd843284158fb359d680320aec567ec8a20da1e911ece34cec84e979bd",
       "wire_audit_errors": 0
     },
+    "fabric-core-2225": {
+      "advisories": 0,
+      "advisory_messages": [],
+      "fixture": "core",
+      "frames": {
+        "2168": [
+          433221,
+          248256,
+          5000,
+          9039,
+          354,
+          60579
+        ],
+        "2169": [
+          433221,
+          248256,
+          5000,
+          9039,
+          354,
+          60579
+        ],
+        "2193": [
+          506081,
+          253452,
+          5000,
+          9039,
+          368,
+          62900
+        ],
+        "2225": [
+          506082,
+          253570,
+          5000,
+          9039,
+          368,
+          62900
+        ],
+        "2259": [
+          521706,
+          256733,
+          5000,
+          9039,
+          368,
+          63657
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "f8e5abf7fc3758001b5320c07ab1a8dae1d72e50549e4b056c6cbbe90a38ac50",
+        "avaritia": "6e34bf1e89eb33881a8980015109da3b2ae20db80f5d36129f436997a9020ef7",
+        "hydraulic": "2eea71dcf9fd11bc16b230601cdd3d6cc52fb980bd77bd400d4ad71022993b1b",
+        "waystones": "1ea3c26e1adf07451c6036cd0f904c4073f40cf65a612bc781d5827c2e283177"
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "margin_bytes": 9629257,
+      "mod_set": "core-fabric-2225",
+      "mods_manifest_sha256": "e1cf582b9f801a66c668df8bf3837772739568a671be85c4e0c384a542eeca64",
+      "packs": 4,
+      "phases": {
+        "record": {
+          "actions": {
+            "ordered_interaction_milestones": 9,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 38158,
+          "bytes_per_protocol": 2536560,
+          "chunks_per_protocol": 13,
+          "packs_reused": 0,
+          "processors": 2,
+          "server_log_sha256": "cecc260700f11bf13d46dd44919b6f894de1b6825763c086aa6c938a8d8cacbe"
+        },
+        "replay": {
+          "actions": {
+            "ordered_interaction_milestones": 9,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 37623,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 4,
+          "processors": 2,
+          "server_log_sha256": "a38d81681c9ff90fa67ce97e708cbba331768602b00e14d3853a0132441c69fc"
+        }
+      },
+      "primary": 2225,
+      "qa_sha256": "8ae5ce52b84c32c376e5574889f7af04baee5e24126a8fb82b9961590cc623d5",
+      "wire_audit_errors": 0
+    },
     "fabric-core-2259": {
       "advisories": 0,
       "advisory_messages": [],
@@ -1026,6 +1114,101 @@
       "qa_sha256": "ed82e883bf0f5a403cf86d8a7c3cd90b5370e115ea8707e0aa637700531dac46",
       "wire_audit_errors": 0
     },
+    "neoforge-core-2225": {
+      "advisories": 0,
+      "advisory_messages": [],
+      "fixture": "core",
+      "frames": {
+        "2168": [
+          1785358,
+          474995,
+          5000,
+          9039,
+          354,
+          67923
+        ],
+        "2169": [
+          1785358,
+          474995,
+          5000,
+          9039,
+          354,
+          67923
+        ],
+        "2193": [
+          1858217,
+          480191,
+          5000,
+          9039,
+          368,
+          70220
+        ],
+        "2225": [
+          1858218,
+          480309,
+          5000,
+          9039,
+          368,
+          70220
+        ],
+        "2259": [
+          1873842,
+          483472,
+          5000,
+          9039,
+          368,
+          70965
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "74c21f7cd3f3608bb9021f491f1458c815d56964d55c4ad9f6bd13a212df01d1",
+        "ae2": "8d0bbbf7440c28bf72a911fa1dfda04d6a38c26319354f273702ba02566da005",
+        "avaritia": "5c7f1ad79180d306e131419b5102f94f1a0fec23ceddaf131ce4ec341708f9aa",
+        "balm": "22d8ebeea01571c7a62fe056c9cd3616c73e885aed267719268ee1ed92190b74",
+        "guideme": "18d71576c1673d88ed5c76fe4fd780e98d9678b15b92c4b845c7ce3077792a94",
+        "hydraulic": "143621cd9ced69ff1e61910612651300fae1d4b6bcb5e03f0ce237664bc1ac9d",
+        "hydraulic_qa": "3e325105dbfb0eabc9599d6a9fa8f1008f8f3d47ceb187b123b750c1221b9da2",
+        "kuma_api": "fee9f961ed71243ea39c1912edbc13aa3291139913ded63761a8b0e133daac62",
+        "shogi": "77931a3187f1be7c06c9258f8f5f442f1c8c20feef86ce590e3a4bb1dc24bbd3",
+        "shogi_api": "925e3470e5176098029f760170728e4b9e0d26449b057d77278127da54cd8cb4",
+        "waystones": "3d4d2aecd61ddbc281804c8cc6a3a52e5cff6c6057e690e37ed5ed4c79358693"
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "margin_bytes": 8043074,
+      "mod_set": "core-neoforge-2225",
+      "mods_manifest_sha256": "66588267da6b1a82cd47c4b1c9c73368efc8d8584abf743918e2131fa10c88f6",
+      "packs": 11,
+      "phases": {
+        "record": {
+          "actions": {
+            "ordered_interaction_milestones": 13,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 61392,
+          "bytes_per_protocol": 4086234,
+          "chunks_per_protocol": 25,
+          "packs_reused": 0,
+          "processors": 2,
+          "server_log_sha256": "4de42b40a95f5445cb25d136dd2abfbea35a45114e5beb63cf7586a1825931ef"
+        },
+        "replay": {
+          "actions": {
+            "ordered_interaction_milestones": 13,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 60287,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 11,
+          "processors": 2,
+          "server_log_sha256": "8b58ba08ed333a50e976178ba8d65d9de18ed47bb6f130928262bbe8836c9aa8"
+        }
+      },
+      "primary": 2225,
+      "qa_sha256": "9e6a33ee81805e2a75400cb1ab57ca63dcdec2d297473a88d204f59aa6969dfb",
+      "wire_audit_errors": 0
+    },
     "neoforge-core-2259": {
       "advisories": 0,
       "advisory_messages": [],
@@ -1677,10 +1860,10 @@
   "schema": 1,
   "source_commit": "58206672c279d2fade127afc30ab54c298b22e51",
   "summary": {
-    "assertions": 59402803,
+    "assertions": 59600263,
     "audit_errors": 0,
-    "boots": 32,
-    "sessions": 160,
+    "boots": 36,
+    "sessions": 180,
     "smallest_margin_bytes": 690119
   },
   "test_type": "isolated GameTest, scripted in-process post-authentication sessions",

@@ -1,6 +1,8 @@
 # Hydraulic Crossplay CP46 · candidate
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
+> **Verified CP46 recovery candidate.** Both loader files match the independent rebuild. All 18 fresh cold and warm pairs passed. Keep [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) as the tagged fallback. Retail sign-in, rendering and input remain unverified.
+
+The [fresh inventory and pack checks](integration/evidence/GAMETEST.md) cover 36 in-process GameTest runs, 180 scripted sessions and 59,600,263 assertions. All 18 cold and warm pairs passed on the original loader files. Each of five protocols ran as primary on both loaders. The pack audit found zero errors and reproduced the earlier texture and sound advisories.
 
 ## One-CPU comparison complete
 

@@ -1,6 +1,6 @@
 # CP46 developer handoff · candidate
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
+> **Verified CP46 recovery candidate.** Both loader files match the independent rebuild. All 18 fresh cold and warm pairs passed. Keep [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) as the tagged fallback. Retail sign-in, rendering and input remain unverified.
 
 ## One-CPU comparison complete
 
@@ -12,19 +12,21 @@ The nearest six-frame batch came within 690,119 bytes of the 10 MiB limit. The l
 
 ## Recovered build and interactions
 
-The [fresh GameTest record](integration/evidence/GAMETEST.md) covers an offline rebuild from the reconciled source archive and additional in-process checks on the two original JARs. Keep this evidence separate from the earlier dedicated-server results. Run `python3 -B integration/evidence/verify_cp46_gametest.py --complete` before tagging.
+The [fresh GameTest record](integration/evidence/GAMETEST.md) covers an offline rebuild from the reconciled source archive and additional in-process checks on the two original JARs. Keep this evidence separate from the earlier dedicated-server results. Recount all three records and both delivered JARs with `python3 -B integration/evidence/verify_cp46_gate.py --artifacts /path/to/distribution`.
+
+The [fresh inventory and pack checks](integration/evidence/GAMETEST.md) cover 36 in-process GameTest runs, 180 scripted sessions and 59,600,263 assertions. All 18 cold and warm pairs passed on the original loader files. Each of five protocols ran as primary on both loaders. The pack audit found zero errors and reproduced the earlier texture and sound advisories.
 
 ## Where to resume
 
 * Start with the 26.3 candidate branch `recovery/cp46-candidate`. Keep `cp45` available. This backup has no CP46 release tag. `PROVENANCE.json` beside the distribution identifies the exact Git commit and files.
 * Check `integration/evidence/cp46.json` and `results.md` in that directory. `primary-evidence.json` is the earlier 28-boot record. The 32-boot record adds separate smithing and older Naturalist controls. It does not count the same 28 boots twice.
 * Keep both the original serial measurements and every paired comparison. Run the independent recount above alongside `python3 -B integration/evidence/verify_cp46.py --artifacts /path/to/distribution`.
-* Finish the fresh inventory checks before a tag. Preserve real server debits, menu reopening, reconnect and late packet rejection. Keep the new native engine on a separate candidate. Java 26.4 and Geyser b1359 need their own branch and compatible mods.
+* Preserve real server debits, menu reopening, reconnect and late packet rejection. Keep the new native engine on a separate candidate. Java 26.4 and Geyser b1359 need their own branch and compatible mods.
 * Source recovery starts with commit `b93094641d8d0e450acb0159cdf25f3cd6271899`. The newer [measurement archive](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/93d0db5db2fc616c092014a75202b5d97ff1bfd1/paired-lab) changed the runner, its tests, evidence and documentation. The [final raw observations](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/74def13ede5ebaf525e5fcee856c2c1ac5e14345/startup-study) supply the full 80-boot record.
 
-Use branch `recovery/cp46-candidate` or `Hydraulic-46-candidate-source.zip`. The parent is [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/42959074547e7cbe24541ce68025afd2eb549a25) on the independent distribution history rooted at CP36. Original GeyserMC base `1ebc51063c67067803ce0e876bcd1db4bcb98a6b`. The [merge ledger](UPSTREAM.md) covers all 32 upstream changes through `e4a518ffa800633d05476225f33e371ce675c8a4`. This is a selective 26.3 backport.
+Use branch `recovery/cp46-candidate` or `Hydraulic-46-candidate-source.zip`. The previous tagged source is [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/42959074547e7cbe24541ce68025afd2eb549a25) on the independent distribution history rooted at CP36. Original GeyserMC base `1ebc51063c67067803ce0e876bcd1db4bcb98a6b`. The [merge ledger](UPSTREAM.md) covers all 32 upstream changes through `e4a518ffa800633d05476225f33e371ce675c8a4`. This is a selective 26.3 backport.
 
-The candidate `PROVENANCE.json` records the source and loader hashes. `CHECKPOINT.json` in the source covers the inputs and both output JARs. The source and ZIP contain the same files. The final inventory rerun is pending. Installed launchers, game files, mods, runtime data, accounts and caches stay outside the distribution.
+The candidate `PROVENANCE.json` records the source and loader hashes. `CHECKPOINT.json` in the source covers the inputs and both output JARs. The source and ZIP contain the same files. The final inventory rotation passed. The checksum reader accepts the candidate filenames and rejects ambiguous manifests. Installed launchers, game files, mods, runtime data, accounts and caches stay outside the distribution.
 
 | Distribution | SHA-256 |
 | --- | --- |

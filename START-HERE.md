@@ -1,6 +1,6 @@
 # Installing CP46 · candidate
 
-> **Unreleased CP46 candidate.** [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) is the verified fallback. The one-CPU comparison is complete. A fresh inventory check is pending. The test record covers headless sessions only. No retail client has been tested here.
+> **Verified CP46 recovery candidate.** Both loader files match the independent rebuild. All 18 fresh cold and warm pairs passed. Keep [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) as the tagged fallback. Retail sign-in, rendering and input remain unverified.
 
 This experimental server build targets Minecraft Java 26.3 with Java 25 and Geyser 2.12.2 build 1333. Review the [release notes](RELEASE-NOTES.md) first.
 
@@ -8,6 +8,15 @@ This experimental server build targets Minecraft Java 26.3 with Java 25 and Geys
 2. Choose Fabric Loader 0.20.1 and Fabric API 0.169.0+26.3, or NeoForge 26.3.0.119. Install the matching Geyser mod and exactly one public Hydraulic JAR in `mods`.
 3. Check downloads against `SHA256SUMS.txt`. Use `Hydraulic-46-candidate-fabric.jar` for Fabric or `Hydraulic-46-candidate-neoforge.jar` for NeoForge.
 4. Use the same loader for each additional mod. The [dependency manifest](tools/dependencies.json) lists the optional test set including its digests. Keep the QA fixture off play servers.
+
+## Verify the installed pair
+
+Use the trusted checksum manifest beside both candidate JARs. Replace `fabric` with `neoforge` for the other loader. These commands read local files without starting a server.
+
+~~~sh
+python3 -B tools/check_stack.py --loader fabric --mods /path/to/mods --checksums /path/to/distribution/SHA256SUMS.txt
+python3 -B integration/evidence/verify_cp46_gate.py --artifacts /path/to/distribution
+~~~
 
 ## Optional staging with Python 3.10 or newer
 

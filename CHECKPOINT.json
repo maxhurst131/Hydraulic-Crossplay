@@ -113,16 +113,16 @@
     "functional_boots": 32,
     "functional_primary_sessions": 160,
     "gametest": {
-      "complete": false,
+      "complete": true,
       "gate": "integration/evidence/verify_cp46_gate.py",
       "record": "integration/evidence/cp46-gametest.json",
       "scope": "private in-process GameTest, scripted post-authentication sessions",
-      "sha256": "4b10cee74a2acdd5fdab0be6e9564f4fefa835569246a55543c00dc7ee3b44b9",
+      "sha256": "4e0f668ab8075ec0863028a38af5ca7357bb5b0f7f2e28ee9dd33f0c8f2bf0de",
       "summary": {
-        "assertions": 59402803,
+        "assertions": 59600263,
         "audit_errors": 0,
-        "boots": 32,
-        "sessions": 160,
+        "boots": 36,
+        "sessions": 180,
         "smallest_margin_bytes": 690119
       },
       "verifier": "integration/evidence/verify_cp46_gametest.py"
