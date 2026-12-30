@@ -4,6 +4,8 @@ This 26.3 recovery branch contains the optional [native menu host and private st
 
 The [full oak matrix](native-ui/evidence/oak-1352.json) on Geyser b1352 covered a cold and a cached join on 2168, 2169, 2193, 2225 and 2259. All 17 recipes passed in each session. See the [test scope and open issues](native-ui/README.md#five-protocols-on-geyser-build-1352) before using this experimental code.
 
+Read [runtime selection](native-ui/README.md#runtime-selection-for-263) for the b1333 and b1352 checks and [the upstream ledger](UPSTREAM.md#cp47-smithing-delivery) for the exact smithing adaptation.
+
 The [original source tree](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/497657ca119258783e73a5896a5ae85c7d8854f4) is preserved independently. Supply the original M6 archive privately. No M6 binaries, game files, generated packs or raw logs are distributed here. The Fabric build includes the metadata reader fix. The native Tinkers adapter is NeoForge-only.
 
 The inherited CP46 documents, measurements and `CHECKPOINT.json` below belong to the [CP46 recovery line](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/recovery/cp46-candidate). Use [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) as the tagged fallback.

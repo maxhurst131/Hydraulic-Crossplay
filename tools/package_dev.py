@@ -12,7 +12,7 @@ ROOT = Path(__file__).resolve().parents[1]
 KIT = 'Hydraulic-Crossplay-4-dev'
 FILES = ['LICENSE', 'START-HERE.md', 'MENU-PROFILES.md', 'DEVELOPMENT.md', 'VERIFICATION.md',
          'examples/entity-models/graveyard.json', 'integration/README.md',
-         'tools/stage.py', 'tools/dependencies.json', 'tools/avaritia_ae2_recipe.py',
+         'tools/stage.py', 'tools/geyser_runtime.py', 'tools/geyser-item-tags.json', 'tools/dependencies.json', 'tools/avaritia_ae2_recipe.py',
          'tools/audit_packs.py', 'tools/vanilla-terrain.json', 'tools/sound_index.py', 'tools/compare_block_shapes.py',
          'tools/test_compare_block_shapes.py']
 

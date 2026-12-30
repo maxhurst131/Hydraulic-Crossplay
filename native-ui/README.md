@@ -12,6 +12,26 @@ The [first full recipe matrix](evidence/oak-1352.json) ran Neo Tinkers v42 on Ne
 
 These are scripted, in-process interactions after authentication. The test does not establish retail rendering, input, online login or device performance. A neutral base sprite is used for supported material parts. It does not reproduce client-side material tinting. This intermediate build also read unrelated NeoForge definitions and logged 30 extra reader warnings. The Fabric core test stopped when its old duplicate-discovery expectation met [Geyser’s upstream duplicate suppression](https://github.com/GeyserMC/Geyser/commit/644584749). Treat this as a recovery checkpoint.
 
+## Runtime selection for 26.3
+
+Use a clean server directory and choose one of the two exact [Geyser builds](../tools/geyser-item-tags.json) per installation. The default remains 1333. The last 2.12.2 build is 1352. Both Fabric and NeoForge loader files contain the same 26.30 item-tag table with 76 groups and 1,140 entries. Both hashes, the commit ID and the tag contents must match. Java 26.4 build 1359 is available only for offline table inspection.
+
+The ordinary staging tool targets the existing adapters. It leaves the original engine and Tinkers out of the server. This example stages a private Fabric fixture from the source checkout. Use a fresh directory for each build.
+
+~~~sh
+python3 -B tools/stage.py --loader fabric --geyser-build 1352 \
+  --mods cc-tweaked advancednetherite --hydraulic "$CP47_FABRIC" --output ./fabric-stage
+(cd fabric-stage && sha256sum -c SHA256SUMS)
+python3 -B tools/check_stack.py --loader fabric --geyser-build 1352 \
+  --mods ./fabric-stage/mods --hydraulic "$CP47_FABRIC"
+python3 -B tools/check_item_tags.py --game 26.3 --loader fabric --geyser-build 1352 \
+  ./fabric-stage/mods/Geyser-fabric-1352.jar
+~~~
+
+For offline staging, supply the original dependencies under the names in the [dependency file](../tools/dependencies.json) with `--cache "$CACHE" --offline`. For build 1352, use `Geyser-fabric-1352.jar` or `Geyser-neoforge-1352.jar` in that cache. The optional native kit below uses a separate cache convention and verifies the same NeoForge Geyser hashes.
+
+The [smithing discovery check](evidence/smithing-discovery.json) uses a real pickaxe recipe delivered separately from the mixed book. Both cold Fabric runs produced the correct initial discovery and suppressed the repeated requests on five protocols. This fixes the earlier test expectation. It also brings repeated-ID suppression to the b1333 delivery hook. The model reader now selects only three base models from NeoForge.
+
 ## Prepare a private test kit
 
 Use a disposable installation of Minecraft Java 26.3, JDK 25 and NeoForge 26.3.0.119. Use only files you have permission to use. The original M6 archive is a separate user-supplied dependency. Keep the archive, its contents and the completed kit private.

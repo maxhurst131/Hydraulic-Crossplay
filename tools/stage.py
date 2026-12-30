@@ -14,6 +14,7 @@ from zipfile import ZipFile
 
 sys.dont_write_bytecode = True
 from avaritia_ae2_recipe import RECIPES, convert
+from geyser_runtime import BUILDS, DEFAULT, bridge_entry
 
 ROOT = Path(__file__).resolve().parent.parent
 LOCK = Path(__file__).resolve().with_name("dependencies.json")
@@ -56,11 +57,13 @@ def fetch(entry, target, cache, offline):
     return output
 
 
-def select_entries(loader, mods):
+def select_entries(loader, mods, geyser_build=DEFAULT):
     """Resolve only pinned groups. Alternate releases never enter the default fixture."""
     lock = json.loads(LOCK.read_text(encoding="utf8"))
     entries = lock[loader] + lock.get("versions", {}).get(loader, [])
     selected = set(mods)
+    bridge = bridge_entry(loader, geyser_build, entries)
+    entries = [bridge if r["name"].lower() == f"geyser-{loader}.jar" else r for r in entries]
     missing = selected - {entry["group"] for entry in entries if entry["group"] != "core"}
     if missing:
         raise ValueError(f"No tested 26.3 release in this kit for {loader} · {', '.join(sorted(missing))}")
@@ -73,7 +76,7 @@ def stage(args):
     target = args.output.absolute()
     if target.exists() or target.is_symlink():
         raise ValueError(f"Choose a new output folder. Already exists · {target}")
-    entries = select_entries(args.loader, args.mods)
+    entries = select_entries(args.loader, args.mods, args.geyser_build)
     if args.offline and not args.cache:
         raise ValueError("Provide --cache with --offline.")
     if args.cache and not args.cache.is_dir():
@@ -118,6 +121,7 @@ def stage(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--loader", choices=("fabric", "neoforge"), required=True)
+    parser.add_argument("--geyser-build", type=int, choices=BUILDS, default=DEFAULT)
     parser.add_argument("--mods", nargs="+", choices=MODS, default=list(MODS[:2]))
     parser.add_argument("--output", type=Path, required=True, help="A new staging directory")
     parser.add_argument("--cache", type=Path, help="Read original dependency JARs from this directory first")

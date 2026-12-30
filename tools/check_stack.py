@@ -10,10 +10,11 @@ from pathlib import Path
 import re
 from zipfile import BadZipFile, ZipFile
 
+from geyser_runtime import BUILDS, DEFAULT, bridge_entry
+
 META = {"fabric": "fabric.mod.json", "neoforge": "META-INF/neoforge.mods.toml"}
 GEYSER = "org/geysermc/geyser/GeyserImpl.class"
 HYDRAULIC = "org/geysermc/hydraulic/HydraulicImpl.class"
-PIN = "2.12.2-b1333"
 
 
 def sha256(path):
@@ -24,13 +25,9 @@ def sha256(path):
     return h.hexdigest()
 
 
-def geyser_hash(loader):
+def geyser_hash(loader, build=DEFAULT):
     records = json.loads(Path(__file__).with_name("dependencies.json").read_text(encoding="utf8"))[loader]
-    pins = [r for r in records if r["name"].lower() == f"geyser-{loader}.jar"]
-    if (len(pins) != 1 or pins[0]["algorithm"] != "SHA256"
-            or not pins[0]["url"].endswith(f"/versions/2.12.2/builds/1333/downloads/{loader}")):
-        raise ValueError(f"Missing exact {loader} pin for Geyser {PIN}")
-    return pins[0]["digest"]
+    return bridge_entry(loader, build, records)["digest"]
 
 
 def hydraulic_hash(loader, manifest):
@@ -42,10 +39,10 @@ def hydraulic_hash(loader, manifest):
     return values[0]
 
 
-def verify(mods, loader, expected_hydraulic):
+def verify(mods, loader, expected_hydraulic, build=DEFAULT):
     if not mods.is_dir():
         raise ValueError("Supply the mods directory, not the server root")
-    expected = {"Geyser": geyser_hash(loader), "Hydraulic": expected_hydraulic}
+    expected = {"Geyser": geyser_hash(loader, build), "Hydraulic": expected_hydraulic}
     found = {name: [] for name in expected}
     for path in sorted(mods.iterdir()):
         if path.suffix.lower() != ".jar" or not path.is_file():
@@ -67,7 +64,7 @@ def verify(mods, loader, expected_hydraulic):
             raise ValueError(f"{path.name} is not a {loader} build")
         actual = sha256(path)
         if actual != expected[name]:
-            target = f"Geyser {PIN}" if name == "Geyser" else "the requested Hydraulic build"
+            target = f"Geyser 2.12.2-b{build}" if name == "Geyser" else "the requested Hydraulic build"
             raise ValueError(f"{path.name} does not match {target} for {loader}. "
                              f"Expected SHA-256 {expected[name]}, got {actual}")
         result.append((name, path.name, actual))
@@ -80,18 +77,19 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--loader", required=True, choices=META)
     parser.add_argument("--mods", required=True, type=Path)
+    parser.add_argument("--geyser-build", type=int, choices=BUILDS, default=DEFAULT)
     trusted = parser.add_mutually_exclusive_group(required=True)
     trusted.add_argument("--checksums", type=Path, help="Trusted private release SHA256SUMS.txt")
     trusted.add_argument("--hydraulic", type=Path, help="Known-good local build for development")
     args = parser.parse_args()
     try:
         digest = hydraulic_hash(args.loader, args.checksums) if args.checksums else sha256(args.hydraulic)
-        jars = verify(args.mods, args.loader, digest)
+        jars = verify(args.mods, args.loader, digest, args.geyser_build)
     except (OSError, KeyError, ValueError) as exc:
         parser.exit(1, f"Preflight failed. {exc}\n")
     for name, filename, value in jars:
         print(f"{value}  {filename}")
-    print(f"Verified Geyser {PIN} and one matching Hydraulic {args.loader} build.")
+    print(f"Verified Geyser 2.12.2-b{args.geyser_build} and one matching Hydraulic {args.loader} build.")
 
 
 if __name__ == "__main__":

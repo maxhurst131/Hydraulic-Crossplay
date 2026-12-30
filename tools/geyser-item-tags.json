@@ -1,6 +1,16 @@
 {
   "26.3": {
     "build": "2.12.2-b1333",
+    "alternate_builds": {
+      "1352": {
+        "build": "2.12.2-b1352",
+        "commit": "9cab1846fea7f33236b5fc5a64bbf992c1f9fc6f",
+        "sha256": {
+          "fabric": "dca844d6b952c87908e8ec4bae87d85598cf17e831027a4fa3339f68ac1516de",
+          "neoforge": "1f9b9b4ee01930368af26642bcfbd74b218dec84a5362d04c8692a9071e968dd"
+        }
+      }
+    },
     "commit": "52e8a8ae5e476e8bd41b16c7b961c8e005c774ea",
     "sha256": {
       "fabric": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
