@@ -3,6 +3,9 @@ package qa;
 import io.hydraulicui.neoforge.NativeChestMenu;
 import io.netty.buffer.Unpooled;
 import java.util.ArrayDeque;
+import net.minecraft.network.protocol.game.ServerboundContainerClosePacket;
+import org.cloudburstmc.protocol.bedrock.packet.ContainerClosePacket;
+import org.geysermc.geyser.translator.protocol.bedrock.BedrockContainerCloseTranslator;
 import java.util.List;
 import org.cloudburstmc.protocol.bedrock.packet.NetworkStackLatencyPacket;
 import org.geysermc.geyser.translator.protocol.bedrock.BedrockNetworkStackLatencyTranslator;
@@ -46,6 +49,7 @@ final class NativeChestPeer {
     private int opens, initial, corrections;
     private int inventoryUpdates, containerOpens;
     private ServerboundContainerClickPacket last;
+    private org.cloudburstmc.protocol.bedrock.data.inventory.ContainerType windowType;
 
     NativeChestPeer() throws Exception {
         var packets = observe(() -> BedrockUse.useOn(WORK));
@@ -113,6 +117,7 @@ final class NativeChestPeer {
             } else if (packet instanceof ContainerOpenPacket open) {
                 var decoded = session.wire(open);
                 check(decoded.getId() == view().getBedrockId(), "Native open window number");
+                windowType = decoded.getType();
                 containerOpens++;
             } else if (packet instanceof InventoryContentPacket data) {
                 var decoded = session.wire(data);
@@ -148,6 +153,43 @@ final class NativeChestPeer {
 
     void take(int from, int to, int count) throws Exception {
         request(new TakeAction(count, slot(LEVEL_ENTITY, from), slot(INVENTORY, to)));
+    }
+
+    ServerboundContainerClickPacket lastClick() {
+        return last;
+    }
+
+    void sync() throws Exception {
+        relay(observe(menu::broadcastChanges));
+    }
+
+    void lift(int source, int amount) throws Exception {
+        request(new TakeAction(amount, slot(LEVEL_ENTITY, source), slot(CURSOR, 0)));
+    }
+
+    void close() throws Exception {
+        int id = view().getBedrockId();
+        check(session.closes.isEmpty() && menu == player.containerMenu, "Single active native container");
+        var packet = new ContainerClosePacket();
+        packet.setId((byte) id);
+        packet.setType(windowType);
+        packet.setServerInitiated(false);
+        session.drain();
+        new BedrockContainerCloseTranslator().translate(session, session.wire(packet));
+        check(session.getInventoryHolder() == null && session.closes.size() == 1, "Geyser closed the right window");
+        check(session.drain().stream().anyMatch(p -> p instanceof ContainerClosePacket ack && ack.getId() == id),
+                "Translated close confirmation");
+        var buf = new RegistryFriendlyByteBuf(Unpooled.buffer(), level.registryAccess());
+        try {
+            session.closes.removeFirst().serialize(buf);
+            var java = ServerboundContainerClosePacket.STREAM_CODEC.decode(buf);
+            check(java.getContainerId() == menu.containerId && !buf.isReadable(), "Java close round trip");
+            player.connection.handleContainerClose(java);
+            check(player.containerMenu == player.inventoryMenu && session.getPlayerInventory().getCursor().isEmpty(),
+                    "The server closed the menu and Geyser released the cursor");
+        } finally {
+            buf.release();
+        }
     }
 
     void repeat() throws Exception {

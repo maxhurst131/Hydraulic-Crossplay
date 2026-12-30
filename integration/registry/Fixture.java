@@ -26,6 +26,8 @@ public final class Fixture extends TestHost {
     private static int nextCodec;
     private static int resumeAt;
     private static ComputerChecks computer;
+    interface NativeScenario { boolean tick() throws Exception; }
+    private static NativeScenario nativeScenario;
 
     private static boolean trackWorld() {
         return Boolean.getBoolean("hydraulic.integration.entities") || Boolean.getBoolean("hydraulic.integration.computers");
@@ -49,7 +51,11 @@ public final class Fixture extends TestHost {
                     && Files.isRegularFile(Path.of(".hydraulic-qa-world"))
                     && server.getPlayerCount() == 0, "Requires a disposable empty loopback test server");
             boolean matrix = Boolean.getBoolean("hydraulic.integration.matrix");
-            if (computer == null) begin(server, matrix);
+            if (computer == null && nativeScenario == null) begin(server, matrix);
+            if (nativeScenario != null) {
+                if (!nativeScenario.tick()) return;
+                nativeScenario = null;
+            }
             if (computer != null) {
                 if (!computer.tick()) return;
                 computer = null;
@@ -71,7 +77,8 @@ public final class Fixture extends TestHost {
             failure.printStackTrace();
         } finally {
             if (finished && forced) server.overworld().setChunkForced(HOME.getX() >> 4, HOME.getZ() >> 4, false);
-            if (finished || computer == null) {
+            if (finished || (computer == null && nativeScenario == null)) {
+                nativeScenario = null;
                 if (player != null && player.containerMenu != player.inventoryMenu) player.closeContainer();
                 if (computer != null) computer.cleanup();
                 computer = null;
@@ -127,13 +134,8 @@ public final class Fixture extends TestHost {
             if (Boolean.getBoolean("hydraulic.integration.nativeUi")) {
                 check(interactive && targets.contains("tconstruct"), "requires an interactive Tinkers test");
                 // This optional fixture is absent from both normal loader QA jars.
-                try {
-                    Class.forName("qa.PartBuilderChecks").getDeclaredMethod("run").invoke(null);
-                } catch (java.lang.reflect.InvocationTargetException error) {
-                    if (error.getCause() instanceof Error cause) throw cause;
-                    if (error.getCause() instanceof Exception cause) throw cause;
-                    throw error;
-                }
+                nativeScenario = Class.forName("qa.PartBuilderChecks").asSubclass(NativeScenario.class)
+                        .getDeclaredConstructor().newInstance();
             } else if (interactive) RegistryMenus.verify(targets);
             if (Boolean.getBoolean("hydraulic.integration.smithing")) {
                 check(interactive && targets.contains("advancednetherite"), "smithing requires interactive Advanced Netherite");

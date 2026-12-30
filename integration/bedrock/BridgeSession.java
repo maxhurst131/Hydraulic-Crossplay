@@ -68,9 +68,14 @@ final class BridgeSession extends GeyserSession {
 
     final List<org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundUseItemPacket> useAir = new ArrayList<>();
 
+    final List<org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.inventory.ServerboundContainerClosePacket> closes = new ArrayList<>();
+
     @Override public void sendDownstreamGamePacket(org.geysermc.mcprotocollib.network.packet.Packet packet) {
         if (packet instanceof org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.inventory.ServerboundContainerClickPacket click) {
             clicks.add(click);
+        } else if (packet instanceof org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.inventory.ServerboundContainerClosePacket close
+                && Boolean.getBoolean("hydraulic.integration.nativeUi")) {
+            closes.add(close);
         } else if (packet instanceof org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundUseItemOnPacket use) {
             useOn.add(use);
         } else if (packet instanceof org.geysermc.mcprotocollib.protocol.packet.ingame.serverbound.player.ServerboundUseItemPacket use) {
@@ -306,6 +311,7 @@ final class BridgeSession extends GeyserSession {
             int id = codec.getPacketDefinition(packet.getClass()).getId();
             // Client-bound messages are read by the client codec, responses by Geyser.
             boolean fromClient = packet instanceof ModalFormResponsePacket
+                    || (packet instanceof org.cloudburstmc.protocol.bedrock.packet.ContainerClosePacket close && !close.isServerInitiated())
                     || (packet instanceof org.cloudburstmc.protocol.bedrock.packet.NetworkStackLatencyPacket ping && !ping.isFromServer())
                     || packet instanceof org.cloudburstmc.protocol.bedrock.packet.ItemStackRequestPacket
                     || packet instanceof org.cloudburstmc.protocol.bedrock.packet.ResourcePackClientResponsePacket

@@ -1,0 +1,39 @@
+{
+  "assertions": 572837,
+  "checkpoint": 47,
+  "clean_exit": true,
+  "cold": true,
+  "limits": {
+    "arrow_shaft_icon": "generic inventory marker",
+    "missing_neoforge_parent_models": 149
+  },
+  "log_sha256": "030f9ecf6bd22327efa5b5178427ea667188f8e060de27dec5c011e7df62853b",
+  "pins": {
+    "Geyser-neoforge.jar": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+    "NeoMantle-26.3-1.21.0-v29.jar": "abad60b7cfb7935b51885567929d4f70b73c16de6df1fedd401f8068f6d2945a",
+    "NeoTinkers-26.3-v42.jar": "f6cb816309f93777eefa8901c4cf7512be73e57b3eb9fa15734e542922758386",
+    "hydraulic-native-host.jar": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+    "hydraulic-neoforge.jar": "2babe993722ca16f6976225f29eeca1c3d115751fae2224b1dd84012716de534",
+    "hydraulic-qa.jar": "60430b56eab1d1d1b67e7a217912f3c73e5e52a8422d54671ce2fbec2cff7a84",
+    "hydraulic-ui-neoforge.jar": "79dc864cb684b0d8aea75331b06e413dbddf1906d67323a6436145f2e93ba81a",
+    "hydraulic-ui-partbuilder.jar": "b34c5e102c8102d28f82293b9593816453866a67ae89a4fcd29896efdc708ab4"
+  },
+  "prior_source": "497657ca119258783e73a5896a5ae85c7d8854f4",
+  "protocol": 2259,
+  "retail_bedrock": false,
+  "runtime": "NeoForge 26.3.0.119 with Geyser 2.12.2 b1333 and original M6",
+  "scope": "Isolated in-process GameTest. Scripted session replacement on the same Java player.",
+  "selected_evidence": [
+    "[HYDRAULIC-TEST] Pack transfer · 2259 · 7 Hydraulic · 9 total · 45 chunks · 10099291 bytes · SHA-256 and stack verified",
+    "[HYDRAULIC-TEST] Part Builder open · 2259 · real block, native 27 slots, no forms",
+    "[HYDRAULIC-TEST] Part Builder craft · 2259 · tconstruct:arrow_shaft · Java item, exact components, costs and delivery checked",
+    "[HYDRAULIC-TEST] Part Builder lifecycle · 2259 · native close, reopen, late click and close, replacement session, cursor returned once",
+    "[HYDRAULIC-TEST] Part Builder full · 2259 · preview preserved, no debit or delivery",
+    "[HYDRAULIC-TEST] Part Builder controls · 2259 · Java menu, unknown source and vanilla crafting",
+    "[HYDRAULIC-TEST] Real Bedrock codec · 666 inventory slots · 0 forms via Geyser FormCache",
+    "[HYDRAULIC-TEST] PASS · 572837 assertions"
+  ],
+  "stage": "First native lifecycle regression",
+  "xml_pass": true,
+  "xml_sha256": "dbdf810bfccc5e958c70edd63f92056346bb4b968c4b81431f949959c2008b0b"
+}
