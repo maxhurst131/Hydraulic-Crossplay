@@ -4,9 +4,20 @@ Hydraulic reads Java mod registries and assets on a Minecraft server, generates 
 
 **[CP45 · verified headless prerelease](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45)** · [Fabric JAR](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/ce835beb34491b3a94dcb367df1f7fbe6db41e26/cp45/Hydraulic-45-fabric.jar) · [NeoForge JAR](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/ce835beb34491b3a94dcb367df1f7fbe6db41e26/cp45/Hydraulic-45-neoforge.jar) · [Source ZIP](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/ce835beb34491b3a94dcb367df1f7fbe6db41e26/cp45/Hydraulic-45-source.zip) · [SHA-256](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/ce835beb34491b3a94dcb367df1f7fbe6db41e26/cp45/SHA256SUMS.txt)
 
-Use the [cp45 tag](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/cp45) for the matching code. The default branch still carries historical CP36 sources. [CP46](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/3ae5ec565cf2c0bd8ea616b3d11f4c5e0e712715) is a separate, unreleased 26.3 candidate undergoing startup comparisons. Check the [roadmap](ROADMAP.md) before choosing a development branch.
+**Choose a checkpoint.** The default branch retains historical CP36 source. Use the commit and matching files in one row. The candidates below are separate from the [CP45 prerelease](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45).
 
-## Try it on a disposable server
+| Checkpoint | Server files | Source and verification |
+| --- | --- | --- |
+| **CP46** · verified recovery candidate | [Fabric](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/87cf8c570608f3ce30ac5295615f408d27116240/verified-checks/Hydraulic-46-candidate-fabric.jar) · [NeoForge](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/87cf8c570608f3ce30ac5295615f408d27116240/verified-checks/Hydraulic-46-candidate-neoforge.jar) | [ZIP](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/87cf8c570608f3ce30ac5295615f408d27116240/verified-checks/Hydraulic-46-candidate-source.zip) · [SHA-256](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/87cf8c570608f3ce30ac5295615f408d27116240/verified-checks/SHA256SUMS.txt) · [setup](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/b30da8e743a494e8310638e1176c6bab989234d1/START-HERE.md) · [evidence](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/b30da8e743a494e8310638e1176c6bab989234d1/integration/evidence/GAMETEST.md) |
+| **CP47 build 03** · native Part Builder experiment | [Fabric](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/1d2dcf462f8eb1c999d70ebef1d235120568a415/cp47/Hydraulic-47-candidate-fabric.jar) · [NeoForge](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/1d2dcf462f8eb1c999d70ebef1d235120568a415/cp47/Hydraulic-47-candidate-neoforge.jar) | [ZIP](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/1d2dcf462f8eb1c999d70ebef1d235120568a415/cp47/Hydraulic-47-candidate-source.zip) · [SHA-256](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/1d2dcf462f8eb1c999d70ebef1d235120568a415/cp47/SHA256SUMS.txt) · [native kit](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/722df9c48e21fc15d37b7553387acb157dc6bdfe/native-ui/README.md) · [evidence](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/722df9c48e21fc15d37b7553387acb157dc6bdfe/native-ui/evidence/candidate.json) |
+
+[CP46](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/b30da8e743a494e8310638e1176c6bab989234d1) passed 18 fresh cold and warm pairs with 180 scripted sessions on its original Fabric and NeoForge files. Keep [the 80 paired startup trials](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/b30da8e743a494e8310638e1176c6bab989234d1/integration/evidence/STARTUP-STUDY.md) separate from these functional checks. The smallest packet margin was 690,119 bytes. Startup varied by host.
+
+[CP47](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/722df9c48e21fc15d37b7553387acb157dc6bdfe) supports the optional NeoForge Part Builder with the original private M6 package and a separately built host. The two loader downloads alone do not install it. [All 17 oak recipes](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/722df9c48e21fc15d37b7553387acb157dc6bdfe/native-ui/evidence/part-builder-comparison.json) passed on five protocols with Geyser 1333 and 1352 in 20 scripted cold and cached sessions. The native menu uses a normal chest, with server-provided packs and no forms. The wider regression plan remains incomplete. Neither checkpoint establishes retail Bedrock login, rendering or input.
+
+Use [the roadmap](ROADMAP.md) to choose follow-up tests.
+
+## Try the tagged CP45 fallback on a disposable server
 
 Use **Minecraft Java Edition 26.3**, **Java 25** and **Geyser 2.12.2 build 1333**. Choose a single row.
 
@@ -31,7 +42,7 @@ Use **Minecraft Java Edition 26.3**, **Java 25** and **Geyser 2.12.2 build 1333*
 | Applied Energistics 2 | NeoForge cable shapes, storage and crafting paths | Selected interactions on a prepared test network |
 | Re-Avaritia | Selected recipe, block and workstation paths | No guarantee for arbitrary progression or client-side screens |
 
-## Measurements and limits
+## CP45 measurements and limits
 
 CP45's archived original passed **46 server boots and 230 in-process, post-authentication Bedrock sessions** on protocols 2168, 2169, 2193, 2225 and 2259. The source rebuild passed 82 JUnit tests, 371 Java smoke checks and 39 Python tests. Public JARs retain the tested class bytes with distribution metadata and fallback image adjustments. Read the [verification record](https://raw.githubusercontent.com/maxhurst131/Hydraulic-Crossplay/ce835beb34491b3a94dcb367df1f7fbe6db41e26/cp45/VERIFICATION.json) for the distinction.
 

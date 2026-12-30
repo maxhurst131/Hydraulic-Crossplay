@@ -1,4 +1,8 @@
-# Hydraulic Crossplay development build
+# Hydraulic Crossplay setup
+
+Use the [CP46 candidate guide](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/b30da8e743a494e8310638e1176c6bab989234d1/START-HERE.md), [CP47 build 03 instructions](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/722df9c48e21fc15d37b7553387acb157dc6bdfe/native-ui/README.md) or [tagged CP45 setup](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/cp45/START-HERE.md) with the matching files from the [download table](README.md). Keep the original M6 dependency private. The older versions below apply only to the historical source on this branch.
+
+## Historical development build
 
 Independent server-side test build for **Minecraft Java 26.3, Java 25 and Geyser 2.12.2 build 1333**. This working tree continues the archived Preview 3 build. Use a disposable world first. Back up your server, world, mod configuration and packs before making changes.
 
