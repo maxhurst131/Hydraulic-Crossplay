@@ -1,0 +1,18 @@
+{
+  "checkpoint": 46,
+  "compiler_cache_checked": true,
+  "dedicated_functional_boots": 32,
+  "fresh_gametest": {
+    "assertions": 59600263,
+    "audit_errors": 0,
+    "boots": 36,
+    "sessions": 180,
+    "smallest_margin_bytes": 690119
+  },
+  "loader_hashes": {
+    "fabric": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+    "neoforge": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796"
+  },
+  "paired_startup_boots": 80,
+  "retail_bedrock": false
+}

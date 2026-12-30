@@ -1,0 +1,160 @@
+{
+  "branch": "recovery/cp46-candidate",
+  "checkpoint": 46,
+  "dependencies": {
+    "compile": {
+      "architectury-loom": "1.17-SNAPSHOT",
+      "architectury-plugin": "3.5-SNAPSHOT",
+      "auto-service": "1.1.1",
+      "configurate": "4.2.0-GeyserMC-20251111.004649-11",
+      "configurate-core": "4.2.0-GeyserMC-20251111.004649-12",
+      "examination": "1.3.0",
+      "fabric-api": "0.162.0+26.3",
+      "fabric-loader": "0.19.5",
+      "geyser": "2.12.2-SNAPSHOT",
+      "indra": "4.1.0",
+      "mixin": "0.8.7",
+      "mixinextras": "0.5.5",
+      "neoforge-version": "26.3.0.77",
+      "pack-converter": "3.5.3-SNAPSHOT",
+      "shadow": "9.6.1"
+    },
+    "compile_inventory": "integration/evidence/cp46-compile.json",
+    "compile_inventory_sha256": "6f71f8a6401112175f312da9d9e651191e5195d680d2f7eec6c2b573f84c8bf7",
+    "dependency_manifest": "tools/dependencies.json",
+    "dependency_manifest_sha256": "d1ed1d565cf35d65153b7d3004accbcb7bb3aa90288a100eea9f925e5f38d1e5",
+    "geyser_compile_core": "2.12.2-b1351",
+    "geyser_tables": "tools/geyser-item-tags.json",
+    "geyser_tables_sha256": "9f779587b807634b8cbf85635d99da1f53b02f8360c2f4f426f6edfa01bd74f6",
+    "gradle": "9.7.1",
+    "java_edition": "26.3",
+    "jdk": "Temurin 25.0.5.1+2",
+    "optional_mod_files": {
+      "fabric": [
+        "naturalist-2.0.7-fabric-26.3.jar",
+        "naturalist-2.1.1-fabric-26.3.jar"
+      ],
+      "neoforge": [
+        "naturalist-2.0.7-neoforge-26.3.jar",
+        "naturalist-2.1.1-neoforge-26.3.jar"
+      ]
+    },
+    "pack_converter": "3.5.3-20261220.121925-2",
+    "pack_converter_sha256": "55bdf56f264ffd71bf62a11869a311a0f6326544693628ceda69d7703deeb2f3",
+    "pinned_mod_files": {
+      "fabric": [
+        "waystones-fabric-26.3-26.3.0.4.jar",
+        "shogi-fabric-26.3-26.3.0.3.jar",
+        "balm-fabric-26.3-26.3.0.4.jar",
+        "fabric-api-0.169.0+26.3.jar",
+        "Geyser-fabric.jar",
+        "advancednetherite-fabric-2.4.4-26.3.jar",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar",
+        "cc-tweaked-26.3-fabric-1.122.0.jar"
+      ],
+      "neoforge": [
+        "waystones-neoforge-26.3-26.3.0.4.jar",
+        "shogi-neoforge-26.3-26.3.0.3.jar",
+        "balm-neoforge-26.3-26.3.0.4.jar",
+        "Geyser-neoforge.jar",
+        "advancednetherite-neoforge-2.4.4-26.3.jar",
+        "Re-Avaritia-neoforge-26.3-1.4.5.jar",
+        "appliedenergistics2-26.3.3-alpha.jar",
+        "guideme-26.3.7-alpha.jar",
+        "cc-tweaked-26.3-forge-1.122.0.jar",
+        "StorageDrawers-neoforge-26.3.0.2.jar"
+      ]
+    },
+    "protocols": [
+      2168,
+      2169,
+      2193,
+      2225,
+      2259
+    ],
+    "runtime": {
+      "fabric_api": "0.169.0+26.3",
+      "fabric_loader": "0.20.1",
+      "geyser": "2.12.2-b1333",
+      "neoforge": "26.3.0.119"
+    }
+  },
+  "jar_origin": "New build. Public JARs processed with tools/release_jar.py and tested as packaged.",
+  "origin": "26.3 backport on the independent CP45 distribution source",
+  "parent_commit": "42959074547e7cbe24541ce68025afd2eb549a25",
+  "public_repack": {
+    "fabric": {
+      "canvas_count": 7,
+      "changed_vs_cp45": 42,
+      "identical_classes": 2595,
+      "nested_libraries": 21,
+      "omissions": [
+        "META-INF/jars/commons-io-2.11.0.jar!META-INF/maven/commons-io/commons-io/pom.xml"
+      ],
+      "public_jar_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "raw_jar_sha256": "d2f17fcc83f6fccc435703c5c7ec2b8baf381fce2325244be9c95cb724b93702",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    },
+    "neoforge": {
+      "canvas_count": 7,
+      "changed_vs_cp45": 42,
+      "identical_classes": 1881,
+      "nested_libraries": 2,
+      "omissions": [],
+      "public_jar_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "raw_jar_sha256": "f2e4a6b048b8db03bdb9a4225f59819461693865956a3f8cb8ce7f6999f2082b",
+      "third_party_notices_sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35"
+    }
+  },
+  "status": "candidate",
+  "tag": null,
+  "tests": {
+    "functional_assertions": 57557426,
+    "functional_boots": 32,
+    "functional_primary_sessions": 160,
+    "gametest": {
+      "complete": true,
+      "gate": "integration/evidence/verify_cp46_gate.py",
+      "record": "integration/evidence/cp46-gametest.json",
+      "scope": "private in-process GameTest, scripted post-authentication sessions",
+      "sha256": "4e0f668ab8075ec0863028a38af5ca7357bb5b0f7f2e28ee9dd33f0c8f2bf0de",
+      "summary": {
+        "assertions": 59600263,
+        "audit_errors": 0,
+        "boots": 36,
+        "sessions": 180,
+        "smallest_margin_bytes": 690119
+      },
+      "verifier": "integration/evidence/verify_cp46_gametest.py"
+    },
+    "isolated_repeat_assertions": 9180,
+    "isolated_repeat_boots": 8,
+    "isolated_repeat_sessions": 40,
+    "java": 99,
+    "maximum_first_tick_gap_s": 38.897,
+    "minimum_batch_margin_bytes": 690119,
+    "notes": "integration/evidence/results.md",
+    "paired_startup": {
+      "assertions": 91800,
+      "boots": 80,
+      "headless_sessions": 400,
+      "record": "integration/evidence/cp46-paired.json",
+      "summary": "integration/evidence/cp46-startup-summary.json",
+      "verifier": "integration/evidence/verify_paired_study.py"
+    },
+    "python": 97,
+    "record": "integration/evidence/cp46.json",
+    "retail_bedrock": false,
+    "smoke": 371,
+    "startup_probe_passed_assertions": 14860,
+    "startup_probe_passed_boots": 16,
+    "startup_probe_passed_sessions": 80,
+    "stock_rejected_boots": 2,
+    "verifier": "integration/evidence/verify_cp46.py"
+  },
+  "upstream_base": "1ebc51063c67067803ce0e876bcd1db4bcb98a6b",
+  "upstream_ledger": "UPSTREAM.md",
+  "upstream_repository": "https://github.com/GeyserMC/Hydraulic",
+  "upstream_review_through": "e4a518ffa800633d05476225f33e371ce675c8a4",
+  "verification_sha256": "443ecf5eb48f9ab5fa1a5f7ac6a517f70ce60c29834f64c1a7395393b8d3b7e8"
+}
