@@ -42,6 +42,20 @@ class StationEvidenceTest(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "margin"):
             verify.check_run(self.record, 1352, False, set())
 
+    def test_display_observations_are_tied_to_the_recorded_runs(self):
+        folder = Path(__file__).parent
+        rows = verify.read(folder / "observations.json")["runs"]
+        files = verify.read(folder / "evidence/manifest.json")["runs"]
+        verify.verify_observations(rows, files)
+        for field, wrong in (("server_log_sha256", "0" * 64), ("generic_tconstruct_items", 0),
+                             ("generic_assembly_outputs", []), ("atlas_warnings", {}), ("locale_cache_timeouts", -1),
+                             ("reported_backlog_ms", [])):
+            with self.subTest(field=field):
+                changed = copy.deepcopy(rows)
+                changed["first-2259.json"]["record"][field] = wrong
+                with self.assertRaises(ValueError):
+                    verify.verify_observations(changed, files)
+
     def test_pack_hash_and_frame_identity(self):
         changed = copy.deepcopy(self.record)
         changed["pack_sha256"]["tconstruct"] = "f" * 64

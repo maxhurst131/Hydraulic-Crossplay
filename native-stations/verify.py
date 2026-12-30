@@ -89,6 +89,25 @@ def check_run(data, build, pair, seen):
     return len(codes) * len(phases), sum(p["assertions"] for p in phases.values())
 
 
+def verify_observations(runs, files):
+    require(set(runs) == set(files), "Observation set mismatch")
+    for name in runs:
+        phases = read(HERE / "evidence" / name)["phases"]
+        require(set(runs[name]) == set(phases), "Observation phase mismatch")
+        for key, row in runs[name].items():
+            require(row["server_log_sha256"] == phases[key]["server_log_sha256"], "Observation log mismatch")
+            require(row["generic_tconstruct_items"] == 116 and row["generic_ids_sha256"] ==
+                    "59385d010a122131a3f5fa19ddc31fab9e4114d396a91df055442c48f15fd38e", "Generic icon list drift")
+            require(set(row["generic_assembly_outputs"]) == set(PARTS)
+                    and len(row["generic_assembly_outputs"]) == len(PARTS), "Generic tool disclosure")
+            require(row["atlas_warnings"] == {"tconstruct:shield_banner_to_modifier": 2 if key == "record" else 1},
+                    "Unrecognized atlas disclosure")
+            for field in ("locale_cache_timeouts", "update_check_errors", "delayed_tick_notices"):
+                require(type(row[field]) is int and row[field] >= 0, "Observation count")
+            require(len(row["reported_backlog_ms"]) == row["delayed_tick_notices"] and
+                    all(type(n) is int and n > 0 for n in row["reported_backlog_ms"]), "Backlog observations")
+
+
 def verify(jar=None):
     base = base_verify()
     require(base["matrix_outputs"] == 340 and not base["retail_bedrock"], "Base matrix drift")
@@ -108,6 +127,11 @@ def verify(jar=None):
     files = manifest["runs"]
     require("first-2259.json" in files and set(files) <= {"first-2259.json", "pair-1333.json", "pair-1352.json"},
             "Unexpected trial list")
+    observation_path = HERE / "observations.json"
+    require(digest(observation_path) == manifest["observations_sha256"], "Changed runtime observations")
+    disclosure = read(observation_path)
+    require(disclosure["retail_bedrock"] is False, "Runtime observation scope")
+    verify_observations(disclosure["runs"], files)
     seen = set()
     results = {}
     for name, checksum in sorted(files.items()):
@@ -119,6 +143,7 @@ def verify(jar=None):
         results[name] = dict(build=build, sessions=sessions, assertions=assertions, tools=3 * sessions)
     return dict(records=results, boots=len(seen), sessions=sum(x["sessions"] for x in results.values()),
                 jar_checked=jar is not None, retail_bedrock=False, two_daggers=False, generic_tool_icons=True,
+                generic_tconstruct_items=116, unsupported_atlas="tconstruct:shield_banner_to_modifier",
                 matching_pack_members=comparison["same_non_manifest_files"], forms=0,
                 matched_station_pack_hashes=len(PACKS), wire_audit_errors=0, advisories=0,
                 assertions=sum(x["assertions"] for x in results.values()),

@@ -54,6 +54,8 @@ The [32-commit comparison](https://github.com/GeyserMC/Hydraulic/compare/1ebc510
 * [PackConverter](https://github.com/GeyserMC/PackConverter/commit/1505e538ecb1c2ec061cb5651269b885261f6619) has newer item display transforms and schema changes. Retain the proven snapshot here until the newer converter has its own model, pack and packet comparisons. [GeyserIntegratedPack](https://github.com/GeyserMC/GeyserIntegratedPack/commit/47c6c73fe17849767c1eb9a8b796dc3086daf250) and [mappings](https://github.com/GeyserMC/mappings/commit/03224e6f18805cfccff3bea37770320cb62193d2) include Bedrock 26.70 changes. Geyser provides those resources. Avoid copying game assets or globally replacing chest screens.
 * [Floodgate](https://github.com/GeyserMC/Floodgate/commit/822957f856c8321a8dd53c6a2902db9b17286a31) targets Java 26.4. Preserve the existing 26.3 authentication path. [Hurricane](https://github.com/GeyserMC/Hurricane/commit/7d0d7ba4413023838496cac9721e63aa7192e7f4) targets Paper compatibility, outside the two loader paths.
 
+A follow-up at 13:44 UTC on 30 December 2026 confirmed the same seven upstream heads, successful Hydraulic build 185 and Geyser build 2514, and both open proposals. No further changes from those repositories were applied to the 26.3 binaries.
+
 ## CP47 smithing delivery
 
 Geyser [#7008](https://github.com/GeyserMC/Geyser/commit/6445847491c69ee2f96830e69e4e9d6075f57363) changed the recipe translator. Both tested artifacts report the same main version. The host inspects the translator before Mixin applies the old delivery hook. It recognizes the older delivery path on b1333 and leaves the upstream path in charge on b1352. Unknown instruction patterns fail the check.
