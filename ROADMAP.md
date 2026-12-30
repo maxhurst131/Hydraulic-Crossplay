@@ -20,6 +20,12 @@ The [M6 Part Builder integration](https://github.com/maxhurst131/Hydraulic-Cross
 
 The [wider CP47 plan](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/722df9c48e21fc15d37b7553387acb157dc6bdfe/native-ui/evidence/candidate.json) currently records 4 of 19 pairs on 1333 and 4 of 19 on 1352. Preserve these as distinct builds. Existing mod adapters can still use forms. Keep unrecognized layouts and vanilla menus untouched. The optional native work requires no manual client pack, form or client mod. Device rendering, controller interaction and real reconnect behavior still need retail checks.
 
+The [optional station module](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/208ad042219d3522b59b64c0f6b10446cfd3d96c/native-stations/README.md) assembles a sword, hand axe or broad axe through the original Java recipes. The server refused pickup when the inventory was full or the preview was stale. In each assembly sequence, 19 patterns and 57 oak planks yielded 19 parts. Ten parts became three tools. Nine spare parts and seven planks remained. These are separate checks from the base CP47 plan.
+
+The [pack comparison](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/208ad042219d3522b59b64c0f6b10446cfd3d96c/native-stations/pack-comparison.json) found all 14,756 non-manifest files in the seven shared packs unchanged. Adding a module changed the pack identities and introduced one more archive.
+
+The [runtime observations](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/208ad042219d3522b59b64c0f6b10446cfd3d96c/native-stations/observations.json) include a missing shield-banner atlas conversion, generic markers for 116 items and a maximum backlog of 59.464 seconds during the 1333 replay. This measures accumulated scheduling delay in GameTest. Recheck dedicated-server timing under the normal watchdog, then confirm rendering, input and persistence on a real device before adding layouts or multi-output recipes.
+
 ## 4. Real-client test plan
 
 Test a retail Bedrock client on a disposable server with a new pack cache, then reconnect with the cache populated. Record the client version, device, input mode and precise fixture. Verify the pack prompt, login, textures, chunk transitions and sustained memory use. Check both successful and rejected drops, split stacks, cursor return, tooltips and output pickup. Repeat on touch, mouse and controller. Compare the server inventory after reconnect. Record failures alongside successes. The published headless figures cannot answer these questions.

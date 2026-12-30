@@ -15,6 +15,8 @@ Hydraulic reads Java mod registries and assets on a Minecraft server, generates 
 
 [CP47](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/722df9c48e21fc15d37b7553387acb157dc6bdfe) supports the optional NeoForge Part Builder with the original private M6 package and a separately built host. The two loader downloads alone do not install it. [All 17 oak recipes](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/722df9c48e21fc15d37b7553387acb157dc6bdfe/native-ui/evidence/part-builder-comparison.json) passed on five protocols with Geyser 1333 and 1352 in 20 scripted cold and cached sessions. The native menu uses a normal chest, with server-provided packs and no forms. The wider regression plan remains incomplete. Neither checkpoint establishes retail Bedrock login, rendering or input.
 
+The separate [NeoForge station experiment](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/208ad042219d3522b59b64c0f6b10446cfd3d96c/native-stations/README.md) uses parts made at the Part Builder to assemble a sword and hand axe at Tinker Station and a broad axe at Tinkers’ Anvil. The [cold and cached checks](https://github.com/maxhurst131/Hydraulic-Crossplay/blob/208ad042219d3522b59b64c0f6b10446cfd3d96c/native-stations/README.md#five-protocol-checks) on Geyser 1333 and 1352 cover 20 scripted sessions and 60 tool pickups across five protocols. This experiment requires the private M6 kit, the CP47 host and an additional server module. Tool icons remain generic. Two-dagger recipes are unsupported.
+
 Use [the roadmap](ROADMAP.md) to choose follow-up tests.
 
 ## Try the tagged CP45 fallback on a disposable server
