@@ -2,6 +2,8 @@
 
 **Build 03 is an untagged candidate.** The [reproduction record](native-ui/evidence/candidate.json) identifies both loader JARs and the optional native host. Check the [current test coverage](native-ui/README.md#checkpoint-47--build-03) separately from the earlier prototype results below.
 
+The [build 03 comparison](native-ui/evidence/part-builder-comparison.json) covers 20 scripted native sessions on Geyser 2.12.2 builds 1333 and 1352. Both loaders passed their initial core checks. Part Builder is NeoForge-only. The [offline checks and test scope](native-ui/README.md#part-builder-on-both-runtimes) distinguish this completed matrix from the wider, incomplete CP47 plan.
+
 This 26.3 recovery branch contains the optional [native menu host and private staging tool](native-ui/README.md). The first [verified in-process craft](native-ui/evidence/first-craft.json) used NeoForge 26.3.0.119, Geyser 2.12.2 b1333 and Bedrock protocol 2259. The Java server consumed one pattern and one oak plank and delivered a genuine Neo Tinkers arrow shaft. No form appeared. Retail input, login and rendering remain unverified.
 
 The [full oak matrix](native-ui/evidence/oak-1352.json) on Geyser b1352 covered a cold and a cached join on 2168, 2169, 2193, 2225 and 2259. All 17 recipes passed in each session. See the [test scope and open issues](native-ui/README.md#five-protocols-on-geyser-build-1352) before using this experimental code.
@@ -10,7 +12,7 @@ Read [runtime selection](native-ui/README.md#runtime-selection-for-263) for the 
 
 The [original source tree](https://github.com/maxhurst131/Hydraulic-Crossplay/commit/497657ca119258783e73a5896a5ae85c7d8854f4) is preserved independently. Supply the original M6 archive privately. No M6 binaries, game files, generated packs or raw logs are distributed here. The Fabric build includes the metadata reader fix. The native Tinkers adapter is NeoForge-only.
 
-The inherited CP46 documents, measurements and `CHECKPOINT.json` below belong to the [CP46 recovery line](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/recovery/cp46-candidate). Use [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) as the tagged fallback.
+The inherited CP46 documents, measurements and `CHECKPOINT.json` below belong to the [CP46 recovery line](https://github.com/maxhurst131/Hydraulic-Crossplay/tree/b30da8e743a494e8310638e1176c6bab989234d1). Use [CP45](https://github.com/maxhurst131/Hydraulic-Crossplay/releases/tag/cp45) as the tagged fallback.
 
 ## Earlier CP46 measurements
 

@@ -8,7 +8,30 @@ This is an untagged development candidate. [Build source](https://github.com/max
 
 A clean Git archive of the build source reproduced both loader JARs and the optional native host byte for byte. Gradle 9.7.1 ran all 46 tasks offline with JDK 25.0.5.1+2, pinned Geyser compile core b1351 and the build-only Loom platform adjustment described in the [build notes](../integration/evidence/GAMETEST.md#independent-build). The loader build passed 112 unit tests and 371 further Java checks. The two exact 26.3 Geyser runtimes passed their offline staging, item-tag and rejection controls. Each private M6 kit contained seven server mods and one extension.
 
-The [build 1352 record](evidence/gametest-1352.json) includes ten native sessions on build 03. All five protocols completed the 17-recipe matrix from both a cold and a cached join. Seven converted packs had matching digests, with no wire audit errors or advisories. The full-inventory, cursor, replacement-session and vanilla controls also passed. Both loaders passed the primary 2259 core rotation on [1333](evidence/gametest-1333.json) and 1352, including first discovery and suppression of duplicate smithing unlocks. The remaining pairs are tracked separately.
+### Part Builder on both runtimes
+
+[Build 1333](evidence/gametest-1333.json) and [build 1352](evidence/gametest-1352.json) each passed a cold and cached run on NeoForge 26.3.0.119. All five protocols completed both native pages and 17 oak recipes per session. Across the four runs, the 20 matrices produced 340 parts from 340 patterns and 1,100 oak planks. Each session also made one arrow shaft in a separate lifecycle test. Those 20 crafts are excluded from the matrix total.
+
+| Geyser 2.12.2 | Cold assertions | Cached assertions | Native sessions | Forms |
+| --- | ---: | ---: | ---: | ---: |
+| 1333 | 2,868,621 | 2,866,945 | 10 | 0 |
+| 1352 | 2,868,531 | 2,866,989 | 10 | 0 |
+
+Each cold protocol received 45 chunks totaling 10,098,908 bytes. Cached joins reused seven converted packs with zero additional chunks. The seven hashes and all 30 recorded startup frame lengths match across the builds. The smallest native startup margin was 8,552,592 bytes. There were no pack audit errors or advisories. These numbers describe this fixture, including its private QA mod. They do not predict retail device performance.
+
+The controls covered a full inventory, repeated requests, close and reopen, a late click and close, session replacement, cursor return, unknown tables, the Java menu type and vanilla crafting. The Java menu control in the original build reused a reference to a prior Part Builder. It checks the Java menu type. It does not prove a successful reopen on the current live block. The native path used live block entities. Ordinary Fabric and NeoForge adapters also passed the primary 2259 core rotation on both builds, including first discovery and suppression of duplicate smithing unlocks.
+
+The [offline comparison](../integration/evidence/verify_cp47_native.py) validates the [recorded native totals](evidence/part-builder-comparison.json) independently of completion of the wider regression plan. Run it from the source root with Python 3.11 or newer.
+
+~~~sh
+python3 -B integration/evidence/verify_cp47_native.py
+~~~
+
+### Full regression plan
+
+For each runtime the current records include four of the planned 19 pairs. Both loader core rotations with 2259 as primary, the Fabric ComputerCraft cable and printer test, and the NeoForge Part Builder passed cold and cached. The ordinary ComputerCraft and smithing fixture also exercises existing form paths. It is separate from the form-free native Part Builder. Earlier cached Fabric attempts stopped during discovery. The successful retry preserved the cold manifest, mod files and generated pack hashes. No failed or interrupted process contributes to these totals.
+
+The combined development checks passed 112 Java unit tests, 371 additional Java checks and 112 Python tests, including the five new comparison tests. Use the [per-runtime record](evidence/candidate.json) to identify precisely which fixture and inputs were used.
 
 The new [evidence verifier](../integration/evidence/verify_cp47.py) checks the core tests, inventory actions, Java and Geyser hashes, pack cache use, frame lengths and optional kit. It reads local files only. It cannot independently attest to a private test log. The two runtime reports list each completed pair and distinguish partial from complete coverage. The full plan has 19 pairs per runtime. The `--complete` switch rejects incomplete coverage. Use that switch when assessing a release.
 
@@ -18,7 +41,7 @@ python3 -B integration/evidence/verify_cp47.py --artifacts /path/to/distribution
 python3 -B integration/evidence/verify_cp47.py --kit ./part-builder-stage --geyser-build 1333
 ~~~
 
-The third command requires the fresh, unmodified staging directory created below. Never use the QA fixture in a play installation. The earlier b1333 native attempt that timed out during OpenID configuration did not complete authentication setup. It contributes no results. The tests retain online mode, normal encryption setup, the packet budget and server protections. GameTest has no dedicated-server watchdog measurement. Real Bedrock input, login and device behavior remain unverified.
+The third command requires the fresh, unmodified staging directory created below. Never use the QA fixture in a play installation. Several earlier attempts timed out during public discovery or OpenID setup. An interrupted cached attempt had no completed XML report. All such attempts were excluded. The completed cached replay used the same cold archives, configuration and mod hashes. The tests retain online mode, normal encryption setup, the packet budget and server protections. GameTest has no dedicated-server watchdog measurement. Real Bedrock input, login and device behavior remain unverified.
 
 ## Earlier milestones
 

@@ -29,14 +29,14 @@
   "reproduced": true,
   "results": {
     "1333": {
-      "sha256": "4edfac625edc5fd26aa90b4172d39df494347ac4547af76192ba2328bfebc69b",
+      "sha256": "24b24daf3f61d01b0a5f45d04a800ca6e9234fe61d12251def7172349aaf745b",
       "summary": {
-        "assertions": 197560,
-        "boots": 4,
+        "assertions": 7283837,
+        "boots": 8,
         "complete": false,
-        "native_matrices": 0,
-        "pairs": 2,
-        "sessions": 20,
+        "native_matrices": 10,
+        "pairs": 4,
+        "sessions": 40,
         "smallest_margin_bytes": 8043074,
         "wire_audit_errors": 0
       }
