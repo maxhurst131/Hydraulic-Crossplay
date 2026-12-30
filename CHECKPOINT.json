@@ -112,6 +112,21 @@
     "functional_assertions": 57557426,
     "functional_boots": 32,
     "functional_primary_sessions": 160,
+    "gametest": {
+      "complete": false,
+      "gate": "integration/evidence/verify_cp46_gate.py",
+      "record": "integration/evidence/cp46-gametest.json",
+      "scope": "private in-process GameTest, scripted post-authentication sessions",
+      "sha256": "e9e3b6849ff0a595920427103df4c9c4d6f4c7f78fc8fd99c77418bf7aee694c",
+      "summary": {
+        "assertions": 58886204,
+        "audit_errors": 0,
+        "boots": 22,
+        "sessions": 110,
+        "smallest_margin_bytes": 690119
+      },
+      "verifier": "integration/evidence/verify_cp46_gametest.py"
+    },
     "isolated_repeat_assertions": 9180,
     "isolated_repeat_boots": 8,
     "isolated_repeat_sessions": 40,
@@ -127,7 +142,7 @@
       "summary": "integration/evidence/cp46-startup-summary.json",
       "verifier": "integration/evidence/verify_paired_study.py"
     },
-    "python": 68,
+    "python": 95,
     "record": "integration/evidence/cp46.json",
     "retail_bedrock": false,
     "smoke": 371,

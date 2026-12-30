@@ -30,8 +30,185 @@
   "java": "26.3",
   "limit_bytes": 10485760,
   "pairs": {
+    "fabric-core-2168": {
+      "advisories": 0,
+      "advisory_messages": [],
+      "fixture": "core",
+      "frames": {
+        "2168": [
+          433221,
+          248256,
+          5000,
+          9039,
+          354,
+          60579
+        ],
+        "2169": [
+          433221,
+          248256,
+          5000,
+          9039,
+          354,
+          60579
+        ],
+        "2193": [
+          506081,
+          253452,
+          5000,
+          9039,
+          368,
+          62900
+        ],
+        "2225": [
+          506082,
+          253570,
+          5000,
+          9039,
+          368,
+          62900
+        ],
+        "2259": [
+          521706,
+          256733,
+          5000,
+          9039,
+          368,
+          63657
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "f8e5abf7fc3758001b5320c07ab1a8dae1d72e50549e4b056c6cbbe90a38ac50",
+        "avaritia": "6e34bf1e89eb33881a8980015109da3b2ae20db80f5d36129f436997a9020ef7",
+        "hydraulic": "2eea71dcf9fd11bc16b230601cdd3d6cc52fb980bd77bd400d4ad71022993b1b",
+        "waystones": "1ea3c26e1adf07451c6036cd0f904c4073f40cf65a612bc781d5827c2e283177"
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "margin_bytes": 9629257,
+      "mod_set": "core-fabric-2168",
+      "mods_manifest_sha256": "e1cf582b9f801a66c668df8bf3837772739568a671be85c4e0c384a542eeca64",
+      "packs": 4,
+      "phases": {
+        "record": {
+          "actions": {
+            "ordered_interaction_milestones": 9,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 38158,
+          "bytes_per_protocol": 2536560,
+          "chunks_per_protocol": 13,
+          "packs_reused": 0,
+          "processors": 2,
+          "server_log_sha256": "6de446f6344806e0e6994900d1ced267104c1f2568c8d3934a37c07902eb701e"
+        },
+        "replay": {
+          "actions": {
+            "ordered_interaction_milestones": 9,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 37623,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 4,
+          "processors": 2,
+          "server_log_sha256": "14fbac68b26412d6a1e8d53933fe6e05d85c8bcc4de0202a3876e2d8b2def086"
+        }
+      },
+      "primary": 2168,
+      "qa_sha256": "55670c0adce4b07659ab49ac6feb45462f00397d3319ec99b9842b5259d12b02",
+      "wire_audit_errors": 0
+    },
+    "fabric-core-2259": {
+      "advisories": 0,
+      "advisory_messages": [],
+      "fixture": "core",
+      "frames": {
+        "2168": [
+          433221,
+          248256,
+          5000,
+          9039,
+          354,
+          60579
+        ],
+        "2169": [
+          433221,
+          248256,
+          5000,
+          9039,
+          354,
+          60579
+        ],
+        "2193": [
+          506081,
+          253452,
+          5000,
+          9039,
+          368,
+          62900
+        ],
+        "2225": [
+          506082,
+          253570,
+          5000,
+          9039,
+          368,
+          62900
+        ],
+        "2259": [
+          521706,
+          256733,
+          5000,
+          9039,
+          368,
+          63657
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "402532a68ee386b931e5104e4a01bd7b6eeb84fee02ee7f884551b93c47c4290",
+        "avaritia": "289062fa89a61967b8b9f21ce47af5537a8860f9881d91329571796ec1e07ae7",
+        "hydraulic": "2eea71dcf9fd11bc16b230601cdd3d6cc52fb980bd77bd400d4ad71022993b1b",
+        "waystones": "1ea3c26e1adf07451c6036cd0f904c4073f40cf65a612bc781d5827c2e283177"
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "margin_bytes": 9629257,
+      "mod_set": "core-fabric-2259",
+      "mods_manifest_sha256": "e1cf582b9f801a66c668df8bf3837772739568a671be85c4e0c384a542eeca64",
+      "packs": 4,
+      "phases": {
+        "record": {
+          "actions": {
+            "ordered_interaction_milestones": 9,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 38158,
+          "bytes_per_protocol": 2536588,
+          "chunks_per_protocol": 13,
+          "packs_reused": 0,
+          "processors": 2,
+          "server_log_sha256": "4957f4d0556ca5e551d8c1a140f75645708a05aa18bfab5748c9d917ced0fe55"
+        },
+        "replay": {
+          "actions": {
+            "ordered_interaction_milestones": 9,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 37623,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 4,
+          "processors": 2,
+          "server_log_sha256": "8011d4e8677f25466940ee1c708c969acbe2c32231893ac3fc9e99cdfc649db8"
+        }
+      },
+      "primary": 2259,
+      "qa_sha256": "3107851892f49dccfbc41056e860a28b280eeac6ac5261bc801a7d9c49c849a4",
+      "wire_audit_errors": 0
+    },
     "fabric-native": {
       "advisories": 0,
+      "advisory_messages": [],
       "fixture": "native",
       "frames": {
         "2168": [
@@ -140,8 +317,146 @@
       "qa_sha256": "df8482f8529c5d2eb321c612d2a8e4902370588c310e301e17e42afd7ccbc3e4",
       "wire_audit_errors": 0
     },
+    "fabric-stack": {
+      "advisories": 16,
+      "advisory_messages": [
+        "Check vanilla Bedrock texture iron_chain on mcwlights:chain_wall_lantern",
+        "Check vanilla Bedrock texture missingno on mcwdoors:garage_gray_door",
+        "Check vanilla Bedrock texture red_sandstone_bottom on mcwwindows:quartz_window2",
+        "Check vanilla Bedrock texture red_sandstone_top on mcwfences:deepslate_brick_grass_topped_wall",
+        "No sound asset supplied for registered event mcwdoors:garage",
+        "No sound asset supplied for registered event mcwdoors:shoji",
+        "No sound asset supplied for registered event mcwfurnitures:cabinet_close",
+        "No sound asset supplied for registered event mcwfurnitures:cabinet_open",
+        "No sound asset supplied for registered event mcwfurnitures:drawer_close",
+        "No sound asset supplied for registered event mcwfurnitures:drawer_open",
+        "No sound asset supplied for registered event mcwwindows:bars_close",
+        "No sound asset supplied for registered event mcwwindows:bars_open",
+        "No sound asset supplied for registered event mcwwindows:blinds_close",
+        "No sound asset supplied for registered event mcwwindows:blinds_open",
+        "No sound asset supplied for registered event mcwwindows:window_close",
+        "No sound asset supplied for registered event mcwwindows:window_open"
+      ],
+      "fixture": "stack",
+      "frames": {
+        "2168": [
+          6165668,
+          3270732,
+          5000,
+          10359,
+          354,
+          144445
+        ],
+        "2169": [
+          6165668,
+          3270732,
+          5000,
+          10359,
+          354,
+          144445
+        ],
+        "2193": [
+          6238527,
+          3275928,
+          5000,
+          10359,
+          368,
+          146745
+        ],
+        "2225": [
+          6238528,
+          3276046,
+          5000,
+          10359,
+          368,
+          146745
+        ],
+        "2259": [
+          6254152,
+          3279209,
+          5000,
+          10359,
+          368,
+          147493
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "24d58fd68ba9429fa88900ae3e021063e5dbe261864f3254ff9c4f6b8e124670",
+        "avaritia": "52c8c3249fe671f2440cd6b85929f39675ded83c35b28e62ac9945a2298a9ed3",
+        "computercraft": "980db78fd97093bbe8f22b22b2ac173f2bc7f7056b8b49ad6e6ca04e77d76dc3",
+        "explorerscompass": "f09dd50c37460b9c5ef376e6996da52efbf962dfba674bf8dc64b3e11f621e52",
+        "extended_drawers": "6a6a070a065fa52d540b890c9934573c967a61d3fbbf80f593b2971907016e18",
+        "fabric-api-base": "b52605b78a03b24ae373825a7cebc773dd95098609696771819a96b914b54523",
+        "farmersdelight": "1d5d747d9d2de0e75c22a6b21c3b69d8746aa3a3e338cc9dad72b67d71529c0f",
+        "graveyard": "4b8dc089ced0a67357ab23c0746bd50a520036a4e0d6b5b3dbc43bfa63333532",
+        "hydraulic": "b4c172881fd6d8d7f5c01eb15784780ed7e5b6565aa93ffd98ef3e7fbabcacda",
+        "immersive_armors": "9e46f52ffe0596ede52cf5082f1311cd361f19642648bb2ad5dc1528108a08de",
+        "justhammers": "8b3693600e4983d9af848eb695c6848d0041883654c9c1fd0a2383bb5f6e274a",
+        "mcwbridges": "0b33ed444cc04a527d5bc89297ab5af33daefe3f62264a1b65206a6a71537981",
+        "mcwdoors": "af9d6317bd1f9b82f282c4e7ce7a63294ef9764d1f01e2390a67d1fd6405aa94",
+        "mcwfences": "dfe6f07ab2bbc3fbb8fabc51e3c0f95e07d2111bab04baf2905ab234b1c9b452",
+        "mcwfurnitures": "531c3dbe6d00b18854f3c5b17e7d4f5208b6325245ff9751fed54e6550e38414",
+        "mcwlights": "6b5a67c2dde63a237a5bb6dd099dc5b091b317ca9eeffa2e6eee5741f51fc654",
+        "mcwpaths": "d511c0c72e0230c50574c3f6d66348d2b648f23dddeba8dc38fd2589e513bb4c",
+        "mcwroofs": "c6851b0f02cc5d76dddf05452d314287fb54bdb54539a9a7dd094aa87a112d13",
+        "mcwtrpdoors": "9c713a0f6d90e50b08309fe4ac30ec6ef6b9787830cd124595d51cfb736ff33f",
+        "mcwwindows": "c2254377b193099ac83d8e68c0ff50f468db0ae7c6cd250e24134b5d769aaaeb",
+        "nanitelibrary": "8f97fa933bcb5bb5ffd4a20bf4adb48cad9c098e9eed831c56eeaf6dc576f0c1",
+        "naturalist": "9713be301ba0d0e0f1ae68fcc3cdf0a2bce8cce287bcf9de4438482fbea9d1f1",
+        "naturescompass": "1e768a4c38ea0324e73609089f0c9dec128463ab27c6a4e8177e22884e7cde3c",
+        "simplehats": "6f8630b52bf7d7c0e36e752f3cb5d34986bae634e2a96941d6d8a414aba1a142",
+        "toms_storage": "0b100efdcfcb7c54f4b02508ec29f68e8bbcb6bf3504bd280cc73286fdfa6edd",
+        "variantcraftingtables": "13dbcd3db3137965db7ccb5f7ff5037b3b89c6f0c0a9454568b85cf67678d147",
+        "villagertradingplus": "50870a755dca033895dee51cf006d4397f577fe7260db2b637ebd02ad5a416f4",
+        "waystones": "d2b604467a156c68a823af8b2c1f0978bfd90a4b73f5d5dada123ae185660c46"
+      },
+      "hydraulic_sha256": "01d66d60055bcf8bc02b67ad42d7282c03881915c794b06aa7df114cc12820e1",
+      "loader": "fabric",
+      "margin_bytes": 789179,
+      "mod_set": "lf",
+      "mods_manifest_sha256": "5e0bcaaf55cd4781e49b70e5c2bbf35f4bc92bc7fbe32f8595064654a2ef08ad",
+      "packs": 28,
+      "phases": {
+        "record": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 119925,
+            "states": 111733,
+            "storage_slots": 15,
+            "wet_cells": 28617
+          },
+          "assertions": 13020333,
+          "bytes_per_protocol": 36856059,
+          "chunks_per_protocol": 157,
+          "packs_reused": 0,
+          "processors": 1,
+          "server_log_sha256": "64c9d9bf0934f0f543e20b533c351d48cf1098952ed4373842e4ef46b1ba3252"
+        },
+        "replay": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 119925,
+            "states": 111733,
+            "storage_slots": 15,
+            "wet_cells": 28617
+          },
+          "assertions": 13014694,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 28,
+          "processors": 1,
+          "server_log_sha256": "815fb47342dca80a6b3f614a595b29126446f6811942e8d6665a40ad2db3cb7b"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "1176d34efbf8f9abfc0cd1e4117f6969b09f6ffbdf29cdafc8f8a53ec8936461",
+      "wire_audit_errors": 0
+    },
     "fabric-wired": {
       "advisories": 0,
+      "advisory_messages": [],
       "fixture": "wired",
       "frames": {
         "2168": [
@@ -250,8 +565,104 @@
       "qa_sha256": "9f1257d3510477447d6e3ea7784ac9e656709e5014b5eab1dc8cd052c9a30aef",
       "wire_audit_errors": 0
     },
+    "neoforge-core-2259": {
+      "advisories": 0,
+      "advisory_messages": [],
+      "fixture": "core",
+      "frames": {
+        "2168": [
+          1785358,
+          474995,
+          5000,
+          9039,
+          354,
+          67923
+        ],
+        "2169": [
+          1785358,
+          474995,
+          5000,
+          9039,
+          354,
+          67923
+        ],
+        "2193": [
+          1858217,
+          480191,
+          5000,
+          9039,
+          368,
+          70220
+        ],
+        "2225": [
+          1858218,
+          480309,
+          5000,
+          9039,
+          368,
+          70220
+        ],
+        "2259": [
+          1873842,
+          483472,
+          5000,
+          9039,
+          368,
+          70965
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "51f38a802467bf3b334e0c7a4614b05b387e67bf160dabd705305a8fc7a29932",
+        "ae2": "8d0bbbf7440c28bf72a911fa1dfda04d6a38c26319354f273702ba02566da005",
+        "avaritia": "dcfbbad82120e5bfd8b50648e6ff28892d57e4d387a912d585acdf34cf34098f",
+        "balm": "22d8ebeea01571c7a62fe056c9cd3616c73e885aed267719268ee1ed92190b74",
+        "guideme": "18d71576c1673d88ed5c76fe4fd780e98d9678b15b92c4b845c7ce3077792a94",
+        "hydraulic": "143621cd9ced69ff1e61910612651300fae1d4b6bcb5e03f0ce237664bc1ac9d",
+        "hydraulic_qa": "3e325105dbfb0eabc9599d6a9fa8f1008f8f3d47ceb187b123b750c1221b9da2",
+        "kuma_api": "fee9f961ed71243ea39c1912edbc13aa3291139913ded63761a8b0e133daac62",
+        "shogi": "77931a3187f1be7c06c9258f8f5f442f1c8c20feef86ce590e3a4bb1dc24bbd3",
+        "shogi_api": "925e3470e5176098029f760170728e4b9e0d26449b057d77278127da54cd8cb4",
+        "waystones": "3d4d2aecd61ddbc281804c8cc6a3a52e5cff6c6057e690e37ed5ed4c79358693"
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "margin_bytes": 8043074,
+      "mod_set": "core-neoforge-2259",
+      "mods_manifest_sha256": "66588267da6b1a82cd47c4b1c9c73368efc8d8584abf743918e2131fa10c88f6",
+      "packs": 11,
+      "phases": {
+        "record": {
+          "actions": {
+            "ordered_interaction_milestones": 13,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 61392,
+          "bytes_per_protocol": 4086266,
+          "chunks_per_protocol": 25,
+          "packs_reused": 0,
+          "processors": 2,
+          "server_log_sha256": "6be10ffcb4d4c1ff21513e630a5a87fbe75ef6f4d50faac5b711e9413bed18e3"
+        },
+        "replay": {
+          "actions": {
+            "ordered_interaction_milestones": 13,
+            "upgrades_per_protocol": 40
+          },
+          "assertions": 60287,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 11,
+          "processors": 2,
+          "server_log_sha256": "b34a231af245f2b15853b0ca557776cb1bd349d02bec9148d7cb16924ead067f"
+        }
+      },
+      "primary": 2259,
+      "qa_sha256": "3b0a7b764a221300f1fe185545e19e87fabdb467f1381fc03f0820e24fc9b47b",
+      "wire_audit_errors": 0
+    },
     "neoforge-native": {
       "advisories": 0,
+      "advisory_messages": [],
       "fixture": "native",
       "frames": {
         "2168": [
@@ -363,6 +774,7 @@
     },
     "neoforge-new": {
       "advisories": 0,
+      "advisory_messages": [],
       "fixture": "new",
       "frames": {
         "2168": [
@@ -457,6 +869,7 @@
     },
     "neoforge-old": {
       "advisories": 0,
+      "advisory_messages": [],
       "fixture": "old",
       "frames": {
         "2168": [
@@ -549,8 +962,138 @@
       "qa_sha256": "6bb3ff1d15debf3e96f04af47f530941f4a4c51e9ad14ce20703b88c7e3f782d",
       "wire_audit_errors": 0
     },
+    "neoforge-stack": {
+      "advisories": 4,
+      "advisory_messages": [
+        "Check vanilla Bedrock texture iron_chain on mcwlights:chain_wall_lantern",
+        "Check vanilla Bedrock texture missingno on mcwdoors:garage_gray_door",
+        "Check vanilla Bedrock texture red_sandstone_bottom on mcwwindows:quartz_window2",
+        "Check vanilla Bedrock texture red_sandstone_top on mcwfences:deepslate_brick_grass_topped_wall"
+      ],
+      "fixture": "stack",
+      "frames": {
+        "2168": [
+          6361892,
+          3176456,
+          5000,
+          9039,
+          354,
+          142875
+        ],
+        "2169": [
+          6361892,
+          3176456,
+          5000,
+          9039,
+          354,
+          142875
+        ],
+        "2193": [
+          6434751,
+          3181652,
+          5000,
+          9039,
+          368,
+          145174
+        ],
+        "2225": [
+          6434752,
+          3181770,
+          5000,
+          9039,
+          368,
+          145174
+        ],
+        "2259": [
+          6450376,
+          3184933,
+          5000,
+          9039,
+          368,
+          145925
+        ]
+      },
+      "generated_pack_hashes": {
+        "advancednetherite": "65c106b240618baadea591ff9d2006ddc1d93210ebf50144b30b65e8f506cb1f",
+        "ae2": "aa1ead44a0cdb2d9e97af91a6dc60322c3bc21f6c2f047c64e1487cba913f83b",
+        "avaritia": "a0038cc27b59f9bbc61e76c6950ad28278d9ffc29d8b15a8fdfaa1a5ccfd5292",
+        "balm": "8729e6597f29118f682a6a907d26a68076f7e5e5ede45510aa72528a06585a69",
+        "cloth_config": "bfb27a4617a4d3a8fee99cf066f9cb16829d0cda2505afb07b4092013ccf4a8b",
+        "computercraft": "015f80a6863a5418179d5eb6ed48e4cc538d6f44bb39d362f1bf2ff19f45ead1",
+        "explorerscompass": "8d995ddc57e9f96c70895f2055ad242a5a86a9d25323a48a90efbbb0ed596a10",
+        "geckolib": "440f45dc02678a8aeb0466454fffdc2a9eb98783ef9db2128cafb2297caee119",
+        "guideme": "acd8688409dfd780601887a31613ebb3720154a4bd0b76025f40ce571c649ac7",
+        "hydraulic": "e3bc082c7235c2acc6413cd3d45febea7b24884fa9440aef31ee2cdc57292a13",
+        "hydraulic_qa": "2dd0c2037890b74449c92f2bbe56087037fb464effeb0e6b6fba8805cb183679",
+        "immersive_armors": "bd3407dff3153947bde9cf8c382c88c02e73f26e9393eecd5a841b7749314415",
+        "justhammers": "1c15ef5c3be064cb98be641ce35efeeb095e631a962d15f48d70ca39c3a4319b",
+        "kuma_api": "94b9829ef019d8ca3dc4b363f39c5ee92cd4583859806c3e96a4d68515b663c9",
+        "mcwbridges": "e088becc964ee223c51fb2385ba96dfe4ddf518730f07262661a2b4a10964909",
+        "mcwdoors": "feaf05806823348074e1e4bfc4c349240bb3ade4d926f14961fa5d0c141bbf1b",
+        "mcwfences": "ff6a4cb34c18a0e8682f618ad9f2047babd7ab811366bef586b1656206b77855",
+        "mcwfurnitures": "145aeaff240d0e6dd5bdbbcee346b71266e362e57268d53258f31744b4285cd8",
+        "mcwlights": "ad8cd60dc08d120ee863cabce097082d4dbc476a374a6171a9b493ac10a914e5",
+        "mcwpaths": "2ee157e9ab60c4242eb24e98515c9a43a2b0197369c08cd92dc101ea03a9bc52",
+        "mcwroofs": "404855dbf2143419049c197877f3da205784ece5edf832df709557e1fc9d5e69",
+        "mcwtrpdoors": "731262d5e1f9378074a3f28155a4e5e3a86e24d525cd9ff1eb15224dca112d4e",
+        "mcwwindows": "c520a21ce8012e044d5be81e5dc48f90360f27b12eddbe7c78b8715665e400d0",
+        "nanitelibrary": "f584aef977443288f9d1d6c0daf593e9de94899c2b05bfe30ed11cde63e45c4f",
+        "naturalist": "7fab4efa84b65d755f48a98ae5d44a1bc8b8326c9f396bada56d4b35a612c8db",
+        "naturescompass": "1421fc974ee1f4d041e114d9ba84de4c45a0c4435b4f907deb017bf368f24a26",
+        "shogi": "86ddf6601c9c74cdb176aff3d86a381d3110246975ebd378fe5de2a55c3b893f",
+        "shogi_api": "33bbfcd4ccd0d0dcb80e9d5a8256bce5615b93f9e6e1accf7c6a62adf1c85e6f",
+        "simplehats": "ee6f1d186fcded65649833cc67f0630892ed2a2446f4352fe20bf4e3df540687",
+        "toms_storage": "61a43ed03ae3254c1ba95614e8e31d5e94618dd6a1882cb7049f6e1938d36373",
+        "villagertradingplus": "1510cc9d9d8bdac07363ea8ba5dfcd1b1e098cb0e7db4cf4da9bfbcff51e3a68",
+        "waystones": "f962d2ced04998efefc3a8fbdd323ef8b8a55bd41634fafe23f9ab6c440027d6"
+      },
+      "hydraulic_sha256": "52f60cb9ca83e6f8aac3b72091eeb6aa5900d4daae6d373aef4a514f5864b796",
+      "loader": "neoforge",
+      "margin_bytes": 690119,
+      "mod_set": "ln",
+      "mods_manifest_sha256": "cfc7b42b231938e3b47c29086ef2abcccc915387b1759a64685e50850c9133d7",
+      "packs": 32,
+      "phases": {
+        "record": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 114765,
+            "states": 106573,
+            "storage_slots": 15,
+            "wet_cells": 24428
+          },
+          "assertions": 12878460,
+          "bytes_per_protocol": 26881442,
+          "chunks_per_protocol": 123,
+          "packs_reused": 0,
+          "processors": 1,
+          "server_log_sha256": "7c312b0adab234d99419839d04598450a815cb0309c5fd1754c906f8e9a28812"
+        },
+        "replay": {
+          "actions": {
+            "Animal inventory": 5,
+            "Profile isolation": 5,
+            "cells": 114765,
+            "states": 106573,
+            "storage_slots": 15,
+            "wet_cells": 24428
+          },
+          "assertions": 12873803,
+          "bytes_per_protocol": 0,
+          "chunks_per_protocol": 0,
+          "packs_reused": 32,
+          "processors": 1,
+          "server_log_sha256": "c60d1b226cba13c8dc4304a128e42de708322ca6a8181cbd860144dd5986faf4"
+        }
+      },
+      "primary": null,
+      "qa_sha256": "f80d11e28b893a29cd233c2fbdc609ba155a081b2b9effe0eda1f09d644a1fd9",
+      "wire_audit_errors": 0
+    },
     "neoforge-wired": {
       "advisories": 0,
+      "advisory_messages": [],
       "fixture": "wired",
       "frames": {
         "2168": [
@@ -673,11 +1216,11 @@
   "schema": 1,
   "source_commit": "58206672c279d2fade127afc30ab54c298b22e51",
   "summary": {
-    "assertions": 6825673,
+    "assertions": 58886204,
     "audit_errors": 0,
-    "boots": 12,
-    "sessions": 60,
-    "smallest_margin_bytes": 9127644
+    "boots": 22,
+    "sessions": 110,
+    "smallest_margin_bytes": 690119
   },
   "test_type": "isolated GameTest, scripted in-process post-authentication sessions",
   "watchdog_measured": false

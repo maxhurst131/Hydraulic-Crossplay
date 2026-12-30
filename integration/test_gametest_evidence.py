@@ -63,6 +63,27 @@ class GameTestEvidenceTest(unittest.TestCase):
             boot["actions"]["storage_slots"] = 15
         self.reject()
 
+    def test_repeated_run(self):
+        phases = self.native["phases"]
+        phases["replay"]["server_log_sha256"] = phases["record"]["server_log_sha256"]
+        self.reject()
+
+    def test_new_pack_issue(self):
+        stack = self.data["pairs"]["fabric-stack"]
+        stack["advisory_messages"][0] = "new advisory"
+        self.reject()
+
+    def test_missed_advisory(self):
+        stack = self.data["pairs"]["fabric-stack"]
+        stack["advisory_messages"].pop()
+        stack["advisories"] -= 1
+        self.reject()
+
+    def test_previous_registry_size_changed(self):
+        self.native["frames"]["2168"][0] += 1
+        with self.assertRaisesRegex(ValueError, "original dedicated"):
+            verify(self.data)
+
     def test_negative_margin(self):
         self.native["margin_bytes"] = -1
         self.reject()

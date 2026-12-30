@@ -74,7 +74,7 @@ def verify(artifacts=None, gradle_home=None, core_repo=None):
             folder = cache.joinpath(*parts[:3])
             require(any(digest(p / parts[3]) == module["sha256"] for p in folder.glob("*")
                         if (p / parts[3]).is_file()), f"Missing matching module for {parts[3]}")
-    if current["tag"] is None:
+    if current["checkpoint"] == 46:
         for field in ("verification_sha256", "parent_commit", "public_repack"):
             require(current[field] == meta[field], f"Checkpoint mismatch in {field}")
         require(current["tests"]["retail_bedrock"] is False, "Incorrect retail scope")

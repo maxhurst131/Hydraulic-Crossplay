@@ -50,6 +50,7 @@ def verify(report, complete=False):
         require(set(pairs) == REQUIRED, "Incomplete rotation " + ", ".join(sorted(REQUIRED - set(pairs))))
     total = 0
     margins = []
+    logs = set()
     for name, pair in pairs.items():
         loader, kind = pair["loader"], pair["fixture"]
         primary = pair["primary"]
@@ -71,7 +72,13 @@ def verify(report, complete=False):
         require(sha256(json.dumps(mods, sort_keys=True).encode()).hexdigest() == pair["mods_manifest_sha256"], name)
         hashes = pair["generated_pack_hashes"]
         require(len(hashes) == len(set(hashes.values())) == pair["packs"] and all(map(hash_string, hashes.values())), name)
-        require(pair["wire_audit_errors"] == 0 and pair["advisories"] >= 0, name)
+        expected = sorted(history["pack_review"][key]["advisories"]) if kind == "stack" else []
+        require(pair["wire_audit_errors"] == 0 and pair["advisories"] == len(expected)
+                and pair["advisory_messages"] == expected, f"{name} pack advisories")
+        if key:
+            original = ref["boots"]["cold"]["six_frame_bytes"]
+            require({code: sum(sizes) for code, sizes in pair["frames"].items()} == original,
+                    f"{name} startup sizes differ from original dedicated run")
         require(set(pair["frames"]) == set(map(str, CODES)), name)
         for sizes in pair["frames"].values():
             require(len(sizes) == 6 and all(type(n) is int and n > 0 for n in sizes), name)
@@ -89,6 +96,8 @@ def verify(report, complete=False):
             require(cold["processors"] == 1, name)
         for phase in (cold, warm):
             require(phase["assertions"] > 0 and hash_string(phase["server_log_sha256"]), name)
+            require(phase["server_log_sha256"] not in logs, f"{name} repeated process log")
+            logs.add(phase["server_log_sha256"])
             total += phase["assertions"]
         acts = cold["actions"]
         require(acts == warm["actions"], name)
