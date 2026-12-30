@@ -6,6 +6,12 @@ This experimental server add-on connects the original M6 menu engine to an exist
 
 The original M6 archive passed all 82 manifest entries. Running its offline checks produced the same ten JARs and the same 71-icon resource pack. The native host builds against both pinned Geyser loaders with identical bytes. The first Java-side interaction transferred four patterns and sixteen oak planks into a real Part Builder, selected the first recipe and delivered the component-bearing output. The [first complete Geyser interaction](evidence/first-craft.json) passed on protocol 2259 with build 1333. The client fixture acknowledged Geyser’s virtual chest after the server prepared the block. Seven Java clicks covered both input transfers, selection and pickup. Repeating the final movement left the inventories unchanged. The output survived closing the menu. The 572,417 checks include registry and pack tests. This is a development checkpoint. Signed-in retail Bedrock input, rendering and network behavior remain unverified.
 
+## Five protocols on Geyser build 1352
+
+The [first full recipe matrix](evidence/oak-1352.json) ran Neo Tinkers v42 on NeoForge with M6 and a native three-row menu. Each of five protocols completed a cold and a cached join. In every session, both recipe pages produced all 17 oak parts. The Java server consumed 55 planks and 17 patterns for those 17 parts. A separate first-craft exercise covered the arrow shaft, stale requests, reopening, a replacement session, a full inventory, the normal Java menu and a vanilla table. The two runs counted 5,735,508 assertions across all fixture checks. The wire audit recorded no errors or advisories.
+
+These are scripted, in-process interactions after authentication. The test does not establish retail rendering, input, online login or device performance. A neutral base sprite is used for supported material parts. It does not reproduce client-side material tinting. This intermediate build also read unrelated NeoForge definitions and logged 30 extra reader warnings. The Fabric core test stopped when its old duplicate-discovery expectation met [Geyser’s upstream duplicate suppression](https://github.com/GeyserMC/Geyser/commit/644584749). Treat this as a recovery checkpoint.
+
 ## Prepare a private test kit
 
 Use a disposable installation of Minecraft Java 26.3, JDK 25 and NeoForge 26.3.0.119. Use only files you have permission to use. The original M6 archive is a separate user-supplied dependency. Keep the archive, its contents and the completed kit private.

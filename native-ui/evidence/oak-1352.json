@@ -1,0 +1,204 @@
+{
+  "advisories": 0,
+  "advisory_messages": [],
+  "build": "02",
+  "caveats": [
+    "Material base sprites are not dynamically recolored.",
+    "30 unrelated NeoForge warnings during model import.",
+    "Fabric core test stopped at a duplicate smithing discovery expectation on b1352."
+  ],
+  "checkpoint": 47,
+  "fixture": "parts",
+  "frames": {
+    "2168": [
+      1150475,
+      598032,
+      5000,
+      9039,
+      354,
+      70259
+    ],
+    "2169": [
+      1150475,
+      598032,
+      5000,
+      9039,
+      354,
+      70259
+    ],
+    "2193": [
+      1223334,
+      603228,
+      5000,
+      9039,
+      368,
+      72554
+    ],
+    "2225": [
+      1223335,
+      603346,
+      5000,
+      9039,
+      368,
+      72554
+    ],
+    "2259": [
+      1238959,
+      606509,
+      5000,
+      9039,
+      368,
+      73293
+    ]
+  },
+  "generated_pack_hashes": {
+    "hydraulic": "3e83a1abfc9c2ec6a579a0d03c072f6a0a1c39ae6b161c108ade10b70a827299",
+    "hydraulic_native_host": "226066d3dd5ee447d9c8186cca02cdf4839cf55b4e20ab469f72d57597755885",
+    "hydraulic_qa": "5b7d3b1de01618e73a2090a46fa6b3183757f9629bfa33c3f2ae5db137ffbf3e",
+    "hydraulicui": "331ee75061a32b44df72392b8244e8f84a2e973f1689d900f28005f6cf05e505",
+    "hydraulicuitinkers": "0308a67a70f3ed34534592fd96537800d7a38b343011d7dd4c0f6708a85a0734",
+    "mantle": "9b215c19f8fb2395ed0f85bf9365a16d4904fb72e338df688d9d5f8ee2c3b454",
+    "tconstruct": "852651e3680b04413199824cb69415f79aa19a0b05c00778d8c281f70696a26b"
+  },
+  "geyser_build": 1352,
+  "geyser_sha256": "1f9b9b4ee01930368af26642bcfbd74b218dec84a5362d04c8692a9071e968dd",
+  "host_sha256": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+  "hydraulic_sha256": "c9004fcd5b23ca5e2428ade7c33b12e9c1e1c1fcfc7b3baa6e32422362d0d6ea",
+  "loader": "neoforge",
+  "loader_jar_sha256": {
+    "Hydraulic-47-candidate-fabric.jar": "30ca9a50bac7ac6fd2b9e7698c93e1b030008d697529dcb885573c001a2c7e5f",
+    "Hydraulic-47-candidate-neoforge.jar": "c9004fcd5b23ca5e2428ade7c33b12e9c1e1c1fcfc7b3baa6e32422362d0d6ea"
+  },
+  "margin_bytes": 8552592,
+  "mod_set": "M6 Part Builder",
+  "mode": "Isolated NeoForge GameTest, scripted in-process Geyser sessions after authentication",
+  "mods_manifest_sha256": "85b092144ff3ff58d49e61227f42ddfce18ca60c03d7673cc5b665ec969fdae8",
+  "packs": 7,
+  "phases": {
+    "record": {
+      "actions": {
+        "control_sets": 5,
+        "crafts": 5,
+        "forms": 0,
+        "full_inventories": 5,
+        "icon_count": 71,
+        "icons_bytes": 26001,
+        "icons_sha256": "b06ebb509dfd11ff0b9fc13bee0cc46180140a21bab95912eab40379dabba3d1",
+        "layout": 27,
+        "lifecycle": 5,
+        "matrix_recipes_per_protocol": 17,
+        "oak_costs": {
+          "adze_head": 2,
+          "arrow_shaft": 1,
+          "bow_grip": 2,
+          "bow_limb": 2,
+          "broad_axe_head": 8,
+          "broad_blade": 8,
+          "hammer_head": 8,
+          "large_plate": 4,
+          "pick_head": 2,
+          "repair_kit": 2,
+          "shield_core": 4,
+          "small_axe_head": 2,
+          "small_blade": 2,
+          "tool_binding": 1,
+          "tool_handle": 1,
+          "tough_binding": 3,
+          "tough_handle": 3
+        },
+        "oak_per_matrix": 55,
+        "opens": 5,
+        "pages": 2
+      },
+      "assertions": 2868571,
+      "bytes_per_protocol": 10098905,
+      "chunks_per_protocol": 45,
+      "packs_reused": 0,
+      "processors": 3,
+      "server_log_sha256": "8146fcac2f556bc5a2bc08db76aa219c8a5a39ebd694492fe5bbffd97ddda967"
+    },
+    "replay": {
+      "actions": {
+        "control_sets": 5,
+        "crafts": 5,
+        "forms": 0,
+        "full_inventories": 5,
+        "icon_count": 71,
+        "icons_bytes": 26001,
+        "icons_sha256": "b06ebb509dfd11ff0b9fc13bee0cc46180140a21bab95912eab40379dabba3d1",
+        "layout": 27,
+        "lifecycle": 5,
+        "matrix_recipes_per_protocol": 17,
+        "oak_costs": {
+          "adze_head": 2,
+          "arrow_shaft": 1,
+          "bow_grip": 2,
+          "bow_limb": 2,
+          "broad_axe_head": 8,
+          "broad_blade": 8,
+          "hammer_head": 8,
+          "large_plate": 4,
+          "pick_head": 2,
+          "repair_kit": 2,
+          "shield_core": 4,
+          "small_axe_head": 2,
+          "small_blade": 2,
+          "tool_binding": 1,
+          "tool_handle": 1,
+          "tough_binding": 3,
+          "tough_handle": 3
+        },
+        "oak_per_matrix": 55,
+        "opens": 5,
+        "pages": 2
+      },
+      "assertions": 2866937,
+      "bytes_per_protocol": 0,
+      "chunks_per_protocol": 0,
+      "packs_reused": 7,
+      "processors": 3,
+      "server_log_sha256": "84365262d6a7a581cd0e65d48302608cb66145b3dd9b1bb7b781c05d5dba7ecb"
+    }
+  },
+  "primary": null,
+  "qa_sha256": "d84b2d804cd50ae9a1e9171de2c159af43c1ebf573160bf86920e636e16a7a15",
+  "retail_bedrock": false,
+  "runtime": {
+    "checkpoint": 47,
+    "dependencies": {
+      "NeoMantle-26.3-1.21.0-v29.jar": {
+        "sha256": "abad60b7cfb7935b51885567929d4f70b73c16de6df1fedd401f8068f6d2945a",
+        "url": "https://github.com/vancevoj/neomantle/releases/download/v29/NeoMantle-26.3-1.21.0-v29.jar"
+      },
+      "NeoTinkers-26.3-v42.jar": {
+        "sha256": "f6cb816309f93777eefa8901c4cf7512be73e57b3eb9fa15734e542922758386",
+        "url": "https://github.com/vancevoj/neotinkers/releases/download/v42/NeoTinkers-26.3-v42.jar"
+      }
+    },
+    "geyser": {
+      "1333": {
+        "commit": "52e8a8ae5e476e8bd41b16c7b961c8e005c774ea",
+        "sha256": "1012fd9f62974fa9fef73dcc012e0f17dd0bcd5699ec3a5ff9b78c0f105689cd",
+        "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1333/downloads/neoforge"
+      },
+      "1352": {
+        "commit": "9cab1846fea7f33236b5fc5a64bbf992c1f9fc6f",
+        "sha256": "1f9b9b4ee01930368af26642bcfbd74b218dec84a5362d04c8692a9071e968dd",
+        "url": "https://download.geysermc.org/v2/projects/geyser/versions/2.12.2/builds/1352/downloads/neoforge"
+      }
+    },
+    "host": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+    "hydraulic": "c9004fcd5b23ca5e2428ade7c33b12e9c1e1c1fcfc7b3baa6e32422362d0d6ea",
+    "m6": {
+      "members": {
+        "hydraulic-ui-geyser-0.2.0.jar": "be7df0a73c8a9ce238296d7d194d84ebaaa39f679fbd203f01bd04b507323676",
+        "hydraulic-ui-neoforge.jar": "79dc864cb684b0d8aea75331b06e413dbddf1906d67323a6436145f2e93ba81a",
+        "hydraulic-ui-partbuilder.jar": "b34c5e102c8102d28f82293b9593816453866a67ae89a4fcd29896efdc708ab4"
+      },
+      "sha256": "08d243396360397567709d7dec0ffc9905cb80bd2062a57e6fe038a2f9c8d7b0"
+    },
+    "minecraft": "26.3",
+    "neoforge": "26.3.0.119"
+  },
+  "wire_audit_errors": 0
+}

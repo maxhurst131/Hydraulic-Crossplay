@@ -61,6 +61,18 @@ final class ItemIconRenderer {
         return image;
     }
 
+    // Neo Tinkers v42 gives material parts a single base sprite. Its client can
+    // recolor this by material. The server icon is deliberately material-neutral.
+    static Key materialSprite(Model model) {
+        if (!model.key().namespace().equals("tconstruct") || !model.key().value().startsWith("item/")
+                || !Key.key("neoforge:item/default").equals(model.parent()) || !model.elements().isEmpty()
+                || !model.textures().layers().isEmpty() || model.textures().variables().size() != 1) return null;
+        Key sprite = ModelAssets.resolve(ModelAssets.variables(model.textures()), "#texture");
+        if (sprite == null || !sprite.namespace().equals("tconstruct") || !sprite.value().startsWith("item/tool/")
+                || sprite.value().contains("..") || sprite.value().endsWith("/")) return null;
+        return sprite;
+    }
+
     BufferedImage image(Key key) {
         if (key == null) return null;
         return images.computeIfAbsent(key, id -> {

@@ -22,6 +22,7 @@ final class PartBuilderChecks implements Fixture.NativeScenario {
     private PartBuilderBlockEntity table;
     private ItemStack crafted;
     private NativeChestPeer peer;
+    private PartBuilderRecipes recipes;
     private int stage;
     private long nextOpen;
 
@@ -35,6 +36,14 @@ final class PartBuilderChecks implements Fixture.NativeScenario {
             case 3 -> fillInventory();
             case 4 -> rejectWithoutSpace();
             case 5 -> {
+                recipes = new PartBuilderRecipes();
+                return false;
+            }
+            case 6 -> {
+                if (!recipes.tick()) {
+                    stage--;
+                    return false;
+                }
                 checkUnmodifiedMenus();
                 session = original;
                 connection = original;

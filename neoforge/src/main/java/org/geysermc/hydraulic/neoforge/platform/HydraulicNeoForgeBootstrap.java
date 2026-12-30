@@ -23,6 +23,7 @@ import java.io.UncheckedIOException;
 import java.nio.file.FileSystems;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.util.ArrayList;
 import java.util.Collection;
 import java.util.List;
 import java.util.Map;
@@ -42,6 +43,21 @@ public class HydraulicNeoForgeBootstrap implements HydraulicBootstrap {
             .collect(Collectors.toUnmodifiableMap(ModInfo::id, Function.identity()))
     );
 
+    // NeoForge supplies parent models used by other mods. Include its installed
+    // resources in the lookup and cache fingerprint without publishing a loader pack.
+    private final Supplier<List<ModInfo>> sources = Suppliers.memoize(() -> {
+        var result = new ArrayList<>(modsList.get().values());
+        ModList.get().getMods().stream().filter(mod -> mod.getModId().equals("neoforge"))
+                .filter(mod -> !Boolean.TRUE.equals(mod.getModProperties().get("hydraulic:ignore")))
+                .findFirst().map(this::modInfo).ifPresent(result::add);
+        return List.copyOf(result);
+    });
+
+    @Override
+    public @NotNull Collection<ModInfo> allMods() {
+        return sources.get();
+    }
+
     private ModInfo modInfo(IModInfo mod) {
         final List<Path> roots = mod.getOwningFile().getFile().getContents().getContentRoots()
                 .stream()
@@ -58,7 +74,7 @@ public class HydraulicNeoForgeBootstrap implements HydraulicBootstrap {
                 mod.getVersion().toString(),
                 icon,
                 roots,
-                false
+                mod.getModId().equals("neoforge")
         );
     }
 

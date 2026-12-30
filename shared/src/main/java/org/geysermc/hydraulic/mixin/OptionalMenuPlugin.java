@@ -1,5 +1,6 @@
 package org.geysermc.hydraulic.mixin;
 
+import org.geysermc.hydraulic.compat.SmithingDelivery;
 import org.objectweb.asm.tree.ClassNode;
 import org.spongepowered.asm.mixin.extensibility.IMixinConfigPlugin;
 import org.spongepowered.asm.mixin.extensibility.IMixinInfo;
@@ -13,6 +14,15 @@ import java.util.Set;
 public final class OptionalMenuPlugin implements IMixinConfigPlugin {
     @Override
     public boolean shouldApplyMixin(String targetClassName, String mixinClassName) {
+        if (mixinClassName.endsWith(".geyser.SmithingRecipesMixin")) {
+            String translator = targetClassName.replace('.', '/') + ".class";
+            try (var stream = MixinService.getService().getResourceAsStream(translator)) {
+                if (stream == null) throw new IllegalStateException("Cannot locate Geyser's recipe translator");
+                return SmithingDelivery.requiresBackport(stream.readAllBytes());
+            } catch (IOException error) {
+                throw new IllegalStateException("Cannot inspect Geyser's recipe delivery", error);
+            }
+        }
         if (!targetClassName.startsWith("appeng.") && !targetClassName.startsWith("committee.nova.mods.avaritia.")
                 && !targetClassName.startsWith("de.ambertation.wover.")) return true;
         String resource = targetClassName.replace('.', '/') + ".class";

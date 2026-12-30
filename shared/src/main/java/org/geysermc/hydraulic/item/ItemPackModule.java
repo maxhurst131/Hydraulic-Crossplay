@@ -126,6 +126,7 @@ public class ItemPackModule extends TexturePackModule<ItemPackModule> {
                     var stitched = new ModelStitcher(context.modelProvider(), raw, listener).stitch();
                     if (stitched == null) continue;
                     var layer = renderer.render(stitched, tints(context, ref));
+                    if (layer == null) layer = renderer.image(ItemIconRenderer.materialSprite(raw));
                     if (layer != null) layers.add(layer);
                 }
                 var icon = ItemIconRenderer.overlay(layers);
