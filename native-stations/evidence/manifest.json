@@ -1,0 +1,16 @@
+{
+  "base": "722df9c48e21fc15d37b7553387acb157dc6bdfe",
+  "binary_sha256": "4b4433a65b7d3c3aad7a4ab109414b69aa983584f9803aecb9df3ddc63a4aa4c",
+  "runs": {
+    "first-2259.json": "b7fa44c9c8431b6d595b31ce841751952d8f9a9def30e7417bf27a4fc199fc30"
+  },
+  "source_sha256": {
+    "integration/native-ui/PartBuilderChecks.java": "8343319383c9983d7988aca3973e68827e50b3884a283996bd09510ec3b46e3c",
+    "integration/native-ui/ToolAssemblyChecks.java": "1d149020580436cc07bf2fc737facf198eace78c06070b5e161cf72c8fbe0cb0",
+    "native-stations/build.py": "45579cf336c2da4f470fafd358850b58c5d456f7d33f138e04f5cacb363807d9",
+    "native-stations/src/main/java/org/geysermc/hydraulic/stations/AssemblyModule.java": "cdf24a27b776b9046481e4d67251626cd08f940187df48af44c6afd959920e3c",
+    "native-stations/src/main/java/org/geysermc/hydraulic/stations/AssemblyPlan.java": "465a92d4fc976faef6e9a254563dccedd0edf91b347c11e74bdcdd70523a50f4",
+    "native-stations/src/main/java/org/geysermc/hydraulic/stations/ToolAssembly.java": "0cbe2043215c2a9bee88ed0196f0d2f41933fdb54519aa6830fd1ddf0f464cb2",
+    "native-stations/src/main/resources/META-INF/neoforge.mods.toml": "187fe7e1fae5ad1e889c65cd233c6eb03cd5fd5076066f1bf890d6f404f343e4"
+  }
+}

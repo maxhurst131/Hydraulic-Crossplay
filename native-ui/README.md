@@ -110,7 +110,7 @@ Mantle reaches the normal server menu request after the block interaction. The h
 
 Incoming Java clicks reach the M6 state channel after vanilla's thread, window and bounds checks. The original state ID is preserved. Client item predictions do not decide the result. The M6 adapter checks the current recipe and table inventory before invoking the delegate. A delayed close for a prior container cannot dismiss a new native menu. Removing this add-on from a stopped test installation restores the ordinary Hydraulic path. Do not remove content mods from a world that depends on them.
 
-Only the Part Builder is wired here. The 54-slot example in the original M6 project is a separate demonstration. The Tinker Station, Anvil, Modifier Worktable, Smeltery, Foundry and casting require their own validated adapters. No Fabric Tinkers support is implied.
+The base CP47 host includes the Part Builder. See [the optional station experiment](../native-stations/README.md) for the Tinker Station and Tinkers’ Anvil. The 54-slot example in the original M6 project is a separate demonstration. The Modifier Worktable, Smeltery, Foundry and casting require their own validated adapters. No Fabric Tinkers support is implied.
 
 ## Local checks
 

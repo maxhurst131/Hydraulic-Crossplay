@@ -23,6 +23,7 @@ final class PartBuilderChecks implements Fixture.NativeScenario {
     private ItemStack crafted;
     private NativeChestPeer peer;
     private PartBuilderRecipes recipes;
+    private ToolAssemblyChecks assembly;
     private int stage;
     private long nextOpen;
 
@@ -44,6 +45,19 @@ final class PartBuilderChecks implements Fixture.NativeScenario {
                     stage--;
                     return false;
                 }
+                if (Boolean.getBoolean("hydraulic.integration.stations")) assembly = new ToolAssemblyChecks();
+            }
+            case 7 -> {
+                if (assembly != null && !assembly.tick()) {
+                    stage--;
+                    return false;
+                }
+                if (!(level.getBlockEntity(WORK) instanceof PartBuilderBlockEntity)) {
+                    level.setBlock(WORK, Blocks.AIR.defaultBlockState(), 3);
+                    level.setBlock(WORK, TinkerTables.partBuilder.get().defaultBlockState(), 3);
+                }
+                table = (PartBuilderBlockEntity) level.getBlockEntity(WORK);
+                check(table != null && !table.isRemoved(), "Java control uses the live Part Builder");
                 checkUnmodifiedMenus();
                 session = original;
                 connection = original;

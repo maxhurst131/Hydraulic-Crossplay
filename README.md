@@ -1,5 +1,7 @@
 # Hydraulic Crossplay CP47 · native Part Builder experiment
 
+**Optional tool assembly trial.** The [separate NeoForge add-on](native-stations/README.md) consumes real Part Builder outputs in a Tinker Station and Tinkers’ Anvil. It is outside the base CP47 downloads. The [initial 2259 test](native-stations/evidence/first-2259.json) checked a sword, hand axe and broad axe. The two-dagger recipe is unsupported and the tool icons remain generic. No retail client has confirmed playability.
+
 **Build 03 is an untagged candidate.** The [reproduction record](native-ui/evidence/candidate.json) identifies both loader JARs and the optional native host. Check the [current test coverage](native-ui/README.md#checkpoint-47--build-03) separately from the earlier prototype results below.
 
 The [build 03 comparison](native-ui/evidence/part-builder-comparison.json) covers 20 scripted native sessions on Geyser 2.12.2 builds 1333 and 1352. Both loaders passed their initial core checks. Part Builder is NeoForge-only. The [offline checks and test scope](native-ui/README.md#part-builder-on-both-runtimes) distinguish this completed matrix from the wider, incomplete CP47 plan.
