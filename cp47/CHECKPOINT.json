@@ -1,0 +1,66 @@
+{
+  "build": "03",
+  "checkpoint": 47,
+  "compiler_core": 1351,
+  "dedicated_server": false,
+  "distribution": {
+    "Hydraulic-47-candidate-fabric.jar": "2b6a3b850c0c5898806e0496e6abe16fcd05b7a0b4c10f7148fc9e94b4ce6a79",
+    "Hydraulic-47-candidate-neoforge.jar": "076cf6bd44701d273669a1e66a96d1a55227253fb0206bcfa616ae080d71cad7",
+    "hydraulic-native-host.jar": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739"
+  },
+  "gradle": "9.7.1",
+  "java": "26.3",
+  "jdk": "25.0.5.1+2",
+  "limit_bytes": 10485760,
+  "local_loom_jar_sha256": "d1a9eb0627f999e64cc42ee7211fb9a6a3392cebcffb073a800ffacea7891b46",
+  "loom_platform_probe": "Unix sockets unsupported",
+  "offline_build": true,
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "raw_jar_sha256": {
+    "fabric": "3ff174155f7bbd76213bc704ddb9a67a5858388f5e9417ff1d9a01854ecb8b92",
+    "neoforge": "2df16f9fe9f7cb9b45ea28f5a3252758eac32418c72bceb61bd6d904a50e4a13"
+  },
+  "reproduced": true,
+  "results": {
+    "1333": {
+      "sha256": "24b24daf3f61d01b0a5f45d04a800ca6e9234fe61d12251def7172349aaf745b",
+      "summary": {
+        "assertions": 7283837,
+        "boots": 8,
+        "complete": false,
+        "native_matrices": 10,
+        "pairs": 4,
+        "sessions": 40,
+        "smallest_margin_bytes": 8043074,
+        "wire_audit_errors": 0
+      }
+    },
+    "1352": {
+      "sha256": "69e75732bf3134a1ef0f8ba47a774e086eaa1c8ae068a57bdc604b7b4ede51e3",
+      "summary": {
+        "assertions": 7283811,
+        "boots": 8,
+        "complete": false,
+        "native_matrices": 10,
+        "pairs": 4,
+        "sessions": 40,
+        "smallest_margin_bytes": 8043074,
+        "wire_audit_errors": 0
+      }
+    }
+  },
+  "retail_bedrock": false,
+  "runtime_sha256": "b76c91577a7ec1d99ce1afa6adb3b56a4fd307c68ae7cfabe3c7d5e406a2afd5",
+  "scope": "Isolated GameTest, scripted in-process sessions through the real server and protocol codecs after authentication",
+  "smoke_checks": 371,
+  "source": "d2910132457115b80a953db00bfbe257afe735f7",
+  "source_tree": "8e0535255f32853f5cf3a3923f36f1a106abe991",
+  "unit_tests": 112,
+  "watchdog_measured": false
+}

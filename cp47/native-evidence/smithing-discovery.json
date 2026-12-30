@@ -1,0 +1,65 @@
+{
+  "build": "03",
+  "checkpoint": 47,
+  "previous_attempt": "Build 02 on both loaders with Geyser 1352 expected a repeat unlock to be resent. Upstream change 7008 intentionally suppresses repeats.",
+  "retail_bedrock": false,
+  "scope": "Fabric cold GameTest runs with in-process Geyser sessions. One real Java pickaxe unlock withheld from the mixed book, then delivered separately. Neither its repeat nor the repeated mixed packet sent data or advanced the recipe counter.",
+  "smoke_checks": 371,
+  "trials": [
+    {
+      "assertions": 38183,
+      "clean_exit": true,
+      "geyser_build": 1333,
+      "log_sha256": "9bd49aea2c5dacacfc1ef9faa47b2b38d6524475551cabb1d8438b382d5702a8",
+      "pins": {
+        "Geyser-fabric.jar": "18919c60b53bb0a7dfec05ca4d839adce33c51e3f54cb4dc0e3cec3c1d1bb405",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "fabric-gametest-api-v1.jar": "863a092fecaddb66ddbd947d4bd92e38d11728a60be7d3538833ea564d5680d1",
+        "hydraulic-fabric.jar": "2b6a3b850c0c5898806e0496e6abe16fcd05b7a0b4c10f7148fc9e94b4ce6a79",
+        "hydraulic-qa.jar": "401623ae6180dac4503c7b2285addb4aba80715a89001bcc3fd492a260aca4ff",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "primary": 2259,
+      "protocols": [
+        2168,
+        2169,
+        2193,
+        2225,
+        2259
+      ],
+      "upgrades_per_protocol": 40
+    },
+    {
+      "assertions": 38183,
+      "clean_exit": true,
+      "geyser_build": 1352,
+      "log_sha256": "fb33fef836298187d820d01374e68e0da56c32db3384163994dc22766d3fe1e6",
+      "pins": {
+        "Geyser-fabric.jar": "dca844d6b952c87908e8ec4bae87d85598cf17e831027a4fa3339f68ac1516de",
+        "Re-Avaritia-fabric-26.3-1.4.5.jar": "2d6b4e098dc24ff893503aff026fd71980f8145779b40b8b02e97f31a2167510",
+        "advancednetherite-fabric-2.4.4-26.3.jar": "fbe6c57b6125534562ef4067f8e19b7ff2ee313466f5e4a7d4ef7cfda1c86f9e",
+        "balm-fabric-26.3-26.3.0.4.jar": "31df3121df5e25cb7382d2c677aeb3ac49f13224400a28b3b324e3367a030aa4",
+        "fabric-api-0.169.0+26.3.jar": "d8d7182b2228979ba75efcbcb5610112d95a2035d0f682394b2d5ac0cfccee0b",
+        "fabric-gametest-api-v1.jar": "863a092fecaddb66ddbd947d4bd92e38d11728a60be7d3538833ea564d5680d1",
+        "hydraulic-fabric.jar": "2b6a3b850c0c5898806e0496e6abe16fcd05b7a0b4c10f7148fc9e94b4ce6a79",
+        "hydraulic-qa.jar": "7bd5445e5a017f587604419e475194c46f15689d131de805c75800e39b85e87d",
+        "shogi-fabric-26.3-26.3.0.3.jar": "83647820a2a12de7098ec44b0382d8fb847c43f20c500c66b88aab230d2099c7",
+        "waystones-fabric-26.3-26.3.0.4.jar": "9febf8b545df32137f3ce7f7f5cfeb51594b50cf53ee37c2c0cb5012ca0fc030"
+      },
+      "primary": 2259,
+      "protocols": [
+        2168,
+        2169,
+        2193,
+        2225,
+        2259
+      ],
+      "upgrades_per_protocol": 40
+    }
+  ],
+  "unit_tests": 112
+}

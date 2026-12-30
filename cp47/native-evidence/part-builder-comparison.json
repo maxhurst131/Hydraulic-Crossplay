@@ -1,0 +1,32 @@
+{
+  "advisories": 0,
+  "assertions": 11471086,
+  "assertions_by_build": {
+    "1333": 5735566,
+    "1352": 5735520
+  },
+  "boots": 4,
+  "checkpoint": 47,
+  "forms": 0,
+  "matched_frame_lengths": 30,
+  "matched_pack_hashes": 7,
+  "matrix_outputs": 340,
+  "native_margin_bytes": 8552592,
+  "oak_in_matrices": 1100,
+  "protocols": [
+    2168,
+    2169,
+    2193,
+    2225,
+    2259
+  ],
+  "retail_bedrock": false,
+  "runtimes": [
+    1333,
+    1352
+  ],
+  "scope": "Part Builder only, in-process GameTest",
+  "separate_first_crafts": 20,
+  "sessions": 20,
+  "wire_audit_errors": 0
+}

@@ -1,0 +1,29 @@
+{
+  "artifacts_checked": true,
+  "checkpoint": 47,
+  "complete": false,
+  "kit_checked": null,
+  "results": {
+    "1333": {
+      "assertions": 7283837,
+      "boots": 8,
+      "complete": false,
+      "native_matrices": 10,
+      "pairs": 4,
+      "sessions": 40,
+      "smallest_margin_bytes": 8043074,
+      "wire_audit_errors": 0
+    },
+    "1352": {
+      "assertions": 7283811,
+      "boots": 8,
+      "complete": false,
+      "native_matrices": 10,
+      "pairs": 4,
+      "sessions": 40,
+      "smallest_margin_bytes": 8043074,
+      "wire_audit_errors": 0
+    }
+  },
+  "retail_bedrock": false
+}

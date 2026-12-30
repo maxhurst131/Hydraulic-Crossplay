@@ -1,0 +1,95 @@
+{
+  "branch": "recovery/cp47-native",
+  "checkpoint": 47,
+  "commit": "722df9c48e21fc15d37b7553387acb157dc6bdfe",
+  "files": {
+    "CHECKPOINT.json": {
+      "sha256": "859b12b0760391da947dccb04ae9e521d28c29033735262c51883ca2961267da",
+      "size": 2154
+    },
+    "HANDOFF.md": {
+      "sha256": "2dab4e1cf8a0cbdc239d5efc4c99f3615b16e635b258ce362bfdedeb4f1e4579",
+      "size": 1524
+    },
+    "Hydraulic-47-candidate-fabric.jar": {
+      "sha256": "2b6a3b850c0c5898806e0496e6abe16fcd05b7a0b4c10f7148fc9e94b4ce6a79",
+      "size": 3756249
+    },
+    "Hydraulic-47-candidate-neoforge.jar": {
+      "sha256": "076cf6bd44701d273669a1e66a96d1a55227253fb0206bcfa616ae080d71cad7",
+      "size": 3117692
+    },
+    "Hydraulic-47-candidate-source.zip": {
+      "sha256": "98d78f7de2e319137b9a64246088ddced7a3142ed2c8a3173e6f78eaa32146f5",
+      "size": 1024748
+    },
+    "LICENSE": {
+      "sha256": "7421fa1da9de486b73147a11a0facdc7994c03b3d502720a2e269d944055595a",
+      "size": 1095
+    },
+    "NATIVE-RUNTIME.json": {
+      "sha256": "b76c91577a7ec1d99ce1afa6adb3b56a4fd307c68ae7cfabe3c7d5e406a2afd5",
+      "size": 1723
+    },
+    "NATIVE-UI.md": {
+      "sha256": "18758fdb4043e0b711dd655c5bc77dfd66ac4f6700e3a36794771f13361bbe82",
+      "size": 15600
+    },
+    "README.md": {
+      "sha256": "f2a3957ff581fb78da91d471bbe3a8103dfe9c438fe426196f2bb9ca32b4b6aa",
+      "size": 7807
+    },
+    "THIRD-PARTY-NOTICES.txt": {
+      "sha256": "445e92861131f3224958eb237aa9fdbb64ef9163037a5a54a5e61fa45ba88c35",
+      "size": 21238
+    },
+    "UPSTREAM.md": {
+      "sha256": "69fcc69e25443a5761718ee796d75f16f88a925b17cd24d4be876d3d5a280498",
+      "size": 14482
+    },
+    "VERIFICATION.json": {
+      "sha256": "bb94b4d34d0b5eac8b42e0c69a982195dbd503fda1153d14196f670d05521fea",
+      "size": 604
+    },
+    "native-evidence/candidate.json": {
+      "sha256": "859b12b0760391da947dccb04ae9e521d28c29033735262c51883ca2961267da",
+      "size": 2154
+    },
+    "native-evidence/first-craft.json": {
+      "sha256": "137a29ec3403436cb38019deacb6234533cb026e37a035e3e80e034ddd163395",
+      "size": 3528
+    },
+    "native-evidence/gametest-1333.json": {
+      "sha256": "24b24daf3f61d01b0a5f45d04a800ca6e9234fe61d12251def7172349aaf745b",
+      "size": 13272
+    },
+    "native-evidence/gametest-1352.json": {
+      "sha256": "69e75732bf3134a1ef0f8ba47a774e086eaa1c8ae068a57bdc604b7b4ede51e3",
+      "size": 13272
+    },
+    "native-evidence/lifecycle-2259.json": {
+      "sha256": "e0d008e08618bbabd512a531d67f4a4801ca2a5288d990c2dcf5152de2cca90a",
+      "size": 2407
+    },
+    "native-evidence/oak-1352.json": {
+      "sha256": "85b862e02d731e0572c9ca62220313b2964558a64915041293d7af808e785876",
+      "size": 6699
+    },
+    "native-evidence/part-builder-comparison.json": {
+      "sha256": "01b8e17d82ace6d7e7ae6781245f016d3684610abe3ef7b2de7b22068b15d8c3",
+      "size": 580
+    },
+    "native-evidence/smithing-discovery.json": {
+      "sha256": "55277187da12d711ae1341ef05d8e6d68de776c5a4b8571a2a2292e537279cac",
+      "size": 3406
+    }
+  },
+  "parent": "c000eac9b4e2508f5ed23a04ca9e319da7ed302c",
+  "repository": "https://github.com/maxhurst131/Hydraulic-Crossplay",
+  "retail_bedrock": false,
+  "separate_host_sha256": "4885958c23307bb5e8164c465782eadb647c512e84ed5207769431a504f51739",
+  "source_files": 500,
+  "stage": "untagged recovery candidate",
+  "tag": null,
+  "tree": "1c4d5b178c1c20fb58c208d2140ac77bfc5503f4"
+}
